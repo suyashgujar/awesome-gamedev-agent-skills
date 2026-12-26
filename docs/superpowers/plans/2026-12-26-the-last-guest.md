@@ -20,10 +20,10 @@
 5. Being caught while hiding, in a puzzle screen or reading leaves the controls working.
 
 ## Tasks
-- [ ] 1. Asset pipeline: fetch, Blender conversion, own models, characters, audio. Check: contact-sheet renders.
-- [ ] 2. House: layout, architecture, scene builder, navigation mesh. Check: `tests/test_level.gd` (every room and patrol point connected).
-- [ ] 3. State and puzzles: `Game`, item placement, codes, solver. Check: `tests/test_logic.gd` over 500 seeds.
-- [ ] 4. Player, doors, drawers, pickups, hiding, HUD.
-- [ ] 5. Pell: patrol, hearing, sight, search, chase, catch, tea. Check: `tests/test_pell.gd`.
-- [ ] 6. Puzzle screens, endings, prologue, nights. Check: `tests/test_playthrough.gd` finishes all endings through real interactions.
-- [ ] 7. Look and sound pass from screenshots; menus, settings, export for Windows and Linux.
+- [x] 1. Asset pipeline: fetch, Blender conversion, own models, characters, audio. Check: contact-sheet renders.
+- [x] 2. House: layout, architecture, scene builder, navigation mesh. Check: `tests/test_level.gd` (every room and patrol point connected).
+- [x] 3. State and puzzles: `Game`, item placement, codes, solver. Check: `tests/test_logic.gd` over 3,000 seeds.
+- [x] 4. Player, doors, drawers, pickups, hiding, HUD.
+- [x] 5. Pell: patrol, hearing, sight, search, chase, catch, tea. Check: `tests/test_pell.gd`.
+- [x] 6. Puzzle screens, endings, prologue, nights. Check: `tests/test_play.gd` and `tests/test_scenes.gd` finishes all endings through real interactions.
+- [x] 7. Look and sound pass from screenshots; menus, settings, export for Windows and Linux.

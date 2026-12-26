@@ -108,7 +108,7 @@ func shot(w: String) -> void:
 		"phone":
 			Game.remove_meta("fast")
 			p.place(Vector3(9.2, 0, 24), 5)
-			for i in 1:
+			if true:
 				UI.phone("Jo", ["Did you find the solicitor?", ">Road's shut. Car's dying.", "Sam. Do not sleep in the car again"], 90)
 			for g: Node in h.tagged("gate"): g.visible = false
 			main.sky.outside = true
@@ -133,7 +133,8 @@ func shot(w: String) -> void:
 			Game.state.night = 5
 			main.director._dress()
 			p.place(Vector3(5.2, 0, 4.6), 65)
-	for i in (30 if w != "phone" else 200):
+	Engine.time_scale = 5.0 if w == "phone" else 1.0
+	for i in 30:
 		await get_tree().process_frame
 	await snap(w)
 	get_tree().paused = false

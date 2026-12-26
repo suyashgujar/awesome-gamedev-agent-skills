@@ -55,11 +55,11 @@ func prologue() -> void:
 	pell.vanish()
 	for g: Node in house.tagged("gate"):          # standing open when you arrive, shut ever after
 		g.visible = false
-	player.place(Vector3(10.2, 0.0, 32.2), 8)
+	player.place(Vector3(8.75, 0.0, 32.2), 8)
 	player.may_run = true
 	player.frozen = true
 	await UI.fade(1.0, 0.01)
-	await UI.card("11 November, 11.10 at night\n\nThe sign said Fell Road was closed. Then the engine light came on.\nThe only lamp for miles belongs to a guest house.", 6.0)
+	await UI.card("11 November, 11.10 at night\n\nThe sign said Fell Road was closed.\nThen the engine light came on.\nThe only lamp for miles belongs to a guest house.", 6.0)
 	Sfx.ui("body_fall", -14)
 	await UI.fade(0.0, 2.5)
 	player.frozen = false

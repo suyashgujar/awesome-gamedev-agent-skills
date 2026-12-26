@@ -11,4 +11,4 @@ The story, code, house, characters, puzzles and all sounds were made for this ga
 | Special Elite | [Google Fonts](https://fonts.google.com) | Apache License 2.0 |
 | Godot Engine | [godotengine.org](https://godotengine.org) | MIT |
 
-If you publish the game, include the font licences and Godot's licence text with it.
+The font licences and Godot's licence text are in `licences/`. Ship that folder with any build you publish.
