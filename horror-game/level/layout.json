@@ -1,0 +1,5186 @@
+{
+ "levels": {
+  "C": -3.0,
+  "G": 0.0,
+  "U": 3.2,
+  "A": 6.1
+ },
+ "rooms": {
+  "parlour": {
+   "y": 0.0,
+   "poly": [
+    [
+     0,
+     6.5
+    ],
+    [
+     6,
+     6.5
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     0,
+     12
+    ]
+   ],
+   "h": 2.8,
+   "surface": "wood"
+  },
+  "dining": {
+   "y": 0.0,
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     6.5
+    ],
+    [
+     0,
+     6.5
+    ]
+   ],
+   "h": 2.8,
+   "surface": "wood"
+  },
+  "hall": {
+   "y": 0.0,
+   "poly": [
+    [
+     6,
+     0
+    ],
+    [
+     8.8,
+     0
+    ],
+    [
+     8.8,
+     5.7
+    ],
+    [
+     10,
+     5.7
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     6,
+     12
+    ]
+   ],
+   "h": 2.8,
+   "surface": "wood"
+  },
+  "kitchen": {
+   "y": 0.0,
+   "poly": [
+    [
+     10,
+     0
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     16,
+     5.7
+    ],
+    [
+     10,
+     5.7
+    ]
+   ],
+   "h": 2.8,
+   "surface": "tile"
+  },
+  "utility": {
+   "y": 0.0,
+   "poly": [
+    [
+     10,
+     5.7
+    ],
+    [
+     16,
+     5.7
+    ],
+    [
+     16,
+     8.5
+    ],
+    [
+     10,
+     8.5
+    ]
+   ],
+   "h": 2.8,
+   "surface": "tile"
+  },
+  "office": {
+   "y": 0.0,
+   "poly": [
+    [
+     10,
+     8.5
+    ],
+    [
+     16,
+     8.5
+    ],
+    [
+     16,
+     12
+    ],
+    [
+     10,
+     12
+    ]
+   ],
+   "h": 2.8,
+   "surface": "wood"
+  },
+  "room1": {
+   "y": 3.2,
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "h": 2.7,
+   "surface": "wood"
+  },
+  "room2": {
+   "y": 3.2,
+   "poly": [
+    [
+     0,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     0,
+     8
+    ]
+   ],
+   "h": 2.7,
+   "surface": "wood"
+  },
+  "room3": {
+   "y": 3.2,
+   "poly": [
+    [
+     0,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     0,
+     12
+    ]
+   ],
+   "h": 2.7,
+   "surface": "wood"
+  },
+  "room4": {
+   "y": 3.2,
+   "poly": [
+    [
+     10,
+     8.3
+    ],
+    [
+     16,
+     8.3
+    ],
+    [
+     16,
+     12
+    ],
+    [
+     10,
+     12
+    ]
+   ],
+   "h": 2.7,
+   "surface": "wood"
+  },
+  "bath": {
+   "y": 3.2,
+   "poly": [
+    [
+     10,
+     5.7
+    ],
+    [
+     16,
+     5.7
+    ],
+    [
+     16,
+     8.3
+    ],
+    [
+     10,
+     8.3
+    ]
+   ],
+   "h": 2.7,
+   "surface": "tile"
+  },
+  "nursery": {
+   "y": 3.2,
+   "poly": [
+    [
+     10,
+     0
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     16,
+     5.7
+    ],
+    [
+     10,
+     5.7
+    ]
+   ],
+   "h": 2.7,
+   "surface": "wood"
+  },
+  "landing": {
+   "y": 3.2,
+   "poly": [
+    [
+     6,
+     0
+    ],
+    [
+     8.8,
+     0
+    ],
+    [
+     8.8,
+     5.7
+    ],
+    [
+     10,
+     5.7
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     6,
+     12
+    ]
+   ],
+   "h": 2.7,
+   "surface": "wood"
+  },
+  "cellar": {
+   "y": -3.0,
+   "poly": [
+    [
+     5,
+     5.7
+    ],
+    [
+     11,
+     5.7
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     5,
+     12
+    ]
+   ],
+   "h": 2.6,
+   "surface": "stone"
+  },
+  "boiler": {
+   "y": -3.0,
+   "poly": [
+    [
+     11,
+     5.7
+    ],
+    [
+     16,
+     5.7
+    ],
+    [
+     16,
+     12
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   "h": 2.6,
+   "surface": "stone"
+  },
+  "luggage": {
+   "y": -3.0,
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     8.8,
+     0
+    ],
+    [
+     8.8,
+     5.7
+    ],
+    [
+     0,
+     5.7
+    ]
+   ],
+   "h": 2.6,
+   "surface": "stone"
+  },
+  "passage": {
+   "y": -3.0,
+   "poly": [
+    [
+     0,
+     5.7
+    ],
+    [
+     5,
+     5.7
+    ],
+    [
+     5,
+     8.6
+    ],
+    [
+     0,
+     8.6
+    ]
+   ],
+   "h": 2.6,
+   "surface": "stone"
+  },
+  "cell": {
+   "y": -3.0,
+   "poly": [
+    [
+     0,
+     8.6
+    ],
+    [
+     5,
+     8.6
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     0,
+     12
+    ]
+   ],
+   "h": 2.6,
+   "surface": "stone"
+  },
+  "garage": {
+   "y": 0.0,
+   "poly": [
+    [
+     16,
+     5.5
+    ],
+    [
+     21,
+     5.5
+    ],
+    [
+     21,
+     12
+    ],
+    [
+     16,
+     12
+    ]
+   ],
+   "h": 2.8,
+   "surface": "stone"
+  },
+  "shed": {
+   "y": 0.0,
+   "poly": [
+    [
+     19,
+     -12
+    ],
+    [
+     23,
+     -12
+    ],
+    [
+     23,
+     -8.5
+    ],
+    [
+     19,
+     -8.5
+    ]
+   ],
+   "h": 2.3,
+   "surface": "wood"
+  }
+ },
+ "doors": [
+  {
+   "ax": 0,
+   "id": "front",
+   "y": 0.0,
+   "x": 8,
+   "z": 12,
+   "w": 1.1,
+   "model": "door_front",
+   "lock": "FRONT",
+   "label": "Front door"
+  },
+  {
+   "ax": 1,
+   "id": "parlour",
+   "y": 0.0,
+   "x": 6,
+   "z": 9.2,
+   "w": 0.95,
+   "model": "door",
+   "lock": null,
+   "label": "Parlour"
+  },
+  {
+   "ax": 1,
+   "id": "dining",
+   "y": 0.0,
+   "x": 6,
+   "z": 3,
+   "w": 0.95,
+   "model": "door",
+   "lock": null,
+   "label": "Dining room"
+  },
+  {
+   "ax": 0,
+   "id": "parlour_dining",
+   "y": 0.0,
+   "x": 4.6,
+   "z": 6.5,
+   "w": 0.95,
+   "model": "door",
+   "lock": null,
+   "label": "Parlour"
+  },
+  {
+   "ax": 1,
+   "id": "office",
+   "y": 0.0,
+   "x": 10,
+   "z": 10.2,
+   "w": 0.95,
+   "model": "door",
+   "lock": "office_key",
+   "label": "Private"
+  },
+  {
+   "ax": 0,
+   "id": "office_back",
+   "y": 0.0,
+   "x": 14.5,
+   "z": 8.5,
+   "w": 0.95,
+   "model": "door",
+   "lock": "office_key",
+   "label": "Private"
+  },
+  {
+   "ax": 1,
+   "id": "utility",
+   "y": 0.0,
+   "x": 10,
+   "z": 7.1,
+   "w": 0.95,
+   "model": "door",
+   "lock": null,
+   "label": "Utility room"
+  },
+  {
+   "ax": 0,
+   "id": "kitchen",
+   "y": 0.0,
+   "x": 12.5,
+   "z": 5.7,
+   "w": 0.95,
+   "model": "door",
+   "lock": null,
+   "label": "Kitchen"
+  },
+  {
+   "ax": 0,
+   "id": "back",
+   "y": 0.0,
+   "x": 13.2,
+   "z": 0,
+   "w": 0.95,
+   "model": "door_plank",
+   "lock": "back_key",
+   "label": "Back door"
+  },
+  {
+   "ax": 1,
+   "id": "cellar",
+   "y": 0.0,
+   "x": 8.8,
+   "z": 0.6,
+   "w": 0.9,
+   "model": "door_plank",
+   "lock": "cellar_key",
+   "label": "Cellar"
+  },
+  {
+   "ax": 1,
+   "id": "room1",
+   "y": 3.2,
+   "x": 6,
+   "z": 2,
+   "w": 0.95,
+   "model": "door",
+   "lock": null,
+   "label": "Room 1"
+  },
+  {
+   "ax": 1,
+   "id": "room2",
+   "y": 3.2,
+   "x": 6,
+   "z": 6,
+   "w": 0.95,
+   "model": "door",
+   "lock": "room2_key",
+   "label": "Room 2"
+  },
+  {
+   "ax": 1,
+   "id": "room3",
+   "y": 3.2,
+   "x": 6,
+   "z": 10,
+   "w": 0.95,
+   "model": "door",
+   "lock": "room3_key",
+   "label": "Room 3"
+  },
+  {
+   "ax": 1,
+   "id": "room4",
+   "y": 3.2,
+   "x": 10,
+   "z": 10,
+   "w": 0.95,
+   "model": "door",
+   "lock": "room4_key",
+   "label": "Room 4"
+  },
+  {
+   "ax": 0,
+   "id": "room1_2",
+   "y": 3.2,
+   "x": 2.2,
+   "z": 4,
+   "w": 0.95,
+   "model": "door",
+   "lock": "room2_key",
+   "label": "Connecting door"
+  },
+  {
+   "ax": 1,
+   "id": "bath",
+   "y": 3.2,
+   "x": 10,
+   "z": 7,
+   "w": 0.95,
+   "model": "door",
+   "lock": null,
+   "label": "Bathroom"
+  },
+  {
+   "ax": 0,
+   "id": "bath_room4",
+   "y": 3.2,
+   "x": 14,
+   "z": 8.3,
+   "w": 0.95,
+   "model": "door",
+   "lock": "room4_key",
+   "label": "Connecting door"
+  },
+  {
+   "ax": 1,
+   "id": "nursery",
+   "y": 3.2,
+   "x": 10,
+   "z": 0.6,
+   "w": 0.9,
+   "model": "door",
+   "lock": "INSIDE",
+   "label": "No number"
+  },
+  {
+   "ax": 1,
+   "id": "boiler",
+   "y": -3.0,
+   "x": 11,
+   "z": 8.5,
+   "w": 0.95,
+   "model": "door_plank",
+   "lock": null,
+   "label": "Boiler room"
+  },
+  {
+   "ax": 0,
+   "id": "luggage",
+   "y": -3.0,
+   "x": 6.5,
+   "z": 5.7,
+   "w": 0.95,
+   "model": "door_plank",
+   "lock": null,
+   "label": "Storeroom"
+  },
+  {
+   "ax": 1,
+   "id": "passage",
+   "y": -3.0,
+   "x": 5,
+   "z": 7.2,
+   "w": 0.95,
+   "model": "door_plank",
+   "lock": null,
+   "label": "Passage"
+  },
+  {
+   "ax": 0,
+   "id": "cell",
+   "y": -3.0,
+   "x": 2.5,
+   "z": 8.6,
+   "w": 0.95,
+   "model": "door_iron",
+   "lock": "cell_key",
+   "label": "Iron door"
+  },
+  {
+   "ax": 0,
+   "id": "garage",
+   "y": 0.0,
+   "x": 17.2,
+   "z": 5.5,
+   "w": 0.95,
+   "model": "door_plank",
+   "lock": null,
+   "label": "Garage"
+  },
+  {
+   "ax": 0,
+   "id": "shed",
+   "y": 0.0,
+   "x": 21,
+   "z": -8.5,
+   "w": 0.95,
+   "model": "door_plank",
+   "lock": "SHED",
+   "label": "Shed"
+  }
+ ],
+ "door_h": 2.08,
+ "props": [
+  {
+   "n": "fireplace",
+   "p": [
+    0.3,
+    0.0,
+    9.2
+   ],
+   "r": 90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "Sofa_01",
+   "p": [
+    3.5,
+    0.0,
+    9.3
+   ],
+   "r": -90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "CoffeeTable_01",
+   "p": [
+    2.05,
+    0.0,
+    8.85
+   ],
+   "r": 90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "rug",
+   "p": [
+    2.4,
+    0.012,
+    9.3
+   ],
+   "r": 90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "wooden_stool_01",
+   "p": [
+    1.95,
+    0.0,
+    7.75
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "ArmChair_01",
+   "p": [
+    1.55,
+    0.0,
+    10.75
+   ],
+   "r": -150,
+   "s": 1,
+   "col": null,
+   "tag": "pell_chair"
+  },
+  {
+   "n": "side_table_01",
+   "p": [
+    0.55,
+    0.0,
+    11.4
+   ],
+   "r": 0,
+   "s": 0.95,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "Television_01",
+   "p": [
+    0.5,
+    0.525,
+    11.42
+   ],
+   "r": 140,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "candelabra",
+   "p": [
+    2.0,
+    0.523,
+    8.4
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "mantel_clock_01",
+   "p": [
+    0.28,
+    1.215,
+    9.6
+   ],
+   "r": 90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "fancy_picture_frame_01",
+   "p": [
+    5.86,
+    1.4,
+    7.6
+   ],
+   "r": -90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "brass_vase_01",
+   "p": [
+    0.28,
+    1.215,
+    8.65
+   ],
+   "r": 0,
+   "s": 0.6,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "lamp_floor",
+   "p": [
+    5.45,
+    0.0,
+    7.0
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "dining_table",
+   "p": [
+    2.8,
+    0.0,
+    3.1
+   ],
+   "r": 90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "dining_chair_02",
+   "p": [
+    2.8,
+    0.0,
+    1.45
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": "seat0"
+  },
+  {
+   "n": "dining_chair_02",
+   "p": [
+    1.55,
+    0.0,
+    3.1
+   ],
+   "r": 90,
+   "s": 1,
+   "col": false,
+   "tag": "seat1"
+  },
+  {
+   "n": "dining_chair_02",
+   "p": [
+    4.05,
+    0.0,
+    3.1
+   ],
+   "r": -90,
+   "s": 1,
+   "col": false,
+   "tag": "seat2"
+  },
+  {
+   "n": "dining_chair_02",
+   "p": [
+    2.8,
+    0.0,
+    4.75
+   ],
+   "r": 180,
+   "s": 1,
+   "col": false,
+   "tag": "seat3"
+  },
+  {
+   "n": "candlestick",
+   "p": [
+    2.8,
+    0.82,
+    3.1
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "lantern_chandelier_01",
+   "p": [
+    2.8,
+    1.92,
+    3.1
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "fancy_picture_frame_02",
+   "p": [
+    0.13,
+    1.25,
+    5.3
+   ],
+   "r": 90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "ceramic_vase_01",
+   "p": [
+    5.6,
+    1.212,
+    5.1
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "reception",
+   "p": [
+    8.65,
+    0.0,
+    8.65
+   ],
+   "r": -90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "keyboard",
+   "p": [
+    9.9,
+    1.35,
+    8.65
+   ],
+   "r": -90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "side_table_tall_01",
+   "p": [
+    6.35,
+    0.0,
+    11.6
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "brass_vase_01",
+   "p": [
+    6.35,
+    0.762,
+    11.6
+   ],
+   "r": 0,
+   "s": 0.7,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "ornate_mirror_01",
+   "p": [
+    8.68,
+    1.2,
+    3.0
+   ],
+   "r": -90,
+   "s": 1.3,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "runner",
+   "p": [
+    7.4,
+    0.012,
+    7.6
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "runner",
+   "p": [
+    7.4,
+    0.013,
+    3.0
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "lantern_chandelier_01",
+   "p": [
+    7.4,
+    1.92,
+    9.2
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "sconce",
+   "p": [
+    8.7,
+    1.6,
+    4.6
+   ],
+   "r": -90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "potted_dead",
+   "p": [
+    9.6,
+    0.0,
+    11.6
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "fancy_picture_frame_01",
+   "p": [
+    6.13,
+    1.4,
+    1.7
+   ],
+   "r": 90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "electric_stove",
+   "p": [
+    15.62,
+    0.0,
+    1.55
+   ],
+   "r": -90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "counter_sink",
+   "p": [
+    15.66,
+    0.0,
+    3.0
+   ],
+   "r": -90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "counter",
+   "p": [
+    11.35,
+    0.0,
+    0.42
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "wall_cupboard",
+   "p": [
+    11.35,
+    1.55,
+    0.28
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "fridge",
+   "p": [
+    10.48,
+    0.0,
+    1.65
+   ],
+   "r": 90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "round_wooden_table_01",
+   "p": [
+    13.1,
+    0.0,
+    3.15
+   ],
+   "r": 0,
+   "s": 0.86,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "painted_wooden_chair_01",
+   "p": [
+    12.15,
+    0.0,
+    3.3
+   ],
+   "r": 80,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "painted_wooden_chair_01",
+   "p": [
+    13.4,
+    0.0,
+    4.15
+   ],
+   "r": 190,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "teapot",
+   "p": [
+    11.2,
+    0.92,
+    0.4
+   ],
+   "r": 90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "vintage_electric_kettle",
+   "p": [
+    10.85,
+    0.92,
+    0.4
+   ],
+   "r": 20,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "pot_enamel_01",
+   "p": [
+    15.6,
+    0.86,
+    1.4
+   ],
+   "r": 60,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "bottle_b",
+   "p": [
+    13.3,
+    0.865,
+    3.0
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "pendant",
+   "p": [
+    13.1,
+    2.0,
+    3.15
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "wall_clock",
+   "p": [
+    15.88,
+    1.9,
+    4.2
+   ],
+   "r": -90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "steel_frame_shelves_01",
+   "p": [
+    15.6,
+    0.0,
+    7.1
+   ],
+   "r": -90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "wooden_broom",
+   "p": [
+    10.3,
+    0.0,
+    6.0
+   ],
+   "r": 20,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "wooden_crate_01",
+   "p": [
+    14.6,
+    0.0,
+    6.1
+   ],
+   "r": 10,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "cardboard_box_01",
+   "p": [
+    15.55,
+    0.48,
+    7.3
+   ],
+   "r": -80,
+   "s": 0.85,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "cardboard_box_01",
+   "p": [
+    15.55,
+    0.92,
+    6.8
+   ],
+   "r": -100,
+   "s": 0.8,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "metal_toolbox",
+   "p": [
+    15.55,
+    1.36,
+    7.2
+   ],
+   "r": -90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "wooden_bucket_01",
+   "p": [
+    13.6,
+    0.0,
+    6.05
+   ],
+   "r": 40,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "bulb",
+   "p": [
+    12.8,
+    2.25,
+    7.1
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "metal_office_desk",
+   "p": [
+    13.0,
+    0.0,
+    11.0
+   ],
+   "r": 0,
+   "s": 0.9,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "desk_lamp_arm_01",
+   "p": [
+    12.35,
+    0.71,
+    11.1
+   ],
+   "r": 30,
+   "s": 0.7,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "WoodenChair_01",
+   "p": [
+    13.0,
+    0.0,
+    10.05
+   ],
+   "r": 0,
+   "s": 0.62,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "vintage_day_bed",
+   "p": [
+    12.3,
+    0.0,
+    9.05
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "wooden_bookshelf_worn",
+   "p": [
+    15.6,
+    0.0,
+    9.9
+   ],
+   "r": -90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "book_encyclopedia_set_01",
+   "p": [
+    15.55,
+    1.12,
+    9.7
+   ],
+   "r": -90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "book_encyclopedia_set_01",
+   "p": [
+    15.55,
+    0.48,
+    10.05
+   ],
+   "r": -90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "keyboard",
+   "p": [
+    10.1,
+    1.35,
+    11.4
+   ],
+   "r": 90,
+   "s": 0.8,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "wine_barrel_01",
+   "p": [
+    10.6,
+    0.0,
+    9.0
+   ],
+   "r": 0,
+   "s": 0.6,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "marble_bust",
+   "p": [
+    10.6,
+    0.53,
+    9.0
+   ],
+   "r": 60,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "runner",
+   "p": [
+    7.4,
+    3.212,
+    8.4
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "runner",
+   "p": [
+    7.4,
+    3.213,
+    3.4
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "vintage_oil_lamp",
+   "p": [
+    6.4,
+    4.412,
+    8.3
+   ],
+   "r": 0,
+   "s": 0.7,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "sconce",
+   "p": [
+    6.1,
+    4.8,
+    3.9
+   ],
+   "r": 90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "side_table_tall_01",
+   "p": [
+    6.4,
+    3.2,
+    11.6
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "ceramic_vase_01",
+   "p": [
+    6.4,
+    3.962,
+    11.6
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "hanging_picture_frame_03",
+   "p": [
+    8.68,
+    4.5,
+    3.5
+   ],
+   "r": -90,
+   "s": 1.2,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "fancy_picture_frame_01",
+   "p": [
+    9.88,
+    4.6,
+    8.6
+   ],
+   "r": -90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "old_bed_frame",
+   "p": [
+    0.68,
+    3.2,
+    1.25
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": "bed"
+  },
+  {
+   "n": "mattress",
+   "p": [
+    0.68,
+    3.66,
+    1.25
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "side_table_01",
+   "p": [
+    5.4,
+    3.2,
+    0.5
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "Rockingchair_01",
+   "p": [
+    3.0,
+    3.2,
+    2.0
+   ],
+   "r": -110,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "rug_round",
+   "p": [
+    2.8,
+    3.212,
+    2.1
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "vintage_oil_lamp",
+   "p": [
+    3.15,
+    4.412,
+    0.4
+   ],
+   "r": 0,
+   "s": 0.7,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "GothicBed_01",
+   "p": [
+    1.15,
+    3.2,
+    6.2
+   ],
+   "r": 90,
+   "s": 1,
+   "col": null,
+   "tag": "bed"
+  },
+  {
+   "n": "ClassicNightstand_01",
+   "p": [
+    0.4,
+    3.2,
+    5.0
+   ],
+   "r": 90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "ArmChair_01",
+   "p": [
+    5.1,
+    3.2,
+    4.75
+   ],
+   "r": -40,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "horse",
+   "p": [
+    2.6,
+    3.2,
+    4.5
+   ],
+   "r": 60,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "bulb",
+   "p": [
+    3.2,
+    5.35,
+    6
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "GothicBed_01",
+   "p": [
+    1.15,
+    3.2,
+    9.3
+   ],
+   "r": 90,
+   "s": 1,
+   "col": null,
+   "tag": "bed"
+  },
+  {
+   "n": "ClassicNightstand_01",
+   "p": [
+    0.4,
+    3.2,
+    10.55
+   ],
+   "r": 90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "vintage_oil_lamp",
+   "p": [
+    0.4,
+    3.902,
+    10.6
+   ],
+   "r": 0,
+   "s": 0.7,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "GothicCommode_01",
+   "p": [
+    3.0,
+    3.2,
+    8.42
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "rug",
+   "p": [
+    2.9,
+    3.212,
+    10.4
+   ],
+   "r": 0,
+   "s": 0.8,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "side_table_01",
+   "p": [
+    0.5,
+    3.2,
+    11.5
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "hanging_picture_frame_02",
+   "p": [
+    2.99,
+    4.8,
+    8.12
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "old_bed_frame",
+   "p": [
+    15.35,
+    3.2,
+    10.8
+   ],
+   "r": 180,
+   "s": 1,
+   "col": null,
+   "tag": "bed"
+  },
+  {
+   "n": "mattress",
+   "p": [
+    15.35,
+    3.66,
+    10.8
+   ],
+   "r": 180,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "painted_wooden_nightstand",
+   "p": [
+    14.5,
+    3.2,
+    11.6
+   ],
+   "r": 180,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "suitcase",
+   "p": [
+    13.0,
+    3.2,
+    11.5
+   ],
+   "r": 170,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "vintage_oil_lamp",
+   "p": [
+    14.35,
+    3.817,
+    11.65
+   ],
+   "r": 0,
+   "s": 0.6,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "bath",
+   "p": [
+    15.5,
+    3.2,
+    7.0
+   ],
+   "r": 90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "sink",
+   "p": [
+    12.6,
+    3.2,
+    5.98
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "toilet",
+   "p": [
+    14.1,
+    3.2,
+    6.1
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "bulb",
+   "p": [
+    12.8,
+    5.35,
+    7
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "wooden_stool_01",
+   "p": [
+    11.0,
+    3.2,
+    8.0
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "old_bed_frame",
+   "p": [
+    12.3,
+    3.2,
+    1.0
+   ],
+   "r": 0,
+   "s": 0.82,
+   "col": null,
+   "tag": "bed"
+  },
+  {
+   "n": "mattress",
+   "p": [
+    12.3,
+    3.58,
+    1.0
+   ],
+   "r": 0,
+   "s": 0.82,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "old_bed_frame",
+   "p": [
+    14.5,
+    3.2,
+    1.0
+   ],
+   "r": 0,
+   "s": 0.82,
+   "col": null,
+   "tag": "bed"
+  },
+  {
+   "n": "mattress",
+   "p": [
+    14.5,
+    3.58,
+    1.0
+   ],
+   "r": 0,
+   "s": 0.82,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "side_table_01",
+   "p": [
+    12.9,
+    3.2,
+    5.25
+   ],
+   "r": 180,
+   "s": 1.1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "horse",
+   "p": [
+    11.2,
+    3.2,
+    3.9
+   ],
+   "r": 120,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "wheelchair_01",
+   "p": [
+    15.2,
+    3.2,
+    3.0
+   ],
+   "r": -70,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "rug_round",
+   "p": [
+    13.2,
+    3.212,
+    3.2
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "vintage_oil_lamp",
+   "p": [
+    13.4,
+    4.06,
+    0.4
+   ],
+   "r": 0,
+   "s": 0.6,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "painted_wooden_nightstand",
+   "p": [
+    13.4,
+    3.2,
+    0.38
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "wooden_crate_02",
+   "p": [
+    6.6,
+    6.1,
+    6
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "projector_screen",
+   "p": [
+    3.9,
+    6.1,
+    6
+   ],
+   "r": 90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "vintage_day_bed",
+   "p": [
+    11.4,
+    6.1,
+    7.9
+   ],
+   "r": -90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "cardboard_box_01",
+   "p": [
+    8.0,
+    6.1,
+    3.3
+   ],
+   "r": 20,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "cardboard_box_01",
+   "p": [
+    8.6,
+    6.1,
+    3.2
+   ],
+   "r": -30,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "cardboard_box_01",
+   "p": [
+    8.2,
+    6.445,
+    3.2
+   ],
+   "r": 50,
+   "s": 0.8,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "Rockingchair_01",
+   "p": [
+    5.2,
+    6.1,
+    8.0
+   ],
+   "r": 120,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "marble_bust",
+   "p": [
+    10.2,
+    6.1,
+    3.2
+   ],
+   "r": 10,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "old_bed_frame",
+   "p": [
+    4.6,
+    6.1,
+    3.6
+   ],
+   "r": 90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "mannequin",
+   "p": [
+    7.0,
+    6.1,
+    8.6
+   ],
+   "r": 160,
+   "s": 1,
+   "col": null,
+   "tag": "mannequin"
+  },
+  {
+   "n": "crate_closed",
+   "p": [
+    12.0,
+    6.1,
+    6.2
+   ],
+   "r": -80,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "wooden_lantern_01",
+   "p": [
+    10.9,
+    6.1,
+    5.3
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "wine_barrel_01",
+   "p": [
+    5.6,
+    -3.0,
+    11.4
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "wine_barrel_01",
+   "p": [
+    5.55,
+    -3.0,
+    10.55
+   ],
+   "r": 30,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "Shelf_01",
+   "p": [
+    10.75,
+    -3.0,
+    11.0
+   ],
+   "r": -90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "crate_closed",
+   "p": [
+    10.35,
+    -3.0,
+    9.9
+   ],
+   "r": 90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "bulb",
+   "p": [
+    8.0,
+    -0.95,
+    8.8
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "bottle",
+   "p": [
+    10.75,
+    -2.07,
+    10.8
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "bottle_b",
+   "p": [
+    10.75,
+    -2.07,
+    11.05
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "bottle",
+   "p": [
+    10.75,
+    -1.73,
+    11.25
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "boiler_tank",
+   "p": [
+    14.6,
+    -3.0,
+    8.4
+   ],
+   "r": -90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "wooden_crate_01",
+   "p": [
+    11.7,
+    -3.0,
+    6.2
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "trash_can",
+   "p": [
+    15.4,
+    -3.0,
+    11.4
+   ],
+   "r": 30,
+   "s": 0.8,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "rusted_spade_01",
+   "p": [
+    15.8,
+    -3.0,
+    6.0
+   ],
+   "r": -60,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "suitcase",
+   "p": [
+    1.0,
+    -3.0,
+    0.5
+   ],
+   "r": 5,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "suitcase_b",
+   "p": [
+    1.8,
+    -3.0,
+    0.45
+   ],
+   "r": -4,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "suitcase_b",
+   "p": [
+    2.7,
+    -3.0,
+    0.5
+   ],
+   "r": 8,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "suitcase",
+   "p": [
+    3.6,
+    -3.0,
+    0.45
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "suitcase_b",
+   "p": [
+    1.3,
+    -2.43,
+    0.5
+   ],
+   "r": 3,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "suitcase_b",
+   "p": [
+    2.3,
+    -2.43,
+    0.47
+   ],
+   "r": -6,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "suitcase",
+   "p": [
+    3.2,
+    -2.43,
+    0.45
+   ],
+   "r": 4,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "suitcase_b",
+   "p": [
+    1.9,
+    -1.86,
+    0.47
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "suitcase_b",
+   "p": [
+    0.45,
+    -3.0,
+    2.0
+   ],
+   "r": 88,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "suitcase",
+   "p": [
+    0.45,
+    -3.0,
+    2.9
+   ],
+   "r": 94,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "suitcase_b",
+   "p": [
+    0.45,
+    -2.43,
+    2.4
+   ],
+   "r": 90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "round_wooden_table_01",
+   "p": [
+    4.4,
+    -3.0,
+    3.2
+   ],
+   "r": 0,
+   "s": 0.8,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "vintage_pocket_watch",
+   "p": [
+    4.6,
+    -2.194,
+    3.0
+   ],
+   "r": 40,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "mannequin",
+   "p": [
+    7.9,
+    -3.0,
+    1.0
+   ],
+   "r": -45,
+   "s": 1,
+   "col": null,
+   "tag": "mannequin"
+  },
+  {
+   "n": "mannequin",
+   "p": [
+    7.2,
+    -3.0,
+    0.7
+   ],
+   "r": -20,
+   "s": 1,
+   "col": null,
+   "tag": "mannequin"
+  },
+  {
+   "n": "vintage_crutches_01",
+   "p": [
+    0.4,
+    -3.0,
+    4.9
+   ],
+   "r": 80,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "bulb",
+   "p": [
+    4.4,
+    -0.95,
+    3.2
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "wooden_crate_02",
+   "p": [
+    0.5,
+    -3.0,
+    7.8
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "bulb",
+   "p": [
+    2.5,
+    -0.95,
+    7.2
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "old_bed_frame",
+   "p": [
+    4.35,
+    -3.0,
+    10.9
+   ],
+   "r": 180,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "mattress",
+   "p": [
+    4.35,
+    -2.54,
+    10.9
+   ],
+   "r": 180,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "wooden_bucket_01",
+   "p": [
+    3.3,
+    -3.0,
+    11.5
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "bulb",
+   "p": [
+    2.5,
+    -0.95,
+    10.3
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "steel_frame_shelves_01",
+   "p": [
+    16.45,
+    0.0,
+    9.5
+   ],
+   "r": 90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "old_tyre",
+   "p": [
+    20.6,
+    0.0,
+    6.2
+   ],
+   "r": -60,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "old_tyre",
+   "p": [
+    20.4,
+    0.0,
+    6.0
+   ],
+   "r": 20,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "metal_toolbox",
+   "p": [
+    16.45,
+    0.92,
+    9.4
+   ],
+   "r": 90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "wooden_ladder",
+   "p": [
+    20.4,
+    0.0,
+    11.0
+   ],
+   "r": -90,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "bulb",
+   "p": [
+    18.6,
+    2.25,
+    7.0
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "cardboard_box_01",
+   "p": [
+    16.45,
+    0.48,
+    9.9
+   ],
+   "r": 90,
+   "s": 0.8,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "steel_frame_shelves_01",
+   "p": [
+    22.6,
+    0.0,
+    -10.2
+   ],
+   "r": -90,
+   "s": 0.95,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "wooden_axe",
+   "p": [
+    19.2,
+    0.0,
+    -9.4
+   ],
+   "r": 90,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "handsaw_wood",
+   "p": [
+    22.55,
+    1.3,
+    -10.45
+   ],
+   "r": 80,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "bulb",
+   "p": [
+    21,
+    1.95,
+    -10.2
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "wine_barrel_01",
+   "p": [
+    19.6,
+    0.0,
+    -9.2
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "rusted_spade_01",
+   "p": [
+    -1.0,
+    -0.2,
+    -10.4
+   ],
+   "r": 30,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "grave",
+   "p": [
+    -2.6,
+    -0.05,
+    -11.4
+   ],
+   "r": 3,
+   "s": 1,
+   "col": null,
+   "tag": "grave_EDITH"
+  },
+  {
+   "n": "grave",
+   "p": [
+    -1.7,
+    -0.05,
+    -11.4
+   ],
+   "r": -4,
+   "s": 1,
+   "col": null,
+   "tag": "grave_CLARA"
+  },
+  {
+   "n": "grave",
+   "p": [
+    -0.8,
+    -0.05,
+    -11.4
+   ],
+   "r": 2,
+   "s": 1,
+   "col": null,
+   "tag": "grave_THOMAS"
+  },
+  {
+   "n": "wooden_crate_01",
+   "p": [
+    6.3,
+    0.0,
+    -1.1
+   ],
+   "r": 15,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "wine_barrel_01",
+   "p": [
+    10.3,
+    0.0,
+    -0.9
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "trash_can",
+   "p": [
+    15.2,
+    0.0,
+    -1.0
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "wooden_bucket_01",
+   "p": [
+    4.4,
+    -0.02,
+    -7.2
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "sconce",
+   "p": [
+    13.9,
+    1.9,
+    -0.2
+   ],
+   "r": 180,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "sconce",
+   "p": [
+    9.0,
+    1.75,
+    12.2
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": null
+  },
+  {
+   "n": "sign",
+   "p": [
+    5.4,
+    -0.03,
+    26.6
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "car_player",
+   "p": [
+    12.8,
+    -0.03,
+    32.4
+   ],
+   "r": 78,
+   "s": 1,
+   "col": null,
+   "tag": null
+  },
+  {
+   "n": "large_iron_gate",
+   "p": [
+    8,
+    -0.03,
+    28.0
+   ],
+   "r": 0,
+   "s": 1,
+   "col": false,
+   "tag": "gate"
+  },
+  {
+   "n": "street_lamp_01",
+   "p": [
+    10.6,
+    -0.03,
+    27.2
+   ],
+   "r": 0,
+   "s": 1,
+   "col": null,
+   "tag": null
+  }
+ ],
+ "lights": [
+  {
+   "id": "fire",
+   "p": [
+    0.75,
+    0.45,
+    9.2
+   ],
+   "k": "fire",
+   "e": 1.6,
+   "r": 5.5,
+   "c": [
+    1,
+    0.45,
+    0.16
+   ],
+   "sh": true
+  },
+  {
+   "id": "parlour",
+   "p": [
+    5.45,
+    1.5,
+    7.0
+   ],
+   "k": "lamp",
+   "e": 0.8,
+   "r": 4.5,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "dining",
+   "p": [
+    2.8,
+    2.0,
+    3.1
+   ],
+   "k": "ceiling",
+   "e": 0.75,
+   "r": 5,
+   "c": [
+    1,
+    0.66,
+    0.36
+   ],
+   "sh": true
+  },
+  {
+   "id": "hall",
+   "p": [
+    7.4,
+    1.95,
+    9.2
+   ],
+   "k": "ceiling",
+   "e": 0.9,
+   "r": 6,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "hall_back",
+   "p": [
+    8.45,
+    1.75,
+    4.6
+   ],
+   "k": "sconce",
+   "e": 0.45,
+   "r": 4,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "kitchen",
+   "p": [
+    13.1,
+    1.95,
+    3.15
+   ],
+   "k": "ceiling",
+   "e": 0.8,
+   "r": 5.5,
+   "c": [
+    1,
+    0.8,
+    0.55
+   ],
+   "sh": true
+  },
+  {
+   "id": "utility",
+   "p": [
+    12.8,
+    2.2,
+    7.1
+   ],
+   "k": "bulb",
+   "e": 0.6,
+   "r": 4.5,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "office",
+   "p": [
+    12.5,
+    1.2,
+    11.0
+   ],
+   "k": "desk",
+   "e": 0.7,
+   "r": 4,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "landing",
+   "p": [
+    6.6,
+    4.82,
+    8.3
+   ],
+   "k": "lamp",
+   "e": 0.55,
+   "r": 5,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "landing_back",
+   "p": [
+    6.4,
+    4.95,
+    3.9
+   ],
+   "k": "sconce",
+   "e": 0.4,
+   "r": 4,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "room1",
+   "p": [
+    3.15,
+    4.8,
+    0.55
+   ],
+   "k": "lamp",
+   "e": 0.5,
+   "r": 4.5,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "room2",
+   "p": [
+    3.2,
+    5.3,
+    6
+   ],
+   "k": "bulb",
+   "e": 0.35,
+   "r": 4.5,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "room3",
+   "p": [
+    0.55,
+    4.3,
+    10.6
+   ],
+   "k": "lamp",
+   "e": 0.7,
+   "r": 5,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "room4",
+   "p": [
+    14.35,
+    4.15,
+    11.5
+   ],
+   "k": "lamp",
+   "e": 0.4,
+   "r": 4,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "bath",
+   "p": [
+    12.8,
+    5.3,
+    7
+   ],
+   "k": "bulb",
+   "e": 0.5,
+   "r": 4.5,
+   "c": [
+    0.85,
+    0.95,
+    0.85
+   ],
+   "sh": true
+  },
+  {
+   "id": "nursery",
+   "p": [
+    13.4,
+    4.45,
+    0.6
+   ],
+   "k": "lamp",
+   "e": 0.45,
+   "r": 5,
+   "c": [
+    1,
+    0.6,
+    0.4
+   ],
+   "sh": true
+  },
+  {
+   "id": "attic",
+   "p": [
+    10.9,
+    6.6,
+    5.3
+   ],
+   "k": "lamp",
+   "e": 0.45,
+   "r": 5,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "cellar",
+   "p": [
+    8.0,
+    -1.0,
+    8.8
+   ],
+   "k": "bulb",
+   "e": 0.5,
+   "r": 5.5,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "boiler",
+   "p": [
+    13.6,
+    -2.45,
+    8.4
+   ],
+   "k": "fire",
+   "e": 1.0,
+   "r": 4.5,
+   "c": [
+    1,
+    0.4,
+    0.12
+   ],
+   "sh": true
+  },
+  {
+   "id": "luggage",
+   "p": [
+    4.4,
+    -1.0,
+    3.2
+   ],
+   "k": "bulb",
+   "e": 0.35,
+   "r": 5,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "passage",
+   "p": [
+    2.5,
+    -1.0,
+    7.2
+   ],
+   "k": "bulb",
+   "e": 0.35,
+   "r": 4.5,
+   "c": [
+    1,
+    0.6,
+    0.4
+   ],
+   "sh": true
+  },
+  {
+   "id": "cell",
+   "p": [
+    2.5,
+    -1.0,
+    10.3
+   ],
+   "k": "bulb",
+   "e": 0.25,
+   "r": 4.5,
+   "c": [
+    0.8,
+    0.9,
+    1
+   ],
+   "sh": true
+  },
+  {
+   "id": "garage",
+   "p": [
+    18.6,
+    2.2,
+    7.0
+   ],
+   "k": "bulb",
+   "e": 0.5,
+   "r": 5.5,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "shed",
+   "p": [
+    21,
+    1.9,
+    -10.2
+   ],
+   "k": "bulb",
+   "e": 0.4,
+   "r": 4.5,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "yard",
+   "p": [
+    13.2,
+    2.3,
+    -0.4
+   ],
+   "k": "yard",
+   "e": 0.7,
+   "r": 8,
+   "c": [
+    1,
+    0.75,
+    0.45
+   ],
+   "sh": true
+  },
+  {
+   "id": "porch",
+   "p": [
+    9.0,
+    1.95,
+    12.6
+   ],
+   "k": "yard",
+   "e": 1.2,
+   "r": 9,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "carlight",
+   "p": [
+    14.9,
+    0.75,
+    31.9
+   ],
+   "k": "car",
+   "e": 0.0,
+   "r": 14,
+   "c": [
+    1,
+    0.85,
+    0.6
+   ],
+   "sh": true
+  },
+  {
+   "id": "sign",
+   "p": [
+    5.4,
+    0.5,
+    27.3
+   ],
+   "k": "lamp",
+   "e": 0.5,
+   "r": 4,
+   "c": [
+    1,
+    0.72,
+    0.42
+   ],
+   "sh": true
+  },
+  {
+   "id": "gate",
+   "p": [
+    10.6,
+    3.4,
+    27.2
+   ],
+   "k": "yard",
+   "e": 1.2,
+   "r": 10,
+   "c": [
+    1,
+    0.8,
+    0.55
+   ],
+   "sh": true
+  }
+ ],
+ "act": [
+  {
+   "t": "piano",
+   "id": "piano",
+   "p": [
+    1.9,
+    0.0,
+    6.98
+   ],
+   "r": 0
+  },
+  {
+   "t": "hide",
+   "id": "h_parlour",
+   "p": [
+    5.0,
+    0.0,
+    11.25
+   ],
+   "r": 180,
+   "model": "GothicCabinet_01",
+   "style": "wardrobe",
+   "label": "wardrobe",
+   "s": 1
+  },
+  {
+   "t": "look",
+   "id": "portrait",
+   "p": [
+    0.13,
+    1.55,
+    9.2
+   ],
+   "r": 90,
+   "model": "portrait",
+   "note": "portrait"
+  },
+  {
+   "t": "note",
+   "id": "newspaper",
+   "p": [
+    2.05,
+    0.528,
+    9.3
+   ],
+   "r": 70,
+   "model": "newspaper"
+  },
+  {
+   "t": "seating",
+   "id": "seating",
+   "p": [
+    2.8,
+    0.82,
+    3.1
+   ],
+   "r": 90
+  },
+  {
+   "t": "sideboard",
+   "id": "sideboard",
+   "p": [
+    3.0,
+    0.0,
+    0.46
+   ],
+   "r": 0,
+   "model": "vintage_cabinet_01"
+  },
+  {
+   "t": "container",
+   "id": "c_dining",
+   "p": [
+    5.58,
+    0.0,
+    5.35
+   ],
+   "r": -90,
+   "region": "MAIN",
+   "model": "GothicCommode_01",
+   "label": "Search the drawers",
+   "s": 1
+  },
+  {
+   "t": "hide",
+   "id": "h_table",
+   "p": [
+    2.8,
+    0.0,
+    3.1
+   ],
+   "r": 90,
+   "model": "",
+   "style": "table",
+   "label": "tablecloth",
+   "s": 1
+  },
+  {
+   "t": "clock",
+   "id": "clock",
+   "p": [
+    6.32,
+    0.0,
+    7.0
+   ],
+   "r": 90,
+   "model": "vintage_grandfather_clock_01"
+  },
+  {
+   "t": "guestbook",
+   "id": "guestbook",
+   "p": [
+    8.62,
+    1.08,
+    8.95
+   ],
+   "r": -90
+  },
+  {
+   "t": "bell",
+   "id": "bell",
+   "p": [
+    8.6,
+    1.08,
+    8.2
+   ],
+   "r": -90
+  },
+  {
+   "t": "note",
+   "id": "house_rules",
+   "p": [
+    8.55,
+    1.085,
+    8.55
+   ],
+   "r": -80,
+   "model": "note"
+  },
+  {
+   "t": "container",
+   "id": "c_hall",
+   "p": [
+    6.41,
+    0.0,
+    4.75
+   ],
+   "r": 90,
+   "region": "MAIN",
+   "model": "GothicCommode_01",
+   "label": "Search the drawers",
+   "s": 1
+  },
+  {
+   "t": "hide",
+   "id": "h_hall",
+   "p": [
+    7.05,
+    0.0,
+    0.68
+   ],
+   "r": 0,
+   "model": "GothicCabinet_01",
+   "style": "wardrobe",
+   "label": "wardrobe",
+   "s": 1
+  },
+  {
+   "t": "frontdoor",
+   "id": "frontdoor",
+   "p": [
+    8,
+    0.0,
+    11.9
+   ],
+   "r": 180
+  },
+  {
+   "t": "container",
+   "id": "c_dresser",
+   "p": [
+    10.5,
+    0.0,
+    3.6
+   ],
+   "r": 90,
+   "region": "MAIN",
+   "model": "painted_wooden_cabinet_02",
+   "label": "Search the dresser",
+   "s": 1
+  },
+  {
+   "t": "dumbwaiter",
+   "id": "lift_g",
+   "p": [
+    15.45,
+    0.0,
+    5.15
+   ],
+   "r": -90,
+   "dest": "U"
+  },
+  {
+   "t": "tea",
+   "id": "tea",
+   "p": [
+    11.65,
+    0.92,
+    0.42
+   ],
+   "r": 0
+  },
+  {
+   "t": "drawer",
+   "id": "c_counter",
+   "p": [
+    11.35,
+    0.0,
+    0.42
+   ],
+   "r": 0,
+   "region": "MAIN",
+   "label": "Search the kitchen drawers"
+  },
+  {
+   "t": "container",
+   "id": "c_utility",
+   "p": [
+    11.3,
+    0.0,
+    8.1
+   ],
+   "r": 180,
+   "region": "MAIN",
+   "model": "painted_wooden_cabinet",
+   "label": "Search the cabinet",
+   "s": 1
+  },
+  {
+   "t": "hide",
+   "id": "h_utility",
+   "p": [
+    12.95,
+    0.0,
+    8.08
+   ],
+   "r": 180,
+   "model": "linen_press",
+   "style": "wardrobe",
+   "label": "linen press",
+   "s": 1
+  },
+  {
+   "t": "safe",
+   "id": "safe",
+   "p": [
+    15.5,
+    0.0,
+    11.35
+   ],
+   "r": -90
+  },
+  {
+   "t": "note",
+   "id": "ledger",
+   "p": [
+    13.25,
+    0.712,
+    10.95
+   ],
+   "r": 10,
+   "model": "book_open"
+  },
+  {
+   "t": "pickup",
+   "id": "room4_key",
+   "p": [
+    10.13,
+    1.5,
+    11.4
+   ],
+   "r": 90,
+   "item": "room4_key",
+   "hook": true
+  },
+  {
+   "t": "container",
+   "id": "c_landing",
+   "p": [
+    6.41,
+    3.2,
+    8.0
+   ],
+   "r": 90,
+   "region": "MAIN",
+   "model": "GothicCommode_01",
+   "label": "Search the drawers",
+   "s": 1
+  },
+  {
+   "t": "ladder",
+   "id": "ladder_up",
+   "p": [
+    9.3,
+    3.2,
+    11.2
+   ],
+   "r": 0,
+   "dest": "A"
+  },
+  {
+   "t": "hide",
+   "id": "h_bed1",
+   "p": [
+    0.68,
+    3.2,
+    1.25
+   ],
+   "r": 0,
+   "model": "",
+   "style": "bed",
+   "label": "bed",
+   "s": 1
+  },
+  {
+   "t": "container",
+   "id": "c_room1",
+   "p": [
+    3.5,
+    3.2,
+    0.42
+   ],
+   "r": 0,
+   "region": "MAIN",
+   "model": "GothicCommode_01",
+   "label": "Search the drawers",
+   "s": 1
+  },
+  {
+   "t": "musicbox",
+   "id": "musicbox",
+   "p": [
+    5.4,
+    3.752,
+    0.5
+   ],
+   "r": -20
+  },
+  {
+   "t": "hide",
+   "id": "h_room1",
+   "p": [
+    4.7,
+    3.2,
+    3.3
+   ],
+   "r": 180,
+   "model": "GothicCabinet_01",
+   "style": "wardrobe",
+   "label": "wardrobe",
+   "s": 1
+  },
+  {
+   "t": "container",
+   "id": "c_chest",
+   "p": [
+    0.45,
+    3.2,
+    3.2
+   ],
+   "r": 90,
+   "region": "MAIN",
+   "model": "treasure_chest",
+   "label": "Search the chest",
+   "s": 1
+  },
+  {
+   "t": "note",
+   "id": "room1_note",
+   "p": [
+    3.7,
+    4.414,
+    0.42
+   ],
+   "r": 15,
+   "model": "note"
+  },
+  {
+   "t": "hide",
+   "id": "h_bed2",
+   "p": [
+    1.15,
+    3.2,
+    6.2
+   ],
+   "r": 90,
+   "model": "",
+   "style": "bed",
+   "label": "bed",
+   "s": 1
+  },
+  {
+   "t": "container",
+   "id": "c_room2",
+   "p": [
+    3.0,
+    3.2,
+    7.58
+   ],
+   "r": 180,
+   "region": "ROOM2",
+   "model": "GothicCommode_01",
+   "label": "Search the drawers",
+   "s": 1
+  },
+  {
+   "t": "hide",
+   "id": "h_room2",
+   "p": [
+    4.75,
+    3.2,
+    7.3
+   ],
+   "r": 180,
+   "model": "GothicCabinet_01",
+   "style": "wardrobe",
+   "label": "wardrobe",
+   "s": 1
+  },
+  {
+   "t": "pickup",
+   "id": "card_edith",
+   "p": [
+    2.9,
+    4.416,
+    7.55
+   ],
+   "r": 200,
+   "item": "card_edith"
+  },
+  {
+   "t": "note",
+   "id": "ruth_wall",
+   "p": [
+    0.75,
+    4.2,
+    7.55
+   ],
+   "r": 180,
+   "model": "note",
+   "pinned": true
+  },
+  {
+   "t": "hide",
+   "id": "h_bed3",
+   "p": [
+    1.15,
+    3.2,
+    9.3
+   ],
+   "r": 90,
+   "model": "",
+   "style": "bed",
+   "label": "bed",
+   "s": 1
+  },
+  {
+   "t": "bed",
+   "id": "bed",
+   "p": [
+    1.3,
+    3.75,
+    9.3
+   ],
+   "r": 90
+  },
+  {
+   "t": "hide",
+   "id": "h_room3",
+   "p": [
+    4.9,
+    3.2,
+    8.68
+   ],
+   "r": 0,
+   "model": "GothicCabinet_01",
+   "style": "wardrobe",
+   "label": "wardrobe",
+   "s": 1
+  },
+  {
+   "t": "floorboard",
+   "id": "floorboard",
+   "p": [
+    4.3,
+    3.2,
+    11.1
+   ],
+   "r": 0
+  },
+  {
+   "t": "suitcase_mine",
+   "id": "suitcase_mine",
+   "p": [
+    2.8,
+    3.2,
+    11.5
+   ],
+   "r": 0
+  },
+  {
+   "t": "pickup",
+   "id": "card_thomas",
+   "p": [
+    2.9,
+    4.416,
+    8.42
+   ],
+   "r": 10,
+   "item": "card_thomas"
+  },
+  {
+   "t": "note",
+   "id": "scratches",
+   "p": [
+    5.87,
+    3.7,
+    11.2
+   ],
+   "r": -90,
+   "model": "scratches",
+   "pinned": true
+  },
+  {
+   "t": "hide",
+   "id": "h_bed4",
+   "p": [
+    15.35,
+    3.2,
+    10.8
+   ],
+   "r": 180,
+   "model": "",
+   "style": "bed",
+   "label": "bed",
+   "s": 1
+  },
+  {
+   "t": "container",
+   "id": "c_room4",
+   "p": [
+    11.2,
+    3.2,
+    11.58
+   ],
+   "r": 180,
+   "region": "ROOM4",
+   "model": "GothicCommode_01",
+   "label": "Search the drawers",
+   "s": 1
+  },
+  {
+   "t": "hide",
+   "id": "h_room4",
+   "p": [
+    12.3,
+    3.2,
+    8.98
+   ],
+   "r": 0,
+   "model": "GothicCabinet_01",
+   "style": "wardrobe",
+   "label": "wardrobe",
+   "s": 1
+  },
+  {
+   "t": "note",
+   "id": "ines_note",
+   "p": [
+    14.5,
+    3.82,
+    11.6
+   ],
+   "r": 170,
+   "model": "note"
+  },
+  {
+   "t": "hide",
+   "id": "h_bath",
+   "p": [
+    15.5,
+    3.2,
+    7.0
+   ],
+   "r": -90,
+   "model": "",
+   "style": "bath",
+   "label": "shower curtain",
+   "s": 1
+  },
+  {
+   "t": "medcab",
+   "id": "medcab",
+   "p": [
+    12.6,
+    4.65,
+    5.8
+   ],
+   "r": 0
+  },
+  {
+   "t": "hide",
+   "id": "h_bed5",
+   "p": [
+    12.3,
+    3.2,
+    1.0
+   ],
+   "r": 0,
+   "model": "",
+   "style": "bed",
+   "label": "bed",
+   "s": 0.82
+  },
+  {
+   "t": "dollhouse",
+   "id": "dollhouse",
+   "p": [
+    12.9,
+    3.806,
+    5.25
+   ],
+   "r": 180
+  },
+  {
+   "t": "dumbwaiter",
+   "id": "lift_u",
+   "p": [
+    15.45,
+    3.2,
+    5.15
+   ],
+   "r": -90,
+   "dest": "G"
+  },
+  {
+   "t": "pickup",
+   "id": "card_clara",
+   "p": [
+    14.5,
+    3.76,
+    1.2
+   ],
+   "r": 25,
+   "item": "card_clara"
+  },
+  {
+   "t": "note",
+   "id": "nursery_note",
+   "p": [
+    12.3,
+    3.76,
+    1.25
+   ],
+   "r": -15,
+   "model": "note"
+  },
+  {
+   "t": "ladder",
+   "id": "ladder_down",
+   "p": [
+    9.3,
+    6.1,
+    8.4
+   ],
+   "r": 0,
+   "dest": "U"
+  },
+  {
+   "t": "projector",
+   "id": "projector",
+   "p": [
+    6.6,
+    6.566,
+    6
+   ],
+   "r": -90
+  },
+  {
+   "t": "suitcase_ruth",
+   "id": "suitcase_ruth",
+   "p": [
+    11.6,
+    6.1,
+    4.6
+   ],
+   "r": -90
+  },
+  {
+   "t": "fusebox",
+   "id": "fusebox",
+   "p": [
+    7.6,
+    -1.85,
+    11.78
+   ],
+   "r": 180,
+   "model": "power_box_01"
+  },
+  {
+   "t": "hide",
+   "id": "h_cellar",
+   "p": [
+    9.0,
+    -3.0,
+    11.6
+   ],
+   "r": 180,
+   "model": "locker",
+   "style": "wardrobe",
+   "label": "locker",
+   "s": 1
+  },
+  {
+   "t": "pickup",
+   "id": "battery",
+   "p": [
+    10.3,
+    -2.69,
+    9.9
+   ],
+   "r": 20,
+   "item": "battery"
+  },
+  {
+   "t": "container",
+   "id": "c_cellar",
+   "p": [
+    5.65,
+    -3.0,
+    9.0
+   ],
+   "r": 90,
+   "region": "CELLAR",
+   "model": "vintage_wooden_drawer_01",
+   "label": "Search the drawers",
+   "s": 0.8
+  },
+  {
+   "t": "valves",
+   "id": "valves",
+   "p": [
+    13.2,
+    -3.0,
+    11.85
+   ],
+   "r": 180
+  },
+  {
+   "t": "container",
+   "id": "c_boiler",
+   "p": [
+    11.6,
+    -3.0,
+    11.3
+   ],
+   "r": 90,
+   "region": "CELLAR",
+   "model": "treasure_chest",
+   "label": "Search the chest",
+   "s": 0.9
+  },
+  {
+   "t": "note",
+   "id": "boiler_note",
+   "p": [
+    11.95,
+    -2.644,
+    6.2
+   ],
+   "r": 10,
+   "model": "note"
+  },
+  {
+   "t": "note",
+   "id": "belongings",
+   "p": [
+    4.4,
+    -2.194,
+    3.2
+   ],
+   "r": 30,
+   "model": "note"
+  },
+  {
+   "t": "hide",
+   "id": "h_luggage",
+   "p": [
+    2.9,
+    -3.0,
+    5.0
+   ],
+   "r": 180,
+   "model": "GothicCabinet_01",
+   "style": "wardrobe",
+   "label": "wardrobe",
+   "s": 1
+  },
+  {
+   "t": "steam",
+   "id": "steam",
+   "p": [
+    4.2,
+    -3.0,
+    7.2
+   ],
+   "r": 90
+  },
+  {
+   "t": "pickup",
+   "id": "crowbar",
+   "p": [
+    0.6,
+    -2.98,
+    6.4
+   ],
+   "r": 40,
+   "item": "crowbar"
+  },
+  {
+   "t": "ines",
+   "id": "ines",
+   "p": [
+    1.1,
+    -3.0,
+    11.2
+   ],
+   "r": 60
+  },
+  {
+   "t": "note",
+   "id": "ines_cell",
+   "p": [
+    2.2,
+    -1.8,
+    11.86
+   ],
+   "r": 180,
+   "model": "scratches",
+   "pinned": true
+  },
+  {
+   "t": "car",
+   "id": "car",
+   "p": [
+    18.7,
+    0.0,
+    8.9
+   ],
+   "r": 0,
+   "model": "covered_car"
+  },
+  {
+   "t": "shutter",
+   "id": "shutter",
+   "p": [
+    18.6,
+    0.0,
+    12
+   ],
+   "r": 0
+  },
+  {
+   "t": "note",
+   "id": "car_note",
+   "p": [
+    16.45,
+    0.925,
+    9.75
+   ],
+   "r": 100,
+   "model": "note"
+  },
+  {
+   "t": "pickup",
+   "id": "bolt_cutters",
+   "p": [
+    22.55,
+    0.88,
+    -10.0
+   ],
+   "r": 0,
+   "item": "bolt_cutters"
+  },
+  {
+   "t": "pickup",
+   "id": "petrol",
+   "p": [
+    19.8,
+    0.0,
+    -11.3
+   ],
+   "r": 30,
+   "item": "petrol"
+  },
+  {
+   "t": "padlock",
+   "id": "shed_lock",
+   "p": [
+    20.4,
+    1.1,
+    -8.38
+   ],
+   "r": 0
+  },
+  {
+   "t": "well",
+   "id": "well",
+   "p": [
+    3,
+    0.0,
+    -8
+   ],
+   "r": 0
+  },
+  {
+   "t": "note",
+   "id": "graves",
+   "p": [
+    -1.7,
+    0.55,
+    -11.3
+   ],
+   "r": 0,
+   "model": "",
+   "invisible": true
+  }
+ ],
+ "spots": [
+  {
+   "id": "s0",
+   "region": "MAIN",
+   "p": [
+    2.05,
+    0.53,
+    8.6
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s1",
+   "region": "MAIN",
+   "p": [
+    3.45,
+    0.44,
+    9.8
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s2",
+   "region": "MAIN",
+   "p": [
+    0.75,
+    0.53,
+    11.3
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s3",
+   "region": "MAIN",
+   "p": [
+    2.4,
+    0.96,
+    0.5
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s4",
+   "region": "MAIN",
+   "p": [
+    5.55,
+    1.22,
+    5.6
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s5",
+   "region": "MAIN",
+   "p": [
+    0.5,
+    0.01,
+    5.8
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s6",
+   "region": "MAIN",
+   "p": [
+    6.4,
+    1.22,
+    4.55
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s7",
+   "region": "MAIN",
+   "p": [
+    8.75,
+    1.09,
+    9.25
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s8",
+   "region": "MAIN",
+   "p": [
+    9.6,
+    0.01,
+    11.0
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s9",
+   "region": "MAIN",
+   "p": [
+    13.25,
+    0.87,
+    3.4
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s10",
+   "region": "MAIN",
+   "p": [
+    15.6,
+    0.92,
+    2.45
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s11",
+   "region": "MAIN",
+   "p": [
+    10.5,
+    1.5,
+    1.65
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s12",
+   "region": "MAIN",
+   "p": [
+    14.6,
+    0.36,
+    6.1
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s13",
+   "region": "MAIN",
+   "p": [
+    11.1,
+    1.19,
+    8.05
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s14",
+   "region": "MAIN",
+   "p": [
+    15.55,
+    0.49,
+    6.9
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s15",
+   "region": "MAIN",
+   "p": [
+    6.4,
+    4.42,
+    7.75
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s16",
+   "region": "MAIN",
+   "p": [
+    7.2,
+    3.21,
+    0.4
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s17",
+   "region": "MAIN",
+   "p": [
+    0.7,
+    3.82,
+    0.9
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s18",
+   "region": "MAIN",
+   "p": [
+    5.7,
+    3.21,
+    2.85
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s19",
+   "region": "ROOM2",
+   "p": [
+    0.4,
+    3.905,
+    5.0
+   ],
+   "bulky": true
+  },
+  {
+   "id": "s20",
+   "region": "ROOM2",
+   "p": [
+    5.1,
+    3.7,
+    4.75
+   ],
+   "bulky": true
+  },
+  {
+   "id": "s21",
+   "region": "MAIN",
+   "p": [
+    11.0,
+    3.65,
+    8.0
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s22",
+   "region": "MAIN",
+   "p": [
+    14.1,
+    4.06,
+    5.95
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s23",
+   "region": "NURSERY",
+   "p": [
+    10.6,
+    3.21,
+    5.2
+   ],
+   "bulky": true
+  },
+  {
+   "id": "s24",
+   "region": "ATTIC",
+   "p": [
+    8.6,
+    6.46,
+    3.2
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s25",
+   "region": "ATTIC",
+   "p": [
+    12.0,
+    6.42,
+    6.2
+   ],
+   "bulky": true
+  },
+  {
+   "id": "s26",
+   "region": "ATTIC",
+   "p": [
+    5.2,
+    6.11,
+    4.6
+   ],
+   "bulky": true
+  },
+  {
+   "id": "s27",
+   "region": "CELLAR",
+   "p": [
+    10.75,
+    -2.075,
+    10.6
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s28",
+   "region": "CELLAR",
+   "p": [
+    5.6,
+    -2.12,
+    11.4
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s29",
+   "region": "CELLAR",
+   "p": [
+    6.2,
+    -2.99,
+    6.2
+   ],
+   "bulky": true
+  },
+  {
+   "id": "s30",
+   "region": "CELLAR",
+   "p": [
+    11.6,
+    -2.64,
+    6.2
+   ],
+   "bulky": true
+  },
+  {
+   "id": "s31",
+   "region": "CELLAR",
+   "p": [
+    15.2,
+    -2.99,
+    11.2
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s32",
+   "region": "CELLAR",
+   "p": [
+    4.2,
+    -2.19,
+    3.4
+   ],
+   "bulky": false
+  },
+  {
+   "id": "s33",
+   "region": "CELLAR",
+   "p": [
+    6.0,
+    -2.99,
+    4.9
+   ],
+   "bulky": true
+  },
+  {
+   "id": "s34",
+   "region": "YARD",
+   "p": [
+    16.4,
+    0.01,
+    7.8
+   ],
+   "bulky": true
+  },
+  {
+   "id": "s35",
+   "region": "YARD",
+   "p": [
+    6.3,
+    0.33,
+    -1.1
+   ],
+   "bulky": true
+  },
+  {
+   "id": "s36",
+   "region": "YARD",
+   "p": [
+    15.6,
+    -0.02,
+    -6.0
+   ],
+   "bulky": true
+  },
+  {
+   "id": "s37",
+   "region": "YARD",
+   "p": [
+    -3.6,
+    -0.02,
+    -5.0
+   ],
+   "bulky": true
+  }
+ ],
+ "ramps": [
+  [
+   8.8,
+   10,
+   1.2,
+   3.2,
+   5.7,
+   0.0
+  ],
+  [
+   8.8,
+   10,
+   1.2,
+   0.0,
+   5.7,
+   -3.0
+  ]
+ ],
+ "patrol": [
+  {
+   "n": "hall",
+   "p": [
+    7.4,
+    0.0,
+    10.4
+   ],
+   "w": 2
+  },
+  {
+   "n": "hall_back",
+   "p": [
+    7.6,
+    0.0,
+    2.4
+   ],
+   "w": 2
+  },
+  {
+   "n": "parlour",
+   "p": [
+    4.4,
+    0.0,
+    10.2
+   ],
+   "w": 2
+  },
+  {
+   "n": "parlour2",
+   "p": [
+    3.0,
+    0.0,
+    7.7
+   ],
+   "w": 1
+  },
+  {
+   "n": "dining",
+   "p": [
+    4.9,
+    0.0,
+    2.4
+   ],
+   "w": 2
+  },
+  {
+   "n": "dining2",
+   "p": [
+    1.0,
+    0.0,
+    5.2
+   ],
+   "w": 1
+  },
+  {
+   "n": "kitchen",
+   "p": [
+    11.8,
+    0.0,
+    2.2
+   ],
+   "w": 2
+  },
+  {
+   "n": "kitchen2",
+   "p": [
+    14.4,
+    0.0,
+    3.8
+   ],
+   "w": 1
+  },
+  {
+   "n": "utility",
+   "p": [
+    11.6,
+    0.0,
+    6.9
+   ],
+   "w": 1
+  },
+  {
+   "n": "office",
+   "p": [
+    11.4,
+    0.0,
+    10.4
+   ],
+   "w": 1
+  },
+  {
+   "n": "office2",
+   "p": [
+    14.2,
+    0.0,
+    9.6
+   ],
+   "w": 1
+  },
+  {
+   "n": "landing",
+   "p": [
+    7.5,
+    3.2,
+    9.4
+   ],
+   "w": 2
+  },
+  {
+   "n": "landing2",
+   "p": [
+    7.4,
+    3.2,
+    3.0
+   ],
+   "w": 2
+  },
+  {
+   "n": "room1",
+   "p": [
+    4.4,
+    3.2,
+    1.7
+   ],
+   "w": 2
+  },
+  {
+   "n": "room2",
+   "p": [
+    3.6,
+    3.2,
+    5.8
+   ],
+   "w": 1
+  },
+  {
+   "n": "room3",
+   "p": [
+    4.0,
+    3.2,
+    10.3
+   ],
+   "w": 2
+  },
+  {
+   "n": "room4",
+   "p": [
+    11.8,
+    3.2,
+    10.4
+   ],
+   "w": 1
+  },
+  {
+   "n": "bath",
+   "p": [
+    12.4,
+    3.2,
+    7.2
+   ],
+   "w": 1
+  },
+  {
+   "n": "nursery",
+   "p": [
+    11.6,
+    3.2,
+    2.6
+   ],
+   "w": 1
+  },
+  {
+   "n": "cellar",
+   "p": [
+    7.6,
+    -3.0,
+    8.0
+   ],
+   "w": 1
+  },
+  {
+   "n": "boiler",
+   "p": [
+    12.6,
+    -3.0,
+    9.8
+   ],
+   "w": 1
+  },
+  {
+   "n": "luggage",
+   "p": [
+    5.8,
+    -3.0,
+    3.8
+   ],
+   "w": 1
+  },
+  {
+   "n": "passage",
+   "p": [
+    2.4,
+    -3.0,
+    7.2
+   ],
+   "w": 1
+  },
+  {
+   "n": "yard",
+   "p": [
+    11.0,
+    0.0,
+    -3.0
+   ],
+   "w": 1
+  },
+  {
+   "n": "well",
+   "p": [
+    5.2,
+    0.0,
+    -6.6
+   ],
+   "w": 1
+  },
+  {
+   "n": "yard2",
+   "p": [
+    18.5,
+    0.0,
+    -4.0
+   ],
+   "w": 1
+  },
+  {
+   "n": "garage",
+   "p": [
+    17.2,
+    0.0,
+    7.0
+   ],
+   "w": 1
+  }
+ ],
+ "creaks": [
+  [
+   7.4,
+   0.0,
+   5.4
+  ],
+  [
+   7.0,
+   0.0,
+   8.2
+  ],
+  [
+   4.8,
+   0.0,
+   8.0
+  ],
+  [
+   4.9,
+   0.0,
+   1.2
+  ],
+  [
+   9.4,
+   0.0,
+   4.6
+  ],
+  [
+   7.5,
+   3.2,
+   6.9
+  ],
+  [
+   7.4,
+   3.2,
+   1.6
+  ],
+  [
+   4.6,
+   3.2,
+   10.0
+  ],
+  [
+   5.0,
+   3.2,
+   5.6
+  ],
+  [
+   12.0,
+   3.2,
+   3.4
+  ],
+  [
+   8.3,
+   3.2,
+   10.2
+  ],
+  [
+   4.9,
+   3.2,
+   2.4
+  ]
+ ],
+ "wires": [
+  {
+   "p": [
+    7.4,
+    0.0,
+    6.2
+   ],
+   "r": 0,
+   "night": 2
+  },
+  {
+   "p": [
+    7.4,
+    3.2,
+    4.6
+   ],
+   "r": 0,
+   "night": 2
+  },
+  {
+   "p": [
+    11.4,
+    0.0,
+    7.1
+   ],
+   "r": 90,
+   "night": 2
+  },
+  {
+   "p": [
+    5.0,
+    0.0,
+    3.0
+   ],
+   "r": 90,
+   "night": 3
+  },
+  {
+   "p": [
+    7.4,
+    3.2,
+    8.9
+   ],
+   "r": 0,
+   "night": 3
+  },
+  {
+   "p": [
+    8.0,
+    -3.0,
+    7.4
+   ],
+   "r": 0,
+   "night": 3
+  },
+  {
+   "p": [
+    12.5,
+    0.0,
+    4.6
+   ],
+   "r": 0,
+   "night": 4
+  },
+  {
+   "p": [
+    5.2,
+    0.0,
+    9.2
+   ],
+   "r": 90,
+   "night": 4
+  },
+  {
+   "p": [
+    9.3,
+    3.2,
+    7.0
+   ],
+   "r": 90,
+   "night": 4
+  }
+ ]
+}
