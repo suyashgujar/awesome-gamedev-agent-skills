@@ -114,7 +114,10 @@ func save() -> void:
 func read_save() -> Dictionary:
 	if not FileAccess.file_exists(save_path):
 		return {}
-	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(save_path))
+	var j := JSON.new()
+	if j.parse(FileAccess.get_file_as_string(save_path)) != OK:
+		return {}
+	var d: Variant = j.data
 	if d is Dictionary and int(d.get("version", 0)) == VERSION and d.has("codes") and d.has("where") and d.has("flags"):
 		return d
 	return {}

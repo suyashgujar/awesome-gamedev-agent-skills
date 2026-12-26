@@ -140,7 +140,10 @@ def horse():
     m.box("cloth_red", (.2, .22, .03), (0, .02, .6), bevel=.01); m.tube("black", [(0, .25, .5), (0, .33, .45), (0, .36, .3)], [.03, .025, .008]); m.sphere("black", .009, (.05, -.38, .8), seg=6); m.sphere("black", .009, (-.05, -.38, .8), seg=6); m.box("black", (.012, .14, .1), (0, -.24, .77), (-30, 0, 0)); m.obj()
 @model
 def mannequin():
-    m = Mesh("mannequin"); m.lathe("iron", [(.2, 0), (.19, .02), (.02, .04), (.015, .8)]); m.lathe("cloth_cream", [(.0, .78), (.13, .8), (.17, .9), (.12, 1.08), (.16, 1.28), (.17, 1.4), (.08, 1.48), (.055, 1.5), (.055, 1.57), (0, 1.58)], scale=(1, .72, 1)); m.box("cloth_blue", (.36, .27, .62), (0, 0, 1.12), bevel=.09, seg=3); m.sphere("cloth_cream", .1, (0, 0, 1.68), (.82, .92, 1.2)); m.obj()
+    m = Mesh("mannequin"); m.lathe("iron", [(.2, 0), (.19, .025), (.03, .05), (.022, .8)])
+    m.lathe("cloth_blue", [(0, .76), (.15, .77), (.185, .86), (.17, .98), (.145, 1.10), (.165, 1.24), (.19, 1.36), (.185, 1.42), (.13, 1.475), (.075, 1.50)], scale=(1, .70, 1))
+    for s in (-1, 1): m.sphere("cloth_blue", .075, (s * .175, 0, 1.40), (1, .85, .95)); m.cyl("cloth_blue", .055, .30, (s * .215, 0, 1.24), (0, -s * 9, 0), seg=14)
+    m.lathe("cloth_cream", [(.07, 1.47), (.056, 1.51), (.052, 1.56), (0, 1.60)]); m.sphere("cloth_cream", .1, (0, 0, 1.68), (.80, .95, 1.25)); m.obj()
 @model
 def bath():
     m = Mesh("bath"); sc = lambda k, z: [((.8 * k) * abs(Co(a)) ** .6 * (1 if Co(a) > 0 else -1), (.37 * k) * abs(S(a)) ** .6 * (1 if S(a) > 0 else -1), z) for a in [i * math.tau / 32 for i in range(32)]]
@@ -228,7 +231,7 @@ def dollhouse():
     for x, y, z, c in ((-.2, -.05, .025, "cloth_blue"), (-.13, -.04, .025, "pink"), (.12, -.05, .235, "cloth_cream")): m.cyl(c, .014, .05, (x, y, z + .025), r2=.006, seg=10); m.sphere("ivory", .012, (x, y, z + .06), seg=8)
     m.obj(); f = Mesh("front"); f.box(w, (.7, .014, .44), (.35, 0, .23)); [f.box("black", (.09, .017, .1), (.35 + x, 0, z)) for x in (-.23, 0, .23) for z in (.34,)]; [f.box("black", (.09, .017, .1), (.35 + x, 0, .12)) for x in (-.23, .23)]; f.box("cloth_red", (.09, .017, .16), (.35, 0, .1)); f.obj((-.35, -.168, 0))
 @model
-def floorboard(): m = Mesh("board"); m.box("wood_old", (.86, .14, .022), (.43, 0, .008), bevel=.003); [m.cyl("iron", .005, .004, (x, y, .02), seg=6) for x in (.04, .82) for y in (-.04, .04)]; m.obj((-.43, 0, 0)); h = Mesh("hole"); h.box("black", (.84, .13, .004), (0, 0, .001)); h.obj()
+def floorboard(): defmat("board_wood", "dark_wooden_planks", 1.0, (.42, .36, .3)); m = Mesh("board"); m.box("board_wood", (.86, .14, .022), (.43, 0, .008), bevel=.003); [m.cyl("iron", .005, .004, (x, y, .02), seg=6) for x in (.04, .82) for y in (-.04, .04)]; m.obj((-.43, 0, 0)); h = Mesh("hole"); h.box("black", (.84, .13, .004), (0, 0, .001)); h.obj()
 @model
 def boiler_tank():
     m = Mesh("boiler"); m.cyl("rust", .62, 1.5, (0, 0, .95), seg=28); m.sphere("rust", .62, (0, 0, 1.7), (1, 1, .35), 24); m.cyl("iron", .68, .22, (0, 0, .11), seg=28); [m.ring("iron", .63, .02, (0, 0, z)) for z in (.4, 1.0, 1.55)]; [m.sphere("iron", .018, (.63 * Co(a), .63 * S(a), z), seg=6) for z in (.46, 1.49) for a in [i * math.tau / 20 for i in range(20)]]; m.box("iron", (.46, .1, .4), (0, -.6, .55), bevel=.02); m.tube("rust", [(0, .1, 1.8), (0, .1, 2.3), (0, .7, 2.4), (0, 1.3, 2.4)], .13, 14); m.tube("rust", [(-.5, 0, 1.6), (-.8, 0, 1.9), (-.8, 0, 2.6)], .05); m.tube("rust", [(.55, 0, .5), (.95, 0, .5), (.95, 0, 2.6)], .05); m.tube("brass", [(.3, -.55, 1.3), (.3, -.75, 1.3)], .015); m.cyl("ivory", .07, .03, (.3, -.76, 1.3), (90, 0, 0)); [m.box("ember2", (.05, .02, .22), (-.12 + i * .08, -.66, .55)) for i in range(4)]; m.obj()
@@ -257,7 +260,7 @@ def chain():
     for i in range(17): x = -.48 + i * .06; z = -.09 * (1 - (x / .48) ** 2); m.M = xf((x, 0, z), (90 * (i % 2), 0, 0)) @ Matrix.Diagonal((1.6, 1, 1, 1)); m.ring("iron", .02, .0055, seg=12)
     m.M = Matrix.Identity(4); m.box("brass", (.07, .03, .06), (0, -.02, -.14), bevel=.005); m.ring("steel", .022, .006, (0, -.02, -.11), (90, 0, 0), 16, math.pi); m.obj()
 @model
-def board(): m = Mesh("board"); m.box("planks", (1.42, .028, .16), (0, 0, 0), bevel=.004); [m.cyl("iron", .009, .008, (x, -.016, y), (90, 0, 0), seg=8) for x in (-.62, .62) for y in (-.04, .04)]; m.obj()
+def board(): defmat("board_wood", "dark_wooden_planks", 1.0, (.42, .36, .3)); m = Mesh("board"); m.box("board_wood", (1.42, .028, .16), (0, 0, 0), bevel=.004); [m.cyl("iron", .009, .008, (x, -.016, y), (90, 0, 0), seg=8) for x in (-.62, .62) for y in (-.04, .04)]; m.obj()
 @model
 def garage_shutter(): m = Mesh("shutter"); [m.box("rust", (2.7, .03, .11), (0, 0, .06 + i * .115), bevel=.012) for i in range(20)]; m.box("iron", (.3, .03, .03), (0, .035, .1)); m.obj()
 @model

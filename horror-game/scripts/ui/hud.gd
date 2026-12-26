@@ -10,7 +10,7 @@ var _say_t := 0.0
 var _toast_t := 0.0
 
 func _ready() -> void:
-	set_anchors_preset(PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
 	_prompt = _line(0.5, 0.56, 22)
 	_say = _line(0.5, 0.80, 25)
@@ -50,12 +50,14 @@ func _process(dt: float) -> void:
 	_hand.visible = show_
 	if show_:
 		_prompt.text = ""
+		_prompt.anchor_top = 0.9 if player.hiding else 0.56
+		_prompt.anchor_bottom = _prompt.anchor_top
 		if player.hiding:
 			_prompt.text = "E   Come out"
 		elif player.target and player.target.prompt() != "":
 			_prompt.text = "E   " + player.target.prompt()
 		var h := Game.in_hand()
-		_hand.text = "" if h == "" else "%s\n%s" % [Data.ITEMS[h][0], "Right mouse to throw" if h == "bottle" else "Q to put down"]
+		_hand.text = "" if h == "" else "%s\n%s" % [Data.ITEMS[h][0], "Right mouse to throw" if h.begins_with("bottle") else "Q to put down"]
 	queue_redraw()
 
 func _draw() -> void:

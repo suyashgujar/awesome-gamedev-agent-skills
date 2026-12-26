@@ -212,7 +212,7 @@ func begin_night(card := true) -> void:
 	player.breath = 1.0
 	pell.vanish()
 	UI.danger(0.0)
-	Game.state.where = Game.state.where            # items keep their places from night to night
+	_set_bottles()                                 # everything else keeps its place from night to night
 	refresh()
 	_dress()
 	Game.save()
@@ -229,6 +229,15 @@ func begin_night(card := true) -> void:
 	player.frozen = false
 	if int(Game.state.night) == 1 and Settings.at("tips") and not Game.flag("room3_open"):
 		Game.say.emit("Room 3. Locked in. Those marks on the wall by the door, low down... I know those." )
+
+## Something to throw. He tidies the empties back into place every day.
+const BOTTLES := {"bottle": Vector3(13.3, 0.87, 2.72), "bottle_2": Vector3(10.35, -3.0, 9.6), "bottle_3": Vector3(6.25, 3.2, 5.3)}
+
+func _set_bottles() -> void:
+	for b: String in BOTTLES:
+		if Game.where(b) != "hand":
+			Game.state.where[b] = "at:%.2f,%.2f,%.2f" % [BOTTLES[b].x, BOTTLES[b].y, BOTTLES[b].z]
+	Game.items_changed.emit()
 
 ## The house gets worse each night.
 func _dress() -> void:
@@ -254,7 +263,7 @@ func _dress() -> void:
 	house.lamp("carlight").on = false
 	for g: Node in house.tagged("gate"):
 		g.visible = true
-	var guests := [[Vector3(1.35, 0, 3.1), 90.0, 2], [Vector3(2.8, 0, 4.95), 180.0, 3], [Vector3(7.4, 3.2, 1.0), 0.0, 4], [Vector3(2.0, 3.2, 11.4), 160.0, 5]]
+	var guests := [[Vector3(1.5, -0.3, 3.1), 90.0, 2], [Vector3(2.8, -0.3, 4.8), 180.0, 3], [Vector3(7.4, 3.2, 1.0), 0.0, 4], [Vector3(2.0, 3.2, 11.4), 160.0, 5]]
 	for g: Array in guests:
 		if stage >= g[2]:
 			var m := Models.make("mannequin")
@@ -306,12 +315,13 @@ func _caught() -> void:
 	var d := pell.global_position - player.global_position
 	d.y = 0
 	d = d.normalized() if d.length() > 0.05 else -player.global_basis.z
-	pell.global_position = player.global_position + d * 0.62
+	pell.global_position = player.global_position + d * 1.02
 	pell.rotation.y = atan2(-d.x, -d.z)
 	pell.play("grab")
 	Sfx.bed("music", "", 0, 0.2)
 	Sfx.ui("sting_catch", 1)
 	player.shake(0.9)
+	_face_light()
 	var t := 0.0
 	while t < 1.05 and not Game.has_meta("fast"):
 		UI._face(player, pell, get_process_delta_time() * 3.0)
@@ -329,6 +339,16 @@ func _caught() -> void:
 		return
 	await UI.card("\"%s\"" % Data.CATCH_LINES[(int(Game.state.caught) - 1) % Data.CATCH_LINES.size()], 2.2)
 	begin_night()
+
+## A little light from below, so the face is the last thing you see.
+func _face_light() -> void:
+	var o := OmniLight3D.new()
+	o.light_color = Color(1.0, 0.78, 0.55)
+	o.light_energy = 0.9
+	o.omni_range = 1.6
+	player.cam.add_child(o)
+	o.position = Vector3(0.1, -0.5, -0.35)
+	get_tree().create_timer(1.6, false).timeout.connect(o.queue_free)
 
 # ---- endings
 func ending(kind: String) -> void:
@@ -365,16 +385,18 @@ func ending(kind: String) -> void:
 	get_tree().get_first_node_in_group("main").to_title()
 
 ## Three turns of the starter while he comes for you.
+const CAR_DOOR := Vector3(17.2, 0, 8.8)      # where he has to stand to drag you out
+
 func _drive() -> bool:
 	_sit_player(Vector3(18.7, -0.25, 11.05), 180)
 	player.frozen = true
 	var was := pell.state
 	if was != Pell.ASLEEP:
-		pell.last_seen = Vector3(17.2, 0, 7.2)
+		pell.last_seen = CAR_DOOR
 	for i in 3:
 		Sfx.at("crank", player.global_position, 4, 1.0, 60)
 		if was != Pell.ASLEEP:
-			Game.noise(Vector3(17.6, 0, 7.6), 80.0, false)
+			Game.noise(CAR_DOOR, 80.0, false)
 		var t := 0.0
 		while t < 2.4:
 			await get_tree().physics_frame
@@ -382,7 +404,7 @@ func _drive() -> bool:
 			player.shake(0.1)
 			if pell.state == Pell.SCENE:             # he got there first
 				return false
-			if pell.global_position.distance_to(player.global_position) < 2.6 and pell.state not in [Pell.ASLEEP, Pell.GONE]:
+			if pell.global_position.distance_to(CAR_DOOR) < 1.5 and pell.state not in [Pell.ASLEEP, Pell.GONE]:
 				player.set_physics_process(true)
 				player.place(Vector3(17.2, 0.02, 9.0), 0)
 				pell._catch()
@@ -409,7 +431,7 @@ func _supper() -> void:
 	pell.scene(Vector3(2.8, 0.02, 1.42), 0)
 	pell.play("sit")
 	pell.state = Pell.SCENE
-	for g: Array in [[Vector3(1.45, -0.3, 3.1), 90.0], [Vector3(2.8, -0.3, 4.85), 180.0]]:
+	for g: Array in [[Vector3(1.5, -0.3, 3.1), 90.0], [Vector3(2.8, -0.3, 4.8), 180.0]]:
 		var m := Models.make("mannequin")
 		add_child(m)
 		m.global_position = g[0]

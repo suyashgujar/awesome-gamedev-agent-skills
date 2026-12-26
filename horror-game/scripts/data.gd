@@ -12,7 +12,7 @@ const ITEMS := {
 	"card_edith": ["Place card: Edith", "place_card"], "card_clara": ["Place card: Clara", "place_card"], "card_thomas": ["Place card: Thomas", "place_card"],
 	"winch_handle": ["Winch handle", "winch_handle"], "valve_wheel": ["Valve wheel", "valve_wheel"], "battery": ["Car battery", "battery"],
 	"petrol": ["Petrol can", "metal_jerrycan"], "bolt_cutters": ["Bolt cutters", "bolt_cutters_01"], "crowbar": ["Crowbar", "crowbar_01"],
-	"bottle": ["Empty bottle", "glass_bottle"],
+	"bottle": ["Empty bottle", "glass_bottle"], "bottle_2": ["Empty bottle", "glass_bottle"], "bottle_3": ["Empty bottle", "glass_bottle"],
 }
 const HAND := "hand"      # font styles used by the note screen
 const TYPED := "typed"

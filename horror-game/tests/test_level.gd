@@ -33,6 +33,16 @@ func run() -> void:
 		main.add_child(p)
 		ok(await reach(p, map), "can point at spot %s %s" % [s.id, s.p])
 		p.queue_free()
+	for b: String in Director.BOTTLES:
+		var p := Pickup.new()
+		p.cfg = {"item": b, "loose": true}
+		p.position = Director.BOTTLES[b]
+		main.add_child(p)
+		ok(await reach(p, map), "can point at %s" % b)
+		var q := PhysicsRayQueryParameters3D.create(p.position + Vector3.UP * 0.1, p.position + Vector3.DOWN * 0.2, 1)
+		var under := player.get_world_3d().direct_space_state.intersect_ray(q)
+		ok(not under.is_empty() and absf(under.position.y - p.position.y) < 0.06, "%s stands on something: %s" % [b, under.get("position")])
+		p.queue_free()
 
 func reach(u: Usable, map: RID) -> bool:
 	u.visible = true

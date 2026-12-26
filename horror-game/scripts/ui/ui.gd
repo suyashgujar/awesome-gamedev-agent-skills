@@ -38,11 +38,11 @@ func _ready() -> void:
 	add_child(over)
 	_fade = ColorRect.new()
 	_fade.color = Color.BLACK
-	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	over.add_child(_fade)
 	_card = Look.label("", 34, "title")
-	_card.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_card.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_card.anchor_left = 0.22
 	_card.anchor_right = 0.78
 	_card.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -55,7 +55,7 @@ func _ready() -> void:
 
 func _shade(parent: Node, path: String) -> ColorRect:
 	var r := ColorRect.new()
-	r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	r.material = ShaderMaterial.new()
 	r.material.shader = load(path)

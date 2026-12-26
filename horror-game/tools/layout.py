@@ -83,8 +83,9 @@ def S(region, lv, x, z, y, bulky=False):
 def BOX(region, lv, id, name, x, z, rot, label, s=1, size=None):
     """Furniture that can be searched."""
     T(lv, "container", id, x, z, rot, region=region, model=name, label=label, s=s)
-def HIDE(lv, id, name, x, z, rot, style="wardrobe", label="wardrobe", s=1):
-    T(lv, "hide", id, x, z, rot, model=name, style=style, label=label, s=s)
+def HIDE(lv, id, name, x, z, rot, style="wardrobe", label="wardrobe", s=1, half=.5):
+    """half: from the middle of a bed to its open edge."""
+    T(lv, "hide", id, x, z, rot, model=name, style=style, label=label, s=s, half=half)
 
 # ---- Parlour
 P("G", "fireplace", .3, 9.2, 90); L("G", "fire", .75, 9.2, .45, "fire", 1.6, 5.5, (1, .45, .16))
@@ -169,14 +170,14 @@ P("U", "rug_round", 2.8, 2.1, 0, .012, col=False); T("U", "note", "room1_note", 
 P("U", "vintage_oil_lamp", 3.15, .4, 0, 1.212, .7, False); L("U", "room1", 3.15, .55, 1.6, "lamp", .5, 4.5)
 S("MAIN", "U", .7, .9, .62); S("MAIN", "U", 5.7, 2.85, .01)
 # ---- Room 2 (Ruth and Sam, 1998)
-P("U", "GothicBed_01", 1.15, 6.2, 90, tag="bed"); HIDE("U", "h_bed2", "", 1.15, 6.2, 90, "bed", "bed")
+P("U", "GothicBed_01", 1.15, 6.2, 90, tag="bed"); HIDE("U", "h_bed2", "", 1.15, 6.2, 90, "bed", "bed", half=.8)
 P("U", "ClassicNightstand_01", .4, 5.0, 90); BOX("ROOM2", "U", "c_room2", "GothicCommode_01", 3.0, 7.58, 180, "Search the drawers")
 P("U", "ArmChair_01", 5.1, 4.75, -40); HIDE("U", "h_room2", "GothicCabinet_01", 4.75, 7.3, 180)
 T("U", "pickup", "card_edith", 2.9, 7.55, 200, 1.216, item="card_edith"); T("U", "note", "ruth_wall", .75, 7.55, 180, 1.0, model="note", pinned=True)
 P("U", "horse", 2.6, 4.5, 60, col=False); P("U", "bulb", 3.2, 6, 0, 2.15, col=False); L("U", "room2", 3.2, 6, 2.1, "bulb", .35, 4.5)
 S("ROOM2", "U", .4, 5.0, .705, True); S("ROOM2", "U", 5.1, 4.75, .5, True)
 # ---- Room 3 (Sam)
-P("U", "GothicBed_01", 1.15, 9.3, 90, tag="bed"); HIDE("U", "h_bed3", "", 1.15, 9.3, 90, "bed", "bed")
+P("U", "GothicBed_01", 1.15, 9.3, 90, tag="bed"); HIDE("U", "h_bed3", "", 1.15, 9.3, 90, "bed", "bed", half=.8)
 T("U", "bed", "bed", 1.3, 9.3, 90, .55)
 P("U", "ClassicNightstand_01", .4, 10.55, 90); P("U", "vintage_oil_lamp", .4, 10.6, 0, .702, .7, False); L("U", "room3", .55, 10.6, 1.1, "lamp", .7, 5)
 P("U", "GothicCommode_01", 3.0, 8.42, 0); HIDE("U", "h_room3", "GothicCabinet_01", 4.9, 8.68, 0)
@@ -244,7 +245,7 @@ P("G", "steel_frame_shelves_01", 22.6, -10.2, -90, s=.95); T("G", "pickup", "bol
 P("G", "wooden_axe", 19.2, -9.4, 90, col=False); P("G", "handsaw_wood", 22.55, -10.45, 80, 1.3, col=False); L("G", "shed", 21, -10.2, 1.9, "bulb", .4, 4.5); P("G", "bulb", 21, -10.2, 0, 1.95, col=False)
 P("G", "wine_barrel_01", 19.6, -9.2, 0)
 # ---- Yard
-T("G", "padlock", "shed_lock", 20.4, -8.38, 0, 1.1); T("G", "well", "well", 3, -8); P("G", "rusted_spade_01", -1.0, -10.4, 30, -.2, col=False)
+T("G", "padlock", "shed_lock", 20.62, -8.29, 0, 1.0); T("G", "well", "well", 3, -8); P("G", "rusted_spade_01", -1.0, -10.4, 30, -.2, col=False)
 for i, (x, n) in enumerate([(-2.6, "EDITH"), (-1.7, "CLARA"), (-.8, "THOMAS")]): P("G", "grave", x, -11.4, [3, -4, 2][i], -.05, tag="grave_" + n)
 T("G", "note", "graves", -1.7, -11.3, 0, .55, model="", invisible=True); P("G", "wooden_crate_01", 6.3, -1.1, 15); P("G", "wine_barrel_01", 10.3, -.9, 0); P("G", "trash_can", 15.2, -1.0, 0)
 P("G", "wooden_bucket_01", 4.4, -7.2, 0, -.02); L("G", "yard", 13.2, -.4, 2.3, "yard", .7, 8, (1, .75, .45)); P("G", "sconce", 13.9, -.2, 180, 1.9, col=False)

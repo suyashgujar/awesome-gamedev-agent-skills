@@ -3478,7 +3478,8 @@
    "model": "GothicCabinet_01",
    "style": "wardrobe",
    "label": "wardrobe",
-   "s": 1
+   "s": 1,
+   "half": 0.5
   },
   {
    "t": "look",
@@ -3550,7 +3551,8 @@
    "model": "",
    "style": "table",
    "label": "tablecloth",
-   "s": 1
+   "s": 1,
+   "half": 0.5
   },
   {
    "t": "clock",
@@ -3620,7 +3622,8 @@
    "model": "GothicCabinet_01",
    "style": "wardrobe",
    "label": "wardrobe",
-   "s": 1
+   "s": 1,
+   "half": 0.5
   },
   {
    "t": "frontdoor",
@@ -3705,7 +3708,8 @@
    "model": "linen_press",
    "style": "wardrobe",
    "label": "linen press",
-   "s": 1
+   "s": 1,
+   "half": 0.5
   },
   {
    "t": "safe",
@@ -3777,7 +3781,8 @@
    "model": "",
    "style": "bed",
    "label": "bed",
-   "s": 1
+   "s": 1,
+   "half": 0.5
   },
   {
    "t": "container",
@@ -3815,7 +3820,8 @@
    "model": "GothicCabinet_01",
    "style": "wardrobe",
    "label": "wardrobe",
-   "s": 1
+   "s": 1,
+   "half": 0.5
   },
   {
    "t": "container",
@@ -3854,7 +3860,8 @@
    "model": "",
    "style": "bed",
    "label": "bed",
-   "s": 1
+   "s": 1,
+   "half": 0.8
   },
   {
    "t": "container",
@@ -3882,7 +3889,8 @@
    "model": "GothicCabinet_01",
    "style": "wardrobe",
    "label": "wardrobe",
-   "s": 1
+   "s": 1,
+   "half": 0.5
   },
   {
    "t": "pickup",
@@ -3919,7 +3927,8 @@
    "model": "",
    "style": "bed",
    "label": "bed",
-   "s": 1
+   "s": 1,
+   "half": 0.8
   },
   {
    "t": "bed",
@@ -3943,7 +3952,8 @@
    "model": "GothicCabinet_01",
    "style": "wardrobe",
    "label": "wardrobe",
-   "s": 1
+   "s": 1,
+   "half": 0.5
   },
   {
    "t": "floorboard",
@@ -4000,7 +4010,8 @@
    "model": "",
    "style": "bed",
    "label": "bed",
-   "s": 1
+   "s": 1,
+   "half": 0.5
   },
   {
    "t": "container",
@@ -4028,7 +4039,8 @@
    "model": "GothicCabinet_01",
    "style": "wardrobe",
    "label": "wardrobe",
-   "s": 1
+   "s": 1,
+   "half": 0.5
   },
   {
    "t": "note",
@@ -4053,7 +4065,8 @@
    "model": "",
    "style": "bath",
    "label": "shower curtain",
-   "s": 1
+   "s": 1,
+   "half": 0.5
   },
   {
    "t": "medcab",
@@ -4077,7 +4090,8 @@
    "model": "",
    "style": "bed",
    "label": "bed",
-   "s": 0.82
+   "s": 0.82,
+   "half": 0.5
   },
   {
    "t": "dollhouse",
@@ -4176,7 +4190,8 @@
    "model": "locker",
    "style": "wardrobe",
    "label": "locker",
-   "s": 1
+   "s": 1,
+   "half": 0.5
   },
   {
    "t": "pickup",
@@ -4261,7 +4276,8 @@
    "model": "GothicCabinet_01",
    "style": "wardrobe",
    "label": "wardrobe",
-   "s": 1
+   "s": 1,
+   "half": 0.5
   },
   {
    "t": "steam",
@@ -4364,9 +4380,9 @@
    "t": "padlock",
    "id": "shed_lock",
    "p": [
-    20.4,
-    1.1,
-    -8.38
+    20.62,
+    1.0,
+    -8.29
    ],
    "r": 0
   },

@@ -59,12 +59,15 @@ func _ready() -> void:
 	m.particle_flag_align_y = true
 	_rain.process_material = m
 	var q := QuadMesh.new()
-	q.size = Vector2(0.008, 0.42)
+	q.size = Vector2(0.007, 0.42)
 	var mat := StandardMaterial3D.new()
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = Color(0.70, 0.78, 0.92, 0.20)
+	mat.albedo_color = Color(0.70, 0.78, 0.92, 0.28)
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
 	mat.roughness = 0.3
+	mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA      # no thick bars right in front of the eyes
+	mat.distance_fade_min_distance = 1.5
+	mat.distance_fade_max_distance = 5.0
 	q.material = mat
 	_rain.draw_pass_1 = q
 	add_child(_rain)

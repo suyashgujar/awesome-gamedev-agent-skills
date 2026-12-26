@@ -12,6 +12,7 @@ var link: NavigationLink3D
 var _tween: Tween
 var _close_at := 0.0
 var _by_pell := false
+var _solid_when_clear := false
 
 func setup() -> void:
 	body = $Leaf
@@ -23,6 +24,10 @@ func restore() -> void:
 	boarded = false
 	open = false
 	body.rotation.y = 0.0
+	_by_pell = false
+	if _tween:
+		_tween.kill()
+	body.collision_layer = 3
 	_refresh()
 
 func set_boarded(on: bool) -> void:
@@ -121,17 +126,27 @@ func _away_from(from: Vector3) -> float:
 
 func swing(angle: float, instant := false, slam := false) -> void:
 	open = absf(angle) > 0.01
+	if open:
+		_block(false)                    # an open leaf never traps you against a wall
 	if _tween:
 		_tween.kill()
 	if instant:
 		body.rotation.y = angle
+		_block(not open)
 		return
 	_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_tween.tween_property(body, "rotation:y", angle, 0.25 if slam else 0.75)
 	if open:
 		Sfx.at("door_open", aim_point(), -5)
 	else:
+		_tween.tween_callback(_block.bind(true))
 		_tween.tween_callback(func() -> void: Sfx.at("door_slam" if slam else "door_close", aim_point(), 0 if slam else -6))
+
+## Solid when shut, once nobody is standing in the frame.
+func _block(on: bool) -> void:
+	_solid_when_clear = on
+	if not on:
+		body.collision_layer = 2
 
 ## Pell walks through any door he is allowed to, and shuts it behind him.
 func pell_passes(from: Vector3, hurry: bool) -> void:
@@ -142,6 +157,12 @@ func pell_passes(from: Vector3, hurry: bool) -> void:
 		_close_at = 1.8 if not hurry else 6.0
 
 func _process(dt: float) -> void:
+	if _solid_when_clear:
+		var p: Player = get_tree().get_first_node_in_group("player")
+		var at := to_local(p.global_position) if p else Vector3(0, 9, 0)
+		if absf(at.z) > 0.3 or at.x < -0.2 or at.x > width + 0.2 or absf(at.y) > 1.5:
+			_solid_when_clear = false
+			body.collision_layer = 3
 	if _by_pell and open:
 		_close_at -= dt
 		if _close_at <= 0.0:

@@ -21,15 +21,15 @@
 	"materials":[
 		{
 			"doubleSided":true,
-			"name":"planks",
+			"name":"board_wood",
 			"normalTexture":{
 				"index":0
 			},
 			"pbrMetallicRoughness":{
 				"baseColorFactor":[
-					0.699999988079071,
-					0.6200000047683716,
-					0.550000011920929,
+					0.41999998688697815,
+					0.36000001430511475,
+					0.30000001192092896,
 					1
 				],
 				"baseColorTexture":{
@@ -116,18 +116,18 @@
 	"images":[
 		{
 			"mimeType":"image/jpeg",
-			"name":"raw_plank_wall_nor.jpg",
-			"uri":"../tex/raw_plank_wall_nor.jpg"
+			"name":"dark_wooden_planks_nor.jpg",
+			"uri":"../tex/dark_wooden_planks_nor.jpg"
 		},
 		{
 			"mimeType":"image/jpeg",
-			"name":"raw_plank_wall_diff.jpg",
-			"uri":"../tex/raw_plank_wall_diff.jpg"
+			"name":"dark_wooden_planks_diff.jpg",
+			"uri":"../tex/dark_wooden_planks_diff.jpg"
 		},
 		{
 			"mimeType":"image/jpeg",
-			"name":"raw_plank_wall_arm.jpg",
-			"uri":"../tex/raw_plank_wall_arm.jpg"
+			"name":"dark_wooden_planks_arm.jpg",
+			"uri":"../tex/dark_wooden_planks_arm.jpg"
 		},
 		{
 			"mimeType":"image/jpeg",

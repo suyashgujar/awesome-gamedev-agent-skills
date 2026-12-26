@@ -1,7 +1,7 @@
 class_name HideSpot extends Usable
 ## Somewhere to hide. Styles: wardrobe, bed, table, bath.
 
-const EYES := {"bed": 0.2, "table": 0.5, "bath": 0.95, "wardrobe": 1.45}
+const EYES := {"bed": 0.26, "table": 0.5, "bath": 0.95, "wardrobe": 1.45}
 var nailed := false: set = _set_nailed
 var occupied := false
 var style := "wardrobe"
@@ -11,7 +11,7 @@ func setup() -> void:
 	style = cfg.get("style", "wardrobe")
 	var s: float = cfg.get("s", 1.0)
 	match style:
-		"bed": hit = make_hit(Vector3(1.0, 0.34, 1.9) * Vector3(s, 1, s), Vector3(0, 0.19, 0))
+		"bed": hit = make_hit(Vector3(cfg.get("half", 0.5) * 2.0, 0.34, 1.9) * Vector3(s, 1, s), Vector3(0, 0.19, 0))
 		"table": hit = make_hit(Vector3(1.9, 0.6, 1.0), Vector3(0, 0.35, 0))
 		"bath": hit = make_hit(Vector3(1.7, 1.2, 0.8), Vector3(0, 0.75, 0))
 
@@ -57,7 +57,7 @@ func eye_point() -> Vector3:
 	var at := Vector3(0, EYES[style], 0)
 	if style == "wardrobe":
 		at.z = hit_at.z + hit_size.z / 2 + 0.03
-	return to_global(at + _side() * {"bed": 0.42, "table": 0.35, "bath": 0.3, "wardrobe": 0.0}[style])
+	return to_global(at + _side() * {"bed": cfg.get("half", 0.5) + 0.04, "table": 0.35, "bath": 0.3, "wardrobe": 0.0}[style])
 
 func eye_yaw() -> float:
 	var out := global_basis * (Vector3.BACK if style == "wardrobe" else _side())
@@ -83,4 +83,4 @@ func _side() -> Vector3:
 
 ## Where Pell stands to look inside.
 func front() -> Vector3:
-	return to_global(_side() * 1.05 if style != "wardrobe" else Vector3(0, 0, hit_at.z + hit_size.z / 2 + 0.65))
+	return to_global(_side() * (cfg.get("half", 0.5) + 0.55) if style != "wardrobe" else Vector3(0, 0, hit_at.z + hit_size.z / 2 + 0.65))

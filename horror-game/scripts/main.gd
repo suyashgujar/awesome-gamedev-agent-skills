@@ -25,10 +25,16 @@ func _load_house() -> void:
 	add_child(house)
 
 func _drop_world() -> void:
-	for n: Node in [director, pell, player, house, _cam]:
+	for n: Variant in [director, pell, player, house, _cam]:
 		if is_instance_valid(n):
-			n.get_parent().remove_child(n)
+			if n.get_parent():
+				n.get_parent().remove_child(n)
 			n.queue_free()
+	director = null
+	pell = null
+	player = null
+	house = null
+	_cam = null
 	for n: Node in get_tree().get_nodes_in_group("loose"):
 		n.queue_free()
 

@@ -18,7 +18,7 @@ func _init(m: String) -> void:
 	mode = m
 
 func _ready() -> void:
-	set_anchors_preset(PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	theme = Look.theme()
 	var shade := TextureRect.new()
 	var g := GradientTexture2D.new()
@@ -27,10 +27,10 @@ func _ready() -> void:
 	g.gradient.set_color(1, Color(0.01, 0.008, 0.006, 0.05 if mode == "title" else 0.75))
 	g.fill_to = Vector2(0.75, 0)
 	shade.texture = g
-	shade.set_anchors_preset(PRESET_FULL_RECT)
+	shade.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(shade)
 	_root = MarginContainer.new()
-	_root.set_anchors_preset(PRESET_FULL_RECT)
+	_root.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	_root.add_theme_constant_override("margin_left", 110)
 	_root.add_theme_constant_override("margin_top", 90)
 	_root.add_theme_constant_override("margin_bottom", 60)

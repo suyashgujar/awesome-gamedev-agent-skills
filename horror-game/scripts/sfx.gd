@@ -2,6 +2,7 @@ extends Node
 ## Autoload "Sfx": sounds in the world, sounds in the player's head, and the ambience and music beds.
 
 const DIR := "res://assets/audio/"
+var silent := false                     # sped-up tests: every sound is made and freed, but never reaches the mixer
 var _cache := {}
 var _beds := {}                         # slot -> AudioStreamPlayer
 
@@ -19,6 +20,8 @@ func _ready() -> void:
 
 ## A name such as "step_wood" picks one of step_wood1 to step_wood4.
 func stream(n: String, looped := false) -> AudioStream:
+	if silent:
+		return null
 	var pick := n
 	if not ResourceLoader.exists(DIR + n + ".ogg"):
 		pick = n + str(randi_range(1, 3 if n == "thunder" else 4))
@@ -41,7 +44,7 @@ func at(n: String, pos: Vector3, db := 0.0, pitch := 1.0, reach := 22.0) -> Audi
 	p.bus = "World"
 	add_child(p)
 	p.global_position = pos
-	p.finished.connect(p.queue_free)
+	_free_after(p)
 	p.play()
 	return p
 
@@ -64,7 +67,7 @@ func ui(n: String, db := 0.0, pitch := 1.0) -> void:
 	p.volume_db = db
 	p.pitch_scale = pitch
 	add_child(p)
-	p.finished.connect(p.queue_free)
+	_free_after(p)
 	p.play()
 
 ## Cross-fade a looping bed in one of the slots: "air", "weather", "music", "body".
@@ -93,3 +96,9 @@ func bed(slot: String, n: String, db := 0.0, fade := 2.0) -> void:
 func hush(fade := 1.0) -> void:
 	for slot: String in _beds.keys():
 		bed(slot, "", 0.0, fade)
+
+func _free_after(p: Node) -> void:
+	if silent:
+		get_tree().create_timer(1.0).timeout.connect(p.queue_free)
+	else:
+		p.finished.connect(p.queue_free)

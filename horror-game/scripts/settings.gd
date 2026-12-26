@@ -58,6 +58,7 @@ func apply() -> void:
 		if DisplayServer.window_get_mode() != mode:
 			DisplayServer.window_set_mode(mode)
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if values.vsync else DisplayServer.VSYNC_DISABLED)
+	Engine.max_fps = 240 if not OS.has_environment("GAME_TEST") else 0   # Godot 4.8's sound mixer needs a frame to last a few milliseconds
 	var q: int = values.quality
 	get_viewport().scaling_3d_scale = [0.7, 1.0, 1.0][q]
 	get_viewport().msaa_3d = Viewport.MSAA_2X if q == 2 else Viewport.MSAA_DISABLED

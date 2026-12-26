@@ -265,7 +265,10 @@ func _start_search(at: Vector3) -> void:
 	_checks = []
 	var room := get_tree().get_nodes_in_group("hide").filter(func(h: HideSpot) -> bool:
 		return not h.nailed and World.storey(h.global_position.y) == World.storey(at.y) and h.global_position.distance_to(at) < 7.5)
-	room.sort_custom(func(a: HideSpot, b: HideSpot) -> bool: return _interest(a, at) > _interest(b, at))
+	var score := {}
+	for h: HideSpot in room:
+		score[h] = _interest(h, at)
+	room.sort_custom(func(a: HideSpot, b: HideSpot) -> bool: return score[a] > score[b])
 	var most := 1 + int(Game.stage() >= 2) + int(Game.stage() >= 4) + int(int(Game.state.difficulty) == 2)
 	for h: HideSpot in room.slice(0, most):
 		_checks.append(h)

@@ -271,9 +271,10 @@ func drop() -> void:
 	Game.noise(p, 2.0 if crouching else 7.0)
 
 func throw() -> void:
-	if Game.in_hand() != "bottle":
+	var bottle := Game.in_hand()
+	if not bottle.begins_with("bottle"):
 		return
-	Game.state.where.erase("bottle")
+	Game.state.where.erase(bottle)
 	Game.items_changed.emit()
 	var b := ThrownBottle.new()
 	get_parent().add_child(b)

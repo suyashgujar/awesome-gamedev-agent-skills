@@ -29,3 +29,4 @@ for i in range(46):
     x, y = 26 + (i % 23) * 20 + r.randint(-3, 3), 36 + (i // 23) * 110; d.line((x, y, x + r.randint(-6, 6), y + 74 + r.randint(-9, 9)), (214, 204, 184, 220), 4)
     if i % 5 == 4: d.line((x - 84, y + 60, x + 6, y + 14), (214, 204, 184, 220), 4)
 im.save(O + "scratches_diff.png")
+r.seed(9); paper(700, 900, (196, 181, 146)).filter(ImageFilter.GaussianBlur(.7)).save(O + "page_diff.jpg", quality=88)      # blank sheet for the reading screen

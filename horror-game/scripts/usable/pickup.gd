@@ -36,6 +36,10 @@ func on_change() -> void:
 	visible = here
 	enable_hit(here)
 
+## Big things and bottles are carried in the hand, one at a time.
+func _in_hand() -> bool:
+	return item in Rules.BULKY or item.begins_with("bottle")
+
 func restore() -> void:
 	on_change()
 
@@ -43,12 +47,12 @@ func prompt() -> String:
 	if not visible:
 		return ""
 	var n: String = Data.ITEMS[item][0]
-	if item in Rules.BULKY + ["bottle"]:
+	if _in_hand():
 		return "Swap for %s" % n.to_lower() if Game.in_hand() != "" else "Carry %s" % n.to_lower()
 	return "Take %s" % n.to_lower()
 
 func use(p: Player) -> void:
-	if item in Rules.BULKY + ["bottle"]:
+	if _in_hand():
 		var old := Game.in_hand()
 		if old != "":
 			var at := p._feet()

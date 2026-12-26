@@ -11,10 +11,10 @@ var _draws: Array[Control] = []
 func open(k: String, t: Usable) -> void:
 	kind = k
 	thing = t
-	set_anchors_preset(PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	theme = Look.theme()
 	var c := CenterContainer.new()
-	c.set_anchors_preset(PRESET_FULL_RECT)
+	c.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(c)
 	var p := PanelContainer.new()
 	c.add_child(p)
@@ -60,7 +60,7 @@ func _make_clock() -> void:
 		var f := Look.font("title")
 		for i in 12:
 			var a := TAU * (i + 1) / 12.0
-			c.draw_string(f, m + Vector2(sin(a), -cos(a)) * 130 + Vector2(-20, 11), ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][i], HORIZONTAL_ALIGNMENT_CENTER, 40, 28, Look.INK)
+			c.draw_string(f, m + Vector2(sin(a), -cos(a)) * 130 + Vector2(-40, 10), ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][i], HORIZONTAL_ALIGNMENT_CENTER, 80, 28, Look.INK)
 		_hand_line(c, m, TAU * (now[0] % 12 + now[1] / 60.0) / 12.0, 72, 9, Look.INK)
 		_hand_line(c, m, TAU * now[1] / 60.0, 112, 5, Look.INK)
 		c.draw_circle(m, 9, Look.INK)))

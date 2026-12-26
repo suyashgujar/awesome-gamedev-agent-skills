@@ -13,7 +13,7 @@ void fragment() {
 		a = 1.0 - max(slit, slats * 0.75);
 		col += 0.012 * hash(floor(p.x * 60.0));
 	} else if (style == 1) {
-		a = max(smoothstep(0.42, 0.33, p.y + 0.01 * sin(p.x * 14.0)), smoothstep(0.80, 0.93, p.y));
+		a = max(smoothstep(0.36, 0.28, p.y + 0.01 * sin(p.x * 14.0)), smoothstep(0.86, 0.97, p.y));
 	} else if (style == 2) {
 		float edge = 0.40 + 0.035 * sin(p.x * 21.0) + 0.02 * sin(p.x * 47.0);
 		a = smoothstep(edge + 0.02, edge - 0.02, p.y) * 0.98;

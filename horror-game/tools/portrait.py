@@ -23,3 +23,12 @@ if not os.path.exists(P): render()
 im = ImageOps.autocontrast(Image.open(P).convert("L").crop((400, 200, 1420, 838)).resize((1000, 700)).filter(ImageFilter.GaussianBlur(1.1)), 1); im = ImageOps.colorize(im, (26, 18, 12), (214, 190, 148), (112, 84, 58)); SX, SY = 790, 585; d = ImageDraw.Draw(im); r = random.Random(3)
 for _ in range(120): a = r.uniform(0, 6.28); x, y = SX + r.gauss(0, 24), SY + r.gauss(0, 28); d.line((x - 46 * math.cos(a), y - 54 * math.sin(a), x + 46 * math.cos(a), y + 54 * math.sin(a)), (222, 206, 172), r.choice((1, 2, 2, 3)))
 im = im.filter(ImageFilter.GaussianBlur(.6)); im.save(f"{ASSETS}/tex/family_diff.jpg", quality=90)
+
+# Three faces for the birthday film: soft, close and overexposed
+import numpy as np
+src = Image.open(P).convert("L")
+def close(name, cx, cy, w):
+    h = int(w * .75); a = src.crop((cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2)).resize((768, 576)).filter(ImageFilter.GaussianBlur(5))
+    a = np.asarray(ImageOps.autocontrast(a, 2), float) / 255; y, x = np.mgrid[-1:1:576j, -1:1:768j]; v = np.clip(1.15 - .85 * (x * x + y * y), 0, 1); a = np.clip(a ** 1.5 * v * 1.1, 0, 1)
+    ImageOps.colorize(Image.fromarray((a * 255).astype("uint8")), (20, 11, 6), (236, 188, 120), (120, 72, 36)).save(f"{ASSETS}/tex/film_{name}.jpg", quality=88)
+close("edith", 1212, 430, 420); close("clara", 652, 730, 380); close("thomas", 1210, 745, 380)

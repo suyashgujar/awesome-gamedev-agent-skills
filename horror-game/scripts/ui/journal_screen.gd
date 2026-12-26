@@ -4,14 +4,14 @@ class_name JournalScreen extends Control
 var _reader: ScrollContainer
 
 func _ready() -> void:
-	set_anchors_preset(PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	theme = Look.theme()
 	var shade := ColorRect.new()
 	shade.color = Color(0.03, 0.026, 0.022, 0.93)
-	shade.set_anchors_preset(PRESET_FULL_RECT)
+	shade.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(shade)
 	var m := MarginContainer.new()
-	m.set_anchors_preset(PRESET_FULL_RECT)
+	m.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	for s: String in ["left", "right", "top", "bottom"]:
 		m.add_theme_constant_override("margin_" + s, 64)
 	add_child(m)
@@ -51,7 +51,7 @@ func _ready() -> void:
 	if not Game.state.notes.is_empty():
 		_open(Game.state.notes.back())
 	var foot := Look.label("Tab or Esc to close", 19, "ui", Look.DIM)
-	foot.set_anchors_preset(PRESET_BOTTOM_WIDE)
+	foot.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE)
 	foot.offset_top = -44
 	foot.offset_left = 64
 	add_child(foot)

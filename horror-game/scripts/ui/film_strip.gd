@@ -6,9 +6,10 @@ const NAMES := ["EDITH", "CLARA", "THOMAS"]
 var ages := []
 var _t := 0.0
 var _last := -1
+var _faces: Array[Texture2D] = [load("res://assets/tex/film_edith.jpg"), load("res://assets/tex/film_clara.jpg"), load("res://assets/tex/film_thomas.jpg")]
 
 func _ready() -> void:
-	set_anchors_preset(PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
 
 func _process(dt: float) -> void:
@@ -29,17 +30,13 @@ func _draw() -> void:
 	var r := Rect2(size.x / 2 - w / 2, size.y / 2 - w * 0.375, w, w * 0.75)
 	r.position += Vector2(randf_range(-1.5, 1.5), randf_range(-2, 2))
 	var glow := randf_range(0.92, 1.0) * clampf(fmod(_t, 5.0) * 3.0, 0, 1)
-	draw_rect(r, Color(0.20, 0.13, 0.07) * glow)
-	for i in 7:
-		draw_circle(r.get_center() + Vector2(0, w * 0.04), w * (0.36 - i * 0.045), Color(0.75, 0.45, 0.16, 0.055 * glow))
+	draw_texture_rect(_faces[n], r, false, Color(glow, glow, glow))
+	if n == 2:                       # the film has burned through where the boy's face was
+		var hole := r.get_center() - Vector2(0, w * 0.05)
+		for k in 9:
+			draw_circle(hole + Vector2(randf_range(-2, 2), randf_range(-2, 2)), w * (0.125 - k * 0.012), Color(1.0, 0.62 + k * 0.04, 0.25 + k * 0.07, 0.35 * glow))
 	var count := int(ages[n])
 	var cake := Rect2(r.position.x + w * 0.14, r.position.y + w * 0.47, w * 0.72, w * 0.16)
-	# the birthday face behind the candles, a shape and two lit eyes
-	var face := Vector2(r.get_center().x, r.position.y + w * [0.20, 0.25, 0.29][n])
-	draw_circle(face, w * 0.075, Color(0.62, 0.42, 0.24) * glow)
-	draw_rect(Rect2(face.x - w * 0.11, face.y + w * 0.075, w * 0.22, w * 0.2), Color(0.16, 0.10, 0.07) * glow)
-	for x: float in [-0.027, 0.027]:
-		draw_circle(face + Vector2(x * w, -w * 0.006), w * 0.0085, Color(0.05, 0.03, 0.02))
 	draw_rect(cake, Color(0.80, 0.70, 0.54) * glow)
 	draw_rect(Rect2(cake.position, Vector2(cake.size.x, w * 0.02)), Color(0.93, 0.86, 0.72) * glow)
 	var rows := ceili(count / 13.0)
