@@ -8,6 +8,7 @@ var _hiss: AudioStreamPlayer3D
 func setup() -> void:
 	_cloud = GPUParticles3D.new()
 	_cloud.amount = 90
+	_cloud.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF      # or every lamp near it redraws its shadows every frame
 	_cloud.lifetime = 1.6
 	_cloud.preprocess = 1.6
 	var m := ParticleProcessMaterial.new()

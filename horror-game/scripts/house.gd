@@ -27,29 +27,37 @@ func _thin_out() -> void:
 		var size := (m.global_transform.basis * m.get_aabb().size).abs()
 		var big := maxf(size.x, maxf(size.y, size.z))
 		var own := str(get_path_to(m))
+		if "stairs" in own:
+			m.layers |= 15 << 10
+		elif own.begins_with("Building/"):
+			m.layers |= World.floor_layer((m.global_transform * m.get_aabb()).get_center().y)
+		else:
+			m.layers |= World.floor_layer(m.global_position.y)
 		if own.begins_with("Building/"):
 			if "outside" in own or "grounds" in own:
-				m.layers = 2
+				m.layers = 2 | World.OUTDOORS
 			elif m.name.ends_with("_walls"):
-				m.layers = 1 | 4                  # 4: also stands in the moonlight
+				m.layers |= 4 | World.OUTDOORS      # 4: also stands in the moonlight
 			if m.name.ends_with("_high"):
 				_high = m
 				m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		elif own.begins_with("Garden/"):
-			m.layers = 2
+			m.layers = 2 | World.OUTDOORS
 			var far := Vector2(m.global_position.x - 8, m.global_position.z - 10)
 			if far.length() > 32.0 or m is MultiMeshInstance3D:
 				m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		elif big > 0.6 and World.room_at(m.global_position + Vector3.UP * 0.3) == "outside":
-			m.layers |= 4
+			m.layers |= 4 | World.OUTDOORS
+		elif own.begins_with("Doors/"):
+			m.layers |= 4 | World.OUTDOORS
 		elif own.begins_with("Props/") and big < 1.3:
 			if big < 0.42 or "cobweb" in own:
 				m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			m.visibility_range_end = 11.0 if big < 0.42 else 17.0
 			m.visibility_range_end_margin = 1.0
 	for l: Light3D in $Lights.get_children():
-		if l.get("kind") not in ["yard", "car"] and l.name != "sign":
-			l.shadow_caster_mask = 1
+		var open_air: bool = l.get("kind") in ["yard", "car"] or l.name == "sign"
+		l.shadow_caster_mask = World.PEOPLE | (World.OUTDOORS if open_air else World.floor_layer(l.global_position.y))
 
 func _quality() -> void:
 	for m: Node in $Garden.get_children():

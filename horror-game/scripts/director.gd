@@ -267,6 +267,7 @@ func _dress() -> void:
 	for g: Array in guests:
 		if stage >= g[2]:
 			var m := Models.make("mannequin")
+			World.cast_everywhere(m)
 			add_child(m)
 			m.global_position = g[0]
 			m.rotation_degrees.y = g[1]
@@ -433,6 +434,7 @@ func _supper() -> void:
 	pell.state = Pell.SCENE
 	for g: Array in [[Vector3(1.5, -0.3, 3.1), 90.0], [Vector3(2.8, -0.3, 4.8), 180.0]]:
 		var m := Models.make("mannequin")
+		World.cast_everywhere(m)
 		add_child(m)
 		m.global_position = g[0]
 		m.rotation_degrees.y = g[1]

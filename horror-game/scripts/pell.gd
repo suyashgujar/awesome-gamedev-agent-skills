@@ -45,6 +45,7 @@ func _ready() -> void:
 	_body = Models.make("pell")
 	_body.scale = Vector3.ONE * 1.09
 	add_child(_body)
+	World.cast_everywhere(_body)
 	_anim = _body.find_child("AnimationPlayer", true, false)
 	for a: String in _anim.get_animation_list():
 		_names[a.split("_")[0].to_lower()] = a

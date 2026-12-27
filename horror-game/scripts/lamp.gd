@@ -38,7 +38,10 @@ func _check() -> void:
 		return
 	var d := cam.global_position - global_position
 	var reach := 26.0 if kind in ["yard", "car"] else 13.0
-	var level := absf(d.y) < 2.6 or World.room_at(cam.global_position) == "stairs" and absf(d.y) < 4.0 or kind in ["yard", "car"]
+	var outdoors := kind in ["yard", "car"]
+	var stairs := World.room_at(cam.global_position) == "stairs"
+	var same_side := (global_position.y < -0.5) == (cam.global_position.y < -0.3)      # the cellar ceiling is solid
+	var level := outdoors or stairs and absf(d.y) < 4.0 or same_side and absf(d.y) < 2.6
 	visible = on and level and Vector2(d.x, d.z).length() < reach
 
 func _process(dt: float) -> void:

@@ -3,7 +3,11 @@ class_name Weather extends Node3D
 
 var outside := false:
 	set(v):
+		var moved := v != outside
 		outside = v
+		if _moon and moved:      # indoors it only has to reach in at the windows
+			_moon.directional_shadow_max_distance = 45.0 if v else 16.0
+			_moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if v else DirectionalLight3D.SHADOW_ORTHOGONAL
 		get_tree().call_group("house", "seen_from_outside", v)
 var env: Environment
 var _moon: DirectionalLight3D
@@ -44,8 +48,8 @@ func _ready() -> void:
 	_moon.light_color = Color(0.55, 0.66, 0.90)
 	_moon.light_energy = 0.24
 	_moon.shadow_enabled = true
-	_moon.directional_shadow_max_distance = 45
-	_moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	_moon.directional_shadow_max_distance = 16
+	_moon.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	_moon.shadow_caster_mask = 2 | 4          # walls, garden and what stands in it; not the furniture
 	add_child(_moon)
 	_rain = GPUParticles3D.new()

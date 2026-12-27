@@ -7,12 +7,18 @@ var _anim: AnimationPlayer
 func setup() -> void:
 	_body = Models.make("ines")
 	add_child(_body)
+	World.cast_everywhere(_body)
 	_anim = _body.find_child("AnimationPlayer", true, false)
 	_anim.speed_scale = 0.8
 	hit = make_hit(Vector3(0.9, 1.4, 0.9), Vector3(0, 0.6, 0))
 
 func restore() -> void:
 	_play("sit_free" if Game.flag("ines_free") else "floor")
+
+## She breathes only when someone is near: a moving figure makes every lamp around it redraw its shadows.
+func _process(_dt: float) -> void:
+	var cam := get_viewport().get_camera_3d()
+	_anim.active = cam != null and cam.global_position.y < -0.3 and cam.global_position.distance_to(global_position) < 5.0
 
 func _play(n: String) -> void:
 	var a := "look_up" if n == "sit_free" else n

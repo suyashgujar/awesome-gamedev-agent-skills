@@ -38,5 +38,16 @@ static func is_indoors(p: Vector3) -> bool:
 static func storey(y: float) -> int:
 	return 0 if y < -1.2 else 1 if y < 2.2 else 2 if y < 5.4 else 3
 
+## Lamps draw shadows only of what stands on their own floor. These are the picture layers that say which floor that is.
+const PEOPLE := 1 << 8
+const OUTDOORS := 1 << 9
+
+static func floor_layer(y: float) -> int:
+	return 1 << (10 + (0 if y < -0.3 else 1 if y < 3.0 else 2 if y < 6.0 else 3))
+
+static func cast_everywhere(body: Node) -> void:
+	for g: GeometryInstance3D in body.find_children("*", "GeometryInstance3D", true, false):
+		g.layers |= PEOPLE
+
 static func v3(a: Array) -> Vector3:
 	return Vector3(a[0], a[1], a[2])
