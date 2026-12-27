@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://shaders/surface.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/tex/old_stone_wall_diff.jpg" id="a"]
+[ext_resource type="Texture2D" path="res://assets/tex/old_stone_wall_nor.jpg" id="n"]
+[ext_resource type="Texture2D" path="res://assets/tex/old_stone_wall_arm.jpg" id="o"]
+[ext_resource type="Texture2D" path="res://assets/tex/grunge.png" id="g"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/albedo_tex = ExtResource("a")
+shader_parameter/normal_tex = ExtResource("n")
+shader_parameter/orm_tex = ExtResource("o")
+shader_parameter/grunge_tex = ExtResource("g")
+shader_parameter/metres = Vector2(2, 2)
+shader_parameter/tint = Vector3(0.72, 0.69, 0.64)
+shader_parameter/dirt = 0.85
+shader_parameter/dirt_color = Vector3(0.045, 0.05, 0.035)
+shader_parameter/stains = 0.6
+shader_parameter/normal_strength = 1.7
+shader_parameter/variation = 0.0

@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://shaders/surface.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/tex/plaster_grey_04_diff.jpg" id="a"]
+[ext_resource type="Texture2D" path="res://assets/tex/plaster_grey_04_nor.jpg" id="n"]
+[ext_resource type="Texture2D" path="res://assets/tex/plaster_grey_04_arm.jpg" id="o"]
+[ext_resource type="Texture2D" path="res://assets/tex/grunge.png" id="g"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/albedo_tex = ExtResource("a")
+shader_parameter/normal_tex = ExtResource("n")
+shader_parameter/orm_tex = ExtResource("o")
+shader_parameter/grunge_tex = ExtResource("g")
+shader_parameter/metres = Vector2(2.4, 2.4)
+shader_parameter/tint = Vector3(1.12, 1.08, 0.92)
+shader_parameter/dirt = 0.8
+shader_parameter/dirt_color = Vector3(0.12, 0.1, 0.07)
+shader_parameter/stains = 1.0
+shader_parameter/variation = 0.0

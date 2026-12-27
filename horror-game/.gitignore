@@ -2,3 +2,5 @@
 build/
 tools/_src/
 tools/__pycache__/
+tools/sculta/.built.json
+tools/sculta/__pycache__/

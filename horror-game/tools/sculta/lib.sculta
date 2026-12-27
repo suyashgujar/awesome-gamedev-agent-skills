@@ -1,0 +1,31 @@
+# Shared shapes for every model. Metres, Z up, front faces -Y.
+def B(x0,x1,y0,y1,z0,z1,b=0.003) = box(x1-x0,y1-y0,z1-z0,at=((x0+x1)/2,(y0+y1)/2,(z0+z1)/2)) | bevel(all, b, 2)
+def Bh(x0,x1,y0,y1,z0,z1) = box(x1-x0,y1-y0,z1-z0,at=((x0+x1)/2,(y0+y1)/2,(z0+z1)/2))
+# moulded slab with mitred corners: prof = [(height, overhang), ...]
+def mold(w,d,prof) = loft([(q[0], rect2d(w+2*q[1], d+2*q[1])) for q in prof])
+def moldr(w,d,r,prof) = loft([(q[0], rect2d(w+2*q[1], d+2*q[1], r=max(0,r+q[1]), segs=5)) for q in prof]) | smooth(35)
+def turned(pts,s=20) = revolve(pts, s) | smooth(45)
+# the same with a flowing outline, for legs and stems
+def lathe(pts,s=20) = revolve([(q[0],q[1]) for q in nurbs([(p[0],p[1],0) for p in pts],degree=2,segs=len(pts)*3)], s) | smooth(50)
+def at3(p,x,y,z) = p | move(x,y,z)
+# picture-frame moulding around an opening w x h, bottom centre at 0; prof = [(towards viewer, outward), ...]
+def frame(w,h,prof,z=0) = sweep(prof, [(-w/2,0,z),(w/2,0,z),(w/2,0,z+h),(-w/2,0,z+h)], closed=true) | smooth(30)
+# raised and fielded panel, standing in the xz plane, front at -t
+def field(w,h,t=0.012,m=0.035) = loft([(0,rect2d(w,h)),(t*0.35,rect2d(w,h)),(t*0.9,rect2d(w-2*m,h-2*m)),(t,rect2d(w-2*m-0.006,h-2*m-0.006))]) | rot(90,0,0) | move(0,0,h/2)
+OGEE = [(0,0),(0,-0.012),(0.004,-0.012),(0.007,-0.008),(0.012,-0.004),(0.014,0),(0.014,0.004),(0,0.004)]
+# framed door leaf w x h x t, bottom centre at 0, back at y=0, front at -t
+def leaf(w,h,t=0.022,s=0.06) = union([B(-w/2,-w/2+s,-t,0,0,h,0.002), B(w/2-s,w/2,-t,0,0,h,0.002), B(-w/2+s,w/2-s,-t,0,0,s,0.002), B(-w/2+s,w/2-s,-t,0,h-s,h,0.002), field(w-2*s+0.004,h-2*s+0.004,t*0.75,min(0.035,(w-2*s)*0.2)) | move(0,0,s-0.002)])
+def lmould(w,h,t=0.022,s=0.06) = frame(w-2*s, h-2*s, OGEE) | move(0,-t+0.006,s)
+def knob(r) = turned([(0,0),(r*0.95,0),(r*1.0,r*0.12),(r*0.7,r*0.22),(r*0.38,r*0.35),(r*0.36,r*0.8),(r*0.75,r*1.05),(r,r*1.4),(r*0.9,r*1.75),(r*0.5,r*1.95),(0,r*2)],16) | rot(90,0,0)
+def rosette(r) = turned([(0,0),(r,0),(r,r*0.1),(r*0.8,r*0.22),(r*0.55,r*0.18),(r*0.4,r*0.32),(0,r*0.4)],18) | rot(90,0,0)
+# drop handle on a shaped back plate, width w
+def pull(w) = union([extrude2d(fillet2d([(-w*0.62,0,0.006),(-w*0.4,-w*0.17,0.006),(0,-w*0.24,0.01),(w*0.4,-w*0.17,0.006),(w*0.62,0,0.006),(w*0.4,w*0.17,0.006),(0,w*0.24,0.01),(-w*0.4,w*0.17,0.006)],segs=3),-0.002,0.001,plane="xz") | bevel("on:front",0.0007,1), knob(w*0.07) | move(-w*0.4,-0.001,0), knob(w*0.07) | move(w*0.4,-0.001,0), tube(bezier([(-w*0.4,-w*0.12,0),(-w*0.42,-w*0.2,-w*0.34),(w*0.42,-w*0.2,-w*0.34),(w*0.4,-w*0.12,0)],14), r=w*0.035)]) | smooth(40)
+def keyhole(s) = union([extrude2d(ellipse2d(s*0.5,s*0.8,segs=20),-0.002,0,plane="xz") | bevel("on:front",0.0006,1), cyl(s*0.13,0.0028,segs=10,axis="y",at=(0,-0.0012,s*0.15)), Bh(-s*0.05,s*0.05,-0.0026,0,-s*0.35,s*0.1)])
+# soft box: cushion with rounded edges and a slightly uneven surface
+def soft(w,d,h,r,seed=1,amt=0.004) = box(w,d,h,at=(0,0,h/2)) | bevel(all,r,5) | subsurf(1) | deform("noise",amount=amt,scale=7,octaves=2,seed=seed) | smooth(60)
+def loopr(w,d,r,z) = [(p[0],p[1],z) for p in rect2d(w,d,r=r,segs=5)]
+def piping(w,d,r,z,t=0.004) = tube(loopr(w,d,r,z), r=t, closed=true, segs=7) | smooth(60)
+def screw(r) = union([cyl(r,r*0.5,segs=12,axis="y",at=(0,-r*0.25,0)) | bevel("on:front",r*0.2,1), Bh(-r*0.8,r*0.8,-r*0.53,-r*0.45,-r*0.12,r*0.12)])
+def cabriole(h,s) = sweep(rect2d(s,s,r=s*0.25,segs=3), bezier([(0,0,h),(0,-s*0.9,h*0.8),(0,s*0.9,h*0.3),(0,-s*0.7,s*0.35)],7 if h<0.3 else 12), scales=[1.5,1.25,0.85,0.62,0.55,0.7]) | add(sphere(s*0.55,segs=12,rings=8) | scale(1,1.25,0.6) | move(0,-s*0.75,s*0.32)) | smooth(50)
+def sq_taper(h,a,b) = loft([(0,rect2d(b,b)),(h*0.8,rect2d(a,a)),(h,rect2d(a,a))])
+def cloth_edge(w,h,n,amp,seed) = sheet([[(-w/2+w*j/n, amp*sin(j*1.9+seed)*(1-i/9*0.6), h-h*i/9) for j in range(n+1)] for i in range(10)], t=0.003) | smooth(70)

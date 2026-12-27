@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tex/art_6_diff.jpg" id="t"]
+
+[resource]
+albedo_texture = ExtResource("t")
+roughness = 0.35
+texture_filter = 5

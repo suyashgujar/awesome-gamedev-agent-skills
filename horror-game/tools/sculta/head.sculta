@@ -1,0 +1,5 @@
+# Shapes the head and hands are blended from. Used by people.py.
+def E(rx,ry,rz,x,y,z) = sphere(1,segs=36,rings=24) | scale(rx,ry,rz) | move(x,y,z)
+def E2(rx,ry,rz,x,y,z) = union([E(rx,ry,rz,x,y,z), E(rx,ry,rz,-x,y,z)])
+_v = 0.003
+_w = 0.0024

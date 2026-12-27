@@ -1,0 +1,169 @@
+### rug
+#: ao=none
+a = sheet([[(-1.3+2.6*i/26, -0.95+1.9*j/19, 0.004+0.0022*noise(i*0.22,j*0.22,0,3)) for j in range(20)] for i in range(27)], t=0.007) | smooth(80) | mat("rug")
+f = union([cyl(0.0016,0.05,segs=4,axis="x") | rot(0,0,26*(rand(i,sx+3)-0.5)) | move(sx*1.322,-0.94+i*0.0145,0.002) for sx in [-1,1] for i in range(130)]) | mat("cord_gold")
+
+### rug_round
+#: ao=none
+a = extrude2d(circle2d(1.10,segs=72),-0.001,0.006) | bevel(top_rim,0.0025,2) | mat("rug_round")
+b = union([torus(1.115-0.03*0,0.0085,segs=96,rings=6,at=(0,0,0.0005))]) | scale(1,1,0.75) | mat("wool_brown")
+f = union([cyl(0.0014,0.03,segs=4,axis="x",at=(1.135,0,0.001)) | rot(0,0,i*2.25+rand(i,1)) for i in range(160)]) | mat("cord_gold")
+
+### runner
+#: ao=none
+a = sheet([[(-0.51+1.02*i/10, -1.58+3.16*j/40, 0.004+0.0022*noise(i*0.3,j*0.22,0,5)) for j in range(41)] for i in range(11)], t=0.007) | smooth(80) | mat("runner_m")
+f = union([cyl(0.0016,0.05,segs=4,axis="y") | rot(0,0,26*(rand(i,sy+3)-0.5)) | move(-0.50+i*0.0145,sy*1.603,0.002) for sy in [-1,1] for i in range(70)]) | mat("cord_gold")
+
+### portrait
+#: ao=wall
+f = union([sweep([(-0.02,0.0),(0.004,0.0),(0.010,0.012),(0.008,0.028),(0.022,0.045),(0.034,0.062),(0.036,0.078),(0.022,0.092),(0.0,0.10),(-0.02,0.10)],[(-0.47,0,0.10),(0.47,0,0.10),(0.47,0,0.70),(-0.47,0,0.70)],closed=true) | smooth(40)]) | mat("gilt")
+c = union([union([rosette(0.045), sphere(0.02,segs=10,rings=8) | scale(1,0.7,1) | move(0,-0.018,0)] + [sphere(0.016,segs=8,rings=6) | scale(2.0,0.55,0.8) | move(0.043,-0.008,0) | rot(0,k*45,0) for k in range(8)] ) | move(sx*0.52,-0.028,0.4+sz*0.35) for sx in [-1,1] for sz in [-1,1]] + [sphere(0.007,segs=8,rings=6) | scale(1.5,0.8,1) | move(-0.45+i*0.03,-0.013,z) for i in range(31) for z in [0.098,0.702]] + [sphere(0.007,segs=8,rings=6) | scale(1,0.8,1.5) | move(x,-0.013,0.13+i*0.03) for i in range(19) for x in [-0.472,0.472]]) | mat("gilt")
+p = Bh(-0.472,0.472,-0.004,0.006,0.098,0.702) | mat("img_family")
+b = Bh(-0.55,0.55,0.006,0.02,0.02,0.78) | mat("wood_dark")
+n = B(-0.09,0.09,-0.036,-0.030,0.035,0.062,0.002) | mat("brass")
+
+### fancy_picture_frame_01
+#: ao=wall
+f = sweep([(-0.008,0),(0.006,0),(0.012,0.008),(0.006,0.02),(0.012,0.034),(0.010,0.046),(-0.004,0.052),(-0.008,0.052)],[(-0.25,0,0.05),(0.25,0,0.05),(0.25,0,0.414),(-0.25,0,0.414)],closed=true) | smooth(35) | mat("gilt")
+c = union([rosette(0.022) | move(sx*0.275,-0.009,0.232+sz*0.207) for sx in [-1,1] for sz in [-1,1]]) | mat("gilt")
+m = extrude2d(rect2d(0.51,0.374,at=(0,0.232)),-0.002,0.0,holes=[rect2d(0.43,0.30,at=(0,0.232))],plane="xz") | mat("linen")
+p = Bh(-0.22,0.22,-0.001,0.006,0.078,0.386) | mat("img_art6")
+
+### fancy_picture_frame_02
+#: ao=wall
+f = sweep([(-0.01,0),(0.008,0),(0.014,0.010),(0.010,0.024),(0.026,0.042),(0.030,0.058),(0.018,0.074),(0.0,0.08),(-0.01,0.08)],[(-0.25,0,0.08),(0.25,0,0.08),(0.25,0,0.69),(-0.25,0,0.69)],closed=true) | smooth(35) | mat("gilt")
+c = union([union([rosette(0.034)] + [sphere(0.013,segs=8,rings=6) | scale(2.0,0.55,0.8) | move(0.034,-0.006,0) | rot(0,k*45,0) for k in range(8)]) | move(sx*0.29,-0.022,0.385+sz*0.345) for sx in [-1,1] for sz in [-1,1]] + [sphere(0.006,segs=8,rings=6) | scale(1.5,0.8,1) | move(-0.23+i*0.0256,-0.014,z) for i in range(19) for z in [0.077,0.693]] + [sphere(0.006,segs=8,rings=6) | scale(1,0.8,1.5) | move(x,-0.014,0.11+i*0.0256) for i in range(22) for x in [-0.253,0.253]]) | mat("gilt")
+p = Bh(-0.252,0.252,-0.003,0.006,0.078,0.692) | mat("img_art3")
+
+### hanging_picture_frame_02
+#: ao=wall
+f = sweep([(-0.012,0),(0.006,0),(0.012,0.012),(0.015,0.035),(0.010,0.045),(-0.012,0.048)],[(-0.325,0,0.05),(0.325,0,0.05),(0.325,0,0.45),(-0.325,0,0.45)],closed=true) | smooth(35) | mat("walnut")
+s = frame(0.65,0.40,[(0,-0.004),(0.004,-0.004),(0.005,0.002),(0,0.006)],0.05) | mat("gilt")
+p = Bh(-0.328,0.328,-0.002,0.008,0.047,0.453) | mat("img_art8")
+
+### hanging_picture_frame_03
+#: ao=wall
+f = sweep([(-0.01,0),(0.005,0),(0.011,0.010),(0.013,0.028),(0.008,0.036),(-0.01,0.038)],[(-0.155,0,0.04),(0.155,0,0.04),(0.155,0,0.462),(-0.155,0,0.462)],closed=true) | smooth(35) | mat("wood_dark")
+s = frame(0.31,0.422,[(0,-0.004),(0.004,-0.004),(0.005,0.002),(0,0.006)],0.04) | mat("gilt")
+p = Bh(-0.157,0.157,-0.002,0.008,0.038,0.464) | mat("img_art1")
+
+### ornate_mirror_01
+#: ao=wall
+_p = [(p[0],p[1]+0.36) for p in ellipse2d(0.185,0.28,segs=56)]
+f = sweep([(-0.008,-0.004),(0.006,-0.002),(0.012,0.008),(0.008,0.018),(0.014,0.03),(0.006,0.042),(-0.008,0.044)],[(p[0],0,p[1]) for p in _p],closed=true) | smooth(50) | mat("gilt")
+b = union([sphere(0.0055,segs=8,rings=6) | move(0.189*cos(i*pi/36),-0.011,0.36+0.284*sin(i*pi/36)) for i in range(72)]) | mat("gilt")
+o = union([sphere(0.018,segs=10,rings=8) | scale(0.55,0.45,2.2) | move(0,-0.008,0.035) | rot(0,a,0) | move(0,0,0.655) for a in [-75,-50,-25,0,25,50,75]] + [rosette(0.026) | move(0,-0.012,0.655)] + [sphere(0.013,segs=8,rings=6) | scale(0.55,0.5,2.0) | move(0,-0.006,-0.024) | rot(0,a,0) | move(0,0,0.062) for a in [-60,-30,0,30,60]] + [tube([(sx*(0.075+0.035*(1-t/22)*cos(t*0.42)),-0.006,0.668+0.035*(1-t/22)*sin(t*0.42)-0.02) for t in range(19)],r=0.005,segs=7) for sx in [-1,1]] + [tube([(sx*(0.06+0.026*(1-t/22)*cos(t*0.42)),-0.006,0.066-0.026*(1-t/22)*sin(t*0.42)) for t in range(19)],r=0.004,segs=7) for sx in [-1,1]]) | smooth(50) | mat("gilt")
+m = extrude2d(_p,0.0,0.004,plane="xz") | mat("mirror")
+
+### standing_picture_frame_01
+f = union([frame(0.13,0.18,[(0,0),(0.004,0),(0.008,0.006),(0.006,0.014),(0,0.018)],0.02) | rot(-10,0,0)]) | mat("silver")
+p = Bh(-0.066,0.066,-0.001,0.004,0.018,0.202) | rot(-10,0,0) | mat("img_art7")
+s = Bh(-0.02,0.02,0.0,0.003,0,0.17) | rot(16,0,0) | move(0,0.065,0) | mat("wood_dark")
+
+### Television_01
+b = box(0.58,0.38,0.40,at=(0,0.03,0.25)) | bevel(all,0.022,4) | smooth(40) | mat("walnut")
+bk = loft([(0,rect2d(0.46,0.30,r=0.03)),(0.05,rect2d(0.36,0.24,r=0.03)),(0.052,rect2d(0.2,0.2,r=0.03))]) | rot(-90,0,0) | move(0,0.215,0.25) | mat("bakelite")
+ff = extrude2d(rect2d(0.55,0.37,r=0.02,segs=5,at=(0,0.25)),-0.178,-0.155,holes=[rect2d(0.36,0.29,r=0.05,segs=7,at=(-0.075,0.25))],plane="xz") | bevel("on:front",0.004,2) | mat("bakelite")
+ri = sweep([(-0.004,0),(0.006,0),(0.007,0.008),(-0.004,0.012)],[(p[0],-0.178,p[1]) for p in rect2d(0.36,0.29,r=0.05,segs=7,at=(-0.075,0.25))],closed=true) | smooth(40) | mat("chrome")
+sc = loft([(0,rect2d(0.37,0.30,r=0.05,segs=7)),(0.012,rect2d(0.35,0.28,r=0.05,segs=7)),(0.02,rect2d(0.29,0.22,r=0.06,segs=7)),(0.024,rect2d(0.18,0.13,r=0.05,segs=7))]) | smooth(80) | rot(90,0,0) | move(-0.075,-0.158,0.25) | mat("glass_dark")
+kn = union([turned([(0,0),(0.026,0),(0.026,0.006),(0.018,0.010),(0.016,0.026),(0,0.027)],22) | rot(90,0,0) | move(0.195,-0.178,z) for z in [0.37,0.295]] + [cyl(0.007,0.014,segs=12,axis="y",at=(0.165+i*0.03,-0.182,0.23)) for i in range(3)]) | mat("ivory")
+gr = union([Bh(0.145,0.245,-0.182,-0.177,0.095+i*0.012,0.101+i*0.012) for i in range(9)]) | mat("chrome")
+an = union([cyl(0.0022,0.42,segs=6) | move(0,0,0.21) | rot(0,sx*32,0) | move(0,0.06,0.47) for sx in [-1,1]] + [sphere(0.0045,segs=8,rings=6) | move(sx*0.2226,0.06,0.826) for sx in [-1,1]] + [lathe([(0,0),(0.05,0),(0.045,0.018),(0.018,0.03),(0,0.032)],20) | move(0,0.06,0.448)]) | mat("chrome")
+lg = union([lathe([(0,0),(0.009,0),(0.014,0.045),(0.015,0.055),(0,0.055)],12) | rot(sy*-8,sx*8,0) | move(sx*0.24,0.03+sy*0.14,0) for sx in [-1,1] for sy in [-1,1]]) | mat("walnut")
+
+### filmstrip_projector_8mm
+b = B(-0.12,0.12,-0.24,0.24,0.012,0.06,0.01) | mat("metal_grey")
+bd = box(0.12,0.24,0.20,at=(-0.01,0.02,0.155)) | bevel(all,0.022,4) | smooth(40) | mat("metal_grey")
+vt = union([Bh(-0.072,-0.069,-0.06+i*0.018,-0.05+i*0.018,0.10,0.21) for i in range(9)] + [Bh(-0.05,0.03,-0.05+i*0.016,-0.042+i*0.016,0.254,0.257) for i in range(9)]) | mat("black")
+ln = union([lathe([(0,0),(0.024,0),(0.024,0.05),(0.028,0.052),(0.028,0.085),(0.03,0.088),(0.03,0.105),(0.022,0.106),(0.02,0.096),(0,0.096)],28) | rot(90,0,0) | move(-0.01,-0.10,0.16)] + [box(0.0015,0.028,0.003) | move(0.0285,0,0) | rot(0,i*15,0) | move(-0.01,-0.168,0.16) for i in range(24)]) | mat("chrome")
+lg = sphere(0.0205,segs=20,rings=12) | scale(1,0.35,1) | move(-0.01,-0.198,0.16) | mat("glass_dark")
+_rl = union([pipe(0.085,0.078,0.0025,segs=40), pipe(0.02,0.006,0.0025,segs=20)] + [box(0.06,0.012,0.0025) | move(0.049,0,0) | rot(0,0,i*72) for i in range(5)])
+rl = union([_rl | rot(0,90,0) | move(x,y,z) for (y,z) in [(-0.17,0.255),(0.19,0.225)] for x in [0.075,0.092]]) | mat("steel")
+fm = union([pipe(q[0],0.02,0.012,segs=36) | rot(0,90,0) | move(0.0775,q[1],q[2]) for q in [(0.07,-0.17,0.255),(0.042,0.19,0.225)]] + [tube([(0.084,-0.13,0.19),(0.07,-0.08,0.17),(0.07,0.02,0.15),(0.07,0.10,0.17),(0.084,0.155,0.21)],r=0.003,segs=4)]) | mat("black")
+ar = union([B(0.055,0.068,-0.18,-0.06,0.235,0.258,0.004) | rot(0,0,0), B(0.055,0.068,0.10,0.20,0.215,0.236,0.004)] + [cyl(0.006,0.05,segs=12,axis="x",at=(0.085,y,z)) for (y,z) in [(-0.17,0.255),(0.19,0.225)]] + [cyl(0.011,0.02,segs=16,axis="x",at=(0.058,y,0.13+0.03*i)) for (i,y) in [(0,-0.04),(1,0.03),(2,0.09)]]) | mat("chrome")
+kn = union([turned([(0,0),(0.018,0),(0.018,0.004),(0.013,0.007),(0.012,0.018),(0,0.019)],20) | rot(0,90,0) | move(0.05,0.0+0.05*i,0.09) for i in range(3)]) | mat("bakelite")
+ft = union([cyl(0.013,0.014,segs=14,at=(sx*0.095,sy*0.21,0.007)) for sx in [-1,1] for sy in [-1,1]] + [sweep(slot2d(0.02,0.012,segs=8),[(-0.01,-0.05,0.25),(-0.01,-0.045,0.285),(-0.01,0.085,0.285),(-0.01,0.09,0.25)])]) | mat("rubber")
+
+### projector_screen
+sc = sheet([[(-0.5+1.0*i/16, -0.005+0.006*sin(j*0.5)+0.003*noise(i*0.4,j*0.3,0,2), 0.75+0.98*j/14) for j in range(15)] for i in range(17)], t=0.002) | smooth(80) | mat("linen")
+bo = union([Bh(-0.5,-0.46,-0.012,0.003,0.75,1.73), Bh(0.46,0.5,-0.012,0.003,0.75,1.73)]) | mat("black")
+cs = union([cyl(0.032,1.08,segs=22,axis="x",at=(0,0,0.735)) | bevel(all,0.006,2), cyl(0.009,1.04,segs=12,axis="x",at=(0,-0.004,1.735))] + [cyl(0.035,0.02,segs=22,axis="x",at=(sx*0.537,0,0.735)) for sx in [-1,1]]) | mat("metal_grey")
+st = union([cyl(0.011,1.62,segs=14,at=(0,0.045,0.97)), cyl(0.015,0.75,segs=14,at=(0,0.045,0.55))] + [cyl(0.0085,0.66,segs=10) | move(0,0,-0.33) | rot(-48,0,0) | move(0,0.045,0.46) | rot(0,0,0) for i in range(0)] + [tube([(0,0.045,0.46),(0.44*cos(a),0.045+0.40*sin(a),0.012)],r=0.0085,segs=10) for a in [-0.52,pi/2,pi+0.52]] + [tube([(0,0.045,0.22),(0.22*cos(a),0.045+0.20*sin(a),0.236)],r=0.004,segs=8) for a in [-0.52,pi/2,pi+0.52]] + [tube([(0,0.04,1.72),(0,0.02,1.76),(0,-0.003,1.75),(0,-0.004,1.735)],r=0.004,segs=6)]) | smooth(40) | mat("chrome")
+ft = union([sphere(0.015,segs=10,rings=8,at=(0.44*cos(a),0.045+0.40*sin(a),0.013)) for a in [-0.52,pi/2,pi+0.52]] + [cyl(0.022,0.045,segs=14,at=(0,0.045,z)) for z in [0.22,0.46,0.92]]) | mat("rubber")
+
+### power_box_01
+#: ao=wall
+b = B(-0.225,0.225,-0.13,0.195,0.0,0.50,0.006) | mat("metal_grey")
+d = union([B(-0.215,0.205,-0.150,-0.132,0.012,0.488,0.005), field(0.34,0.40,0.006,0.012) | move(-0.005,-0.149,0.05)]) | mat("metal_grey")
+h = union([cyl(0.007,0.08,segs=10,at=(-0.222,-0.145,z)) for z in [0.1,0.4]] + [cyl(0.018,0.014,segs=18,axis="y",at=(0.17,-0.158,0.25)), B(0.163,0.177,-0.180,-0.16,0.225,0.275,0.003)] + [cyl(0.02,0.03,segs=6,at=(x,0.05,0.505)) for x in [-0.12,0.0,0.12]]) | mat("steel")
+w = extrude2d([(-0.045,0.31),(0.045,0.31),(0,0.388)],-0.1565,-0.155,plane="xz") | bevel(all,0.0004,1) | mat("yellow_paint")
+w2 = extrude2d([(0.006,0.376),(-0.012,0.345),(0.0,0.347),(-0.008,0.318),(0.012,0.352),(0.001,0.35)],-0.1575,-0.1565,plane="xz") | mat("ink")
+l = Bh(-0.05,0.05,-0.1565,-0.155,0.10,0.16) | mat("img_label3")
+
+### vintage_wooden_drawer_01
+_n = [(-0.64+i*0.427) for i in range(4)]
+c = union([B(-0.84,0.84,-0.45,0.48,0.07,1.04,0.004)]) | mat("wood_mid")
+p = mold(1.68,0.94,[(0,0.012),(0.06,0.012),(0.07,0)]) | move(0,0.01,0) | mat("wood_mid")
+t = mold(1.68,0.94,[(0,0),(0.01,0.012),(0.03,0.02),(0.045,0.016),(0.05,0.008)]) | move(0,0.01,1.037) | mat("wood_mid")
+d = union([B(x-0.198,x+0.198,-0.472,-0.448,0.085+r*0.157,0.232+r*0.157,0.004) for x in _n for r in range(6)]) | mat("wood_mid")
+k = union([extrude2d(rect2d(0.085,0.045,r=0.004,at=(x,0.182+r*0.157)),-0.4745,-0.4715,plane="xz") for x in _n for r in range(6)]) | mat("brass_old")
+l = union([Bh(x-0.034,x+0.034,-0.4757,-0.4745,0.168+r*0.157,0.196+r*0.157) for x in _n for r in range(6)]) | mat("paper")
+h = union([sweep(slot2d(0.012,0.006,segs=6),bezier([(x-0.035,-0.472,0.135+r*0.157),(x-0.03,-0.50,0.12+r*0.157),(x+0.03,-0.50,0.12+r*0.157),(x+0.035,-0.472,0.135+r*0.157)],8)) for x in _n for r in range(6)]) | smooth(50) | mat("brass_old")
+
+### wooden_bookshelf_worn
+c = union([B(sx*0.665-0.018,sx*0.665+0.018,-0.24,0.26,0.0,1.98,0.004) for sx in [-1,1]] + [B(-0.65,0.65,-0.23,0.25,z,z+0.026,0.004) for z in [0.09,0.46,0.82,1.18,1.55]] + [Bh(-0.65,0.65,0.245,0.262,0.05,1.98)]) | mat("wood_mid")
+p = mold(1.33,0.5,[(0,0.018),(0.07,0.018),(0.082,0.008),(0.09,0)]) | move(0,0.01,0) | mat("wood_mid")
+t = mold(1.33,0.5,[(0,0),(0.012,0.004),(0.025,0.018),(0.045,0.03),(0.06,0.032),(0.07,0.022)]) | move(0,0.01,1.972) | mat("wood_mid")
+def _bk(x,z,w,h,d,l) = Bh(-w/2,w/2,-d,0,0.0,h) | bevel(vertical,0.004,2) | rot(0,l,0) | move(x,0.17,z)
+_X = [(-0.61+i*0.0405, 0.031+0.010*rand(i,s), 0.20+0.085*rand(i,s+10), 0.15+0.05*rand(i,s+20), s, rand(i,s+40)) for s in range(5) for i in range(30) if rand(i,s+30) > 0.24]
+_Z = [0.116,0.486,0.846,1.206,1.576]
+b1 = union([_bk(q[0],_Z[q[4]],q[1],q[2],q[3],0) for q in _X if q[5] >= 0.0 and q[5] < 0.25]) | mat("book_red")
+b2 = union([_bk(q[0],_Z[q[4]],q[1],q[2],q[3],0) for q in _X if q[5] >= 0.25 and q[5] < 0.5]) | mat("book_green")
+b3 = union([_bk(q[0],_Z[q[4]],q[1],q[2],q[3],0) for q in _X if q[5] >= 0.5 and q[5] < 0.75]) | mat("book_tan")
+b4 = union([_bk(q[0],_Z[q[4]],q[1],q[2],q[3],0) for q in _X if q[5] >= 0.75 and q[5] < 1.0]) | mat("book_blue")
+g = union([Bh(q[0]-q[1]*0.42,q[0]+q[1]*0.42,0.17-q[3]-0.0008,0.17-q[3]+0.001,_Z[q[4]]+z,_Z[q[4]]+z+0.004) for q in _X for z in [0.03,0.15]]) | mat("gilt")
+
+### vintage_crutches_01
+def _cr(x) = union([sweep(ellipse2d(0.011,0.014,segs=12),bezier([(0,0,0.10),(sx*0.012,0,0.5),(sx*0.055,0,1.0),(sx*0.062,0,1.52)],14)) for sx in [-1,1]] + [cyl(0.014,0.42,segs=14,at=(0,0,0.25)), cyl(0.0135,0.12,segs=14,axis="x",at=(0,0,1.02))]) | smooth(50) | rot(-2.2+x*1.4,x*3,0) | move(x*0.11,0.02*x,0)
+w = union([_cr(-1), _cr(1)]) | mat("wood_mid")
+def _tp(x) = box(0.16,0.05,0.05) | bevel(all,0.02,4) | smooth(60) | move(0,0,1.555) | rot(-2.2+x*1.4,x*3,0) | move(x*0.11,0.02*x,0)
+t = union([_tp(-1), _tp(1)]) | mat("leather")
+def _ft(x) = lathe([(0,0),(0.022,0),(0.022,0.012),(0.017,0.02),(0.017,0.055),(0,0.055)],16) | rot(-2.2+x*1.4,x*3,0) | move(x*0.11,0.02*x,0)
+f = union([_ft(-1), _ft(1)]) | mat("rubber")
+
+### wheelchair_01
+def _whl(r,t,n,x,y) = union([torus(r-t,t,segs=44,rings=10)] ) | rot(0,90,0) | move(x,y,r)
+ty = union([_whl(0.305,0.014,20,sx*0.335,0.10) for sx in [-1,1]] + [_whl(0.09,0.014,8,sx*0.26,-0.33) for sx in [-1,1]]) | smooth(60) | mat("rubber")
+rm = union([torus(0.279,0.006,segs=44,rings=8) | rot(0,90,0) | move(sx*0.335,0.10,0.305) for sx in [-1,1]] + [torus(0.262,0.007,segs=44,rings=8) | rot(0,90,0) | move(sx*0.378,0.10,0.305) for sx in [-1,1]] + [cyl(0.0014,0.27,segs=5) | move(0,0,0.14) | rot(i*18,0,0) | move(sx*0.335+(0.012 if i%2 else -0.012),0.10,0.305) for sx in [-1,1] for i in range(20)] + [cyl(0.022,0.05,segs=16,axis="x",at=(sx*0.335,0.10,0.305)) for sx in [-1,1]] + [cyl(0.055,0.014,segs=18,axis="x",at=(sx*0.26,-0.33,0.09)) for sx in [-1,1]] + [cyl(0.0035,0.04,segs=6,axis="x",at=(sx*0.358,0.10+0.262*cos(i*pi/3),0.305+0.262*sin(i*pi/3))) for sx in [-1,1] for i in range(6)]) | smooth(50) | mat("chrome")
+fr = union([tube([(sx*0.255,0.46,1.0),(sx*0.255,0.38,0.985),(sx*0.255,0.33,0.93),(sx*0.255,0.24,0.5),(sx*0.255,0.20,0.14)],r=0.0115,segs=12) for sx in [-1,1]] + [tube([(sx*0.255,0.27,0.70),(sx*0.255,-0.16,0.70),(sx*0.255,-0.20,0.66),(sx*0.255,-0.22,0.48),(sx*0.255,-0.33,0.20)],r=0.0115,segs=12) for sx in [-1,1]] + [tube([(sx*0.255,0.24,0.47),(sx*0.255,-0.22,0.48)],r=0.0115,segs=12) for sx in [-1,1]] + [tube([(sx*0.24,-0.22,0.46),(sx*0.21,-0.42,0.16),(sx*0.20,-0.46,0.12)],r=0.009,segs=10) for sx in [-1,1]] + [tube([(sx*0.255,0.18,0.18),(-sx*0.24,0.10,0.46)],r=0.009,segs=10) for sx in [-1,1]] + [cyl(0.009,0.64,segs=10,axis="x",at=(0,0.10,0.305)), cyl(0.008,0.16,segs=10,at=(-0.26,-0.33,0.18)), cyl(0.008,0.16,segs=10,at=(0.26,-0.33,0.18))]) | smooth(50) | mat("chrome")
+ft = union([B(sx*0.12-0.075,sx*0.12+0.085,-0.54,-0.42,0.105,0.118,0.004) | rot(0,0,0) for sx in [-1,1]]) | mat("steel")
+se = sheet([[(-0.245+0.49*i/12, -0.21+0.45*j/8, 0.488-0.035*sin(pi*i/12)) for j in range(9)] for i in range(13)], t=0.008) | smooth(80) | mat("leather_dark")
+bk = sheet([[(-0.245+0.49*i/12, 0.255+0.075*j/8+0.03*sin(pi*i/12), 0.55+0.38*j/8) for j in range(9)] for i in range(13)], t=0.008) | smooth(80) | mat("leather_dark")
+ar = union([box(0.05,0.32,0.03,at=(sx*0.255,0.05,0.722)) | bevel(all,0.012,3) for sx in [-1,1]] + [cyl(0.0165,0.11,segs=14,axis="y",at=(sx*0.255,0.475,1.0)) | bevel(all,0.004,2) for sx in [-1,1]]) | smooth(50) | mat("leather_dark")
+bl = sheet([[(-0.21+0.42*i/14, -0.232-0.012*sin(i*1.3) if j<9 else -0.24, 0.53-0.03*0-0.30*j/9) for j in range(10)] for i in range(15)], t=0.006) | smooth(80) | mat("wool_blanket")
+
+### grave
+st = extrude2d(fillet2d([(-0.25,-0.03,0),(0.25,-0.03,0),(0.25,0.66,0.02),(0.21,0.72,0.02),(0.14,0.86,0.1),(0,0.93,0.12),(-0.14,0.86,0.1),(-0.21,0.72,0.02),(-0.25,0.66,0.02)],segs=6),-0.05,0.05,plane="xz") | bevel(all,0.014,3) | deform("noise",amount=0.006,scale=5,octaves=2,seed=4,subdivs=2) | smooth(45) | rot(-4,3,0) | mat("stone_grave")
+cr = union([Bh(-0.013,0.013,-0.066,-0.045,0.62,0.80), Bh(-0.055,0.055,-0.066,-0.045,0.72,0.745)] + [Bh(-0.14+0.02*(i%2),0.14-0.03*(i%3),-0.062,-0.05,0.50-i*0.055,0.515-i*0.055) for i in range(5)]) | rot(-4,3,0) | move(0,0.004,0) | mat("soot")
+b = box(0.62,0.20,0.10,at=(0,0.0,0.02)) | bevel(all,0.02,2) | deform("noise",amount=0.015,scale=7,octaves=2,seed=14,subdivs=2) | smooth(45) | mat("stone_grave")
+g = sheet([[(-0.33+0.66*i/14, -0.10-1.30*j/20, -0.03+0.13*(sin(pi*i/14)*sin(pi*(j+0.5)/21))+0.035*noise(i*0.5,j*0.5,0,3)*sin(pi*i/14)) for j in range(21)] for i in range(15)], t=0.01) | smooth(70) | mat("earth")
+gs = union([cone(0.0025,0.0004,0.05+0.07*rand(i,3),segs=3) | rot(50*(rand(i,1)-0.5),50*(rand(i,2)-0.5),0) | move(-0.34+0.68*rand(i,4),-0.08-1.32*rand(i,5),0.03) for i in range(260)]) | mat("grass_dead")
+fl = union([tube(bezier([(0.02*i,-0.30,0.10),(0.02*i-0.03,-0.42,0.13),(0.03*i-0.05,-0.52,0.13),(0.045*i-0.08,-0.60,0.12)],8),r=0.0022,segs=5) for i in range(5)] + [icosphere(0.018,1) | deform("noise",amount=0.012,scale=60,seed=i,subdivs=1) | move(0.045*i-0.08,-0.61,0.12) for i in range(5)]) | mat("leaves_dead")
+
+### potted_dead
+p = revolve([(0,0),(0.105,0),(0.115,0.01),(0.155,0.19),(0.175,0.20),(0.178,0.255),(0.17,0.26),(0.158,0.255),(0.155,0.20),(0,0.20)],40) | smooth(40) | mat("terracotta")
+s = lathe([(0,0),(0.155,0),(0.18,0.014),(0.185,0.026),(0.17,0.026),(0.15,0.014),(0,0.014)],36) | move(0,0,-0.0) | mat("terracotta")
+e = extrude2d(circle2d(0.153,segs=30),0.195,0.225) | deform("noise",amount=0.02,scale=22,octaves=2,seed=3,subdivs=3) | smooth(60) | mat("earth")
+_br = [(0.7*i+0.5*rand(i,2), 0.12+0.18*rand(i,1), 0.70+0.28*rand(i,3), 0.55+0.35*rand(i,4)) for i in range(11)]
+b = union([tube(bezier([(0.02*cos(q[0]),0.02*sin(q[0]),0.20),(q[1]*0.2*cos(q[0]),q[1]*0.2*sin(q[0]),0.5),(q[1]*cos(q[0]),q[1]*sin(q[0]),q[2]),(q[1]*1.4*cos(q[0]),q[1]*1.4*sin(q[0]),q[3])],14),r=0.0055,segs=7) for q in _br] + [tube(bezier([(q[1]*0.55*cos(q[0]),q[1]*0.55*sin(q[0]),q[2]*0.82),(q[1]*0.9*cos(q[0]+0.5),q[1]*0.9*sin(q[0]+0.5),q[2]*0.98),(q[1]*1.2*cos(q[0]+0.8),q[1]*1.2*sin(q[0]+0.8),q[2]*0.9)],8),r=0.0028,segs=5) for q in _br]) | smooth(50) | mat("bark")
+def _lf(s) = sheet([[(0.026*sin(pi*i/6)*(j-1)*(1-0.15*i/6)+0.006*sin(i*2+s), 0.13*i/6, -0.05*(i/6)*(i/6)+0.012*abs(j-1)*sin(pi*i/6)+0.004*sin(i*3+s+j)) for j in range(3)] for i in range(1,6)], t=0.0012)
+l = union([_lf(i) | rot(-50-60*rand(i,5),40*(rand(i,6)-0.5),360*rand(i,7)) | move(_br[i%11][1]*(0.75+0.55*rand(i,8))*cos(_br[i%11][0]),_br[i%11][1]*(0.75+0.55*rand(i,8))*sin(_br[i%11][0]),_br[i%11][2]*(0.78+0.12*rand(i,9))) for i in range(46)] + [_lf(i+50) | rot(12*(rand(i,1)-0.5),0,360*rand(i,2)) | move(0.30*(rand(i,3)-0.5),0.30*(rand(i,4)-0.5),0.235 if i<4 else 0.03) for i in range(4)]) | smooth(80) | mat("leaves_dead")
+
+### guestbook
+cov = union([Bh(-0.26,-0.006,-0.18,0.18,0,0.005) | bevel(all,0.0015,1), Bh(0.006,0.26,-0.18,0.18,0,0.005) | bevel(all,0.0015,1), Bh(-0.012,0.012,-0.18,0.18,-0.0,0.003)]) | mat("leather_green")
+cg = union([extrude2d([(sx*0.26,sy*0.18),(sx*0.21,sy*0.18),(sx*0.26,sy*0.13)] if sx*sy>0 else [(sx*0.26,sy*0.18),(sx*0.26,sy*0.13),(sx*0.21,sy*0.18)],-0.0005,0.0056) for sx in [-1,1] for sy in [-1,1]]) | mat("brass_old")
+blk = union([extrude2d([(0.001,0.005),(0.25,0.005),(0.246,0.028),(0.2,0.036),(0.12,0.042),(0.05,0.044),(0.02,0.038),(0.001,0.022)] if sx>0 else [(-0.001,0.022),(-0.02,0.038),(-0.05,0.044),(-0.12,0.042),(-0.2,0.036),(-0.246,0.028),(-0.25,0.005),(-0.001,0.005)],-0.172,0.172,plane="xz") for sx in [-1,1]]) | mat("paper")
+_q = [(-0.246,0.0295),(-0.2,0.0375),(-0.16,0.0405),(-0.12,0.0435),(-0.09,0.0445),(-0.05,0.0455),(-0.02,0.0395),(0,0.0262),(0.02,0.0395),(0.05,0.0455),(0.09,0.0445),(0.12,0.0435),(0.16,0.0405),(0.2,0.0375),(0.246,0.0295)]
+pg = sheet([[(q[0],-0.171+0.342*j,q[1]+0.0015) for j in [0,1]] for q in _q],t=0.0008) | smooth(80) | mat("img_guestbook")
+pn = union([sweep(circle2d(0.0042,segs=10),[(0,0,0),(0.03,0,0),(0.13,0,0)],scales=[0.5,1,0.9])]) | rot(0,-2,24) | move(0.10,-0.05,0.0515) | mat("bakelite")
+pt = union([cone(0.0032,0.0004,0.016,segs=8) | rot(0,-90,0) | rot(0,-2,24) | move(0.10,-0.05,0.0515), cyl(0.0045,0.005,segs=10,axis="x",at=(0.045,0,0)) | rot(0,-2,24) | move(0.10,-0.05,0.0515)]) | mat("brass")

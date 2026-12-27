@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://shaders/surface.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/tex/rug_round_diff.jpg" id="a"]
+[ext_resource type="Texture2D" path="res://assets/tex/Carpet016_nor.jpg" id="n"]
+[ext_resource type="Texture2D" path="res://assets/tex/Carpet016_arm.jpg" id="o"]
+[ext_resource type="Texture2D" path="res://assets/tex/grunge.png" id="g"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/albedo_tex = ExtResource("a")
+shader_parameter/normal_tex = ExtResource("n")
+shader_parameter/orm_tex = ExtResource("o")
+shader_parameter/grunge_tex = ExtResource("g")
+shader_parameter/metres = Vector2(1, 1)
+shader_parameter/tint = Vector3(1, 1, 1)
+shader_parameter/dirt = 0.55
+shader_parameter/fuzz = 0.2

@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://shaders/surface.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/tex/leather_white_diff.jpg" id="a"]
+[ext_resource type="Texture2D" path="res://assets/tex/leather_white_nor.jpg" id="n"]
+[ext_resource type="Texture2D" path="res://assets/tex/leather_white_arm.jpg" id="o"]
+[ext_resource type="Texture2D" path="res://assets/tex/grunge.png" id="g"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/albedo_tex = ExtResource("a")
+shader_parameter/normal_tex = ExtResource("n")
+shader_parameter/orm_tex = ExtResource("o")
+shader_parameter/grunge_tex = ExtResource("g")
+shader_parameter/metres = Vector2(0.12, 0.12)
+shader_parameter/tint = Vector3(0.42, 0.255, 0.185)
+shader_parameter/mono = 1.0
+shader_parameter/mean = 0.2844
+shader_parameter/rough_mul = 0.75
+shader_parameter/dirt = 0.35
+shader_parameter/dirt_color = Vector3(0.22, 0.08, 0.06)
+shader_parameter/normal_strength = 0.6
+shader_parameter/variation = 0.0
