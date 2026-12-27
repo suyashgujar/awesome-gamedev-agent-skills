@@ -15,11 +15,14 @@ func _run() -> void:
 	house = Node3D.new()
 	house.name = "House"
 	house.set_script(load("res://scripts/house.gd"))
-	var mesh: Node3D = load("res://assets/house/house.gltf").instantiate()
-	mesh.name = "Building"
-	_add(house, mesh)
-	_collision(mesh)
+	var building := _group("Building")
+	for f: String in ResourceLoader.list_directory("res://assets/house"):
+		if f.ends_with(".glb"):
+			_add(building, (load("res://assets/house/" + f) as PackedScene).instantiate())
+	_collision()
+	_occluders()
 	_props()
+	_garden()
 	_lights()
 	_things()
 	await _navigation()
@@ -42,30 +45,111 @@ func _group(n: String) -> Node3D:
 	_add(house, g)
 	return g
 
-func _collision(mesh: Node3D) -> void:
+func _collision() -> void:
 	var body := StaticBody3D.new()
 	body.name = "Walls"
 	body.collision_layer = 1 | 32          # 32: also blocks pointing at things, which furniture does not
 	_add(house, body)
-	var lib := {}
-	for m: MeshInstance3D in mesh.find_children("col_*", "MeshInstance3D", true, false):
-		var c := CollisionShape3D.new()
-		c.name = m.name
-		var s: ConcavePolygonShape3D = m.mesh.create_trimesh_shape()
+	DirAccess.make_dir_recursive_absolute("res://level/collision")
+	var parts: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/house/collision.json"))
+	for n: String in parts:
+		var s := ConcavePolygonShape3D.new()
+		var raw := PackedFloat32Array(parts[n])
+		var faces := PackedVector3Array()
+		for k in raw.size() / 3:
+			var i := k / 3 * 3 + 2 - k % 3        # Godot winds its triangles the other way, and the route finder cares
+			faces.append(Vector3(raw[i * 3], raw[i * 3 + 1], raw[i * 3 + 2]))
 		s.backface_collision = true
-		var path := "res://level/collision/%s.res" % m.name
-		DirAccess.make_dir_recursive_absolute("res://level/collision")
+		s.set_faces(faces)
+		var path := "res://level/collision/%s.res" % n
 		ResourceSaver.save(s, path)
+		var c := CollisionShape3D.new()
+		c.name = n
 		c.shape = load(path)
-		c.transform = m.transform
 		_add(body, c)
-		lib[m.name] = true
 	for r: Array in layout.ramps:      # smooth slopes over the steps
 		var d := Vector3(0, r[5] - r[3], r[4] - r[2])
 		_box(body, "Ramp", Vector3(r[1] - r[0], 0.2, d.length() + 0.1), Transform3D(Basis(Vector3.RIGHT, atan2(-d.y, d.z)), Vector3((r[0] + r[1]) / 2, (r[3] + r[5]) / 2, (r[2] + r[4]) / 2)).translated_local(Vector3(0, -0.1, 0)))
 	# the edge of the grounds, and the ceiling of the ladder hole
 	for e: Array in [[1.0, 33, 0.4, 10], [19.0, 33, 0.4, 10], [10, 36.8, 20, 0.4], [-5.2, -7, 0.4, 14.5], [24.3, -4, 0.4, 20]]:
 		_box(body, "Edge", Vector3(e[2], 6, e[3]), Transform3D(Basis(), Vector3(e[0], 2, e[1])))
+
+## Walls and floors that hide whatever is behind them, so it need not be drawn.
+func _occluders() -> void:
+	var v := PackedVector3Array()
+	var ix := PackedInt32Array()
+	for q: Array in JSON.parse_string(FileAccess.get_file_as_string("res://assets/house/occluders.json")):
+		var k := v.size()
+		for p: Array in q:
+			v.append(World.v3(p))
+		ix.append_array([k, k + 1, k + 2, k, k + 2, k + 3])
+	var o := ArrayOccluder3D.new()
+	o.set_arrays(v, ix)
+	ResourceSaver.save(o, "res://level/occluder.res")
+	var n := OccluderInstance3D.new()
+	n.name = "Occluder"
+	n.occluder = load("res://level/occluder.res")
+	_add(house, n)
+
+## Trees and bushes at chosen spots; grass and fallen leaves scattered in patches that fade out with distance.
+func _garden() -> void:
+	var g := _group("Garden")
+	var rnd := RandomNumberGenerator.new()
+	rnd.seed = 4
+	for t: Array in layout.trees:
+		var m := _model(t[0])
+		m.position = Vector3(t[1], -0.05, t[2])
+		m.rotation.y = rnd.randf() * TAU
+		m.scale = Vector3.ONE * float(t[3])
+		_add(g, m)
+	var cell := 6.0
+	for kind: String in ["grass_1", "grass_2", "grass_3", "litter_1", "litter_2"]:
+		var src := _model(kind)
+		var mesh: Mesh = (src.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+		for cx in range(-1, 5):
+			for cz in range(-3, 6):
+				var at: Array[Transform3D] = []
+				for i in 70 if kind.begins_with("grass") else 14:
+					var p := Vector3((cx + rnd.randf()) * cell, -0.052, (cz + rnd.randf()) * cell)
+					var near := _wild(p.x, p.z)
+					if rnd.randf() < near:
+						at.append(Transform3D(Basis(Vector3.UP, rnd.randf() * TAU).scaled(Vector3.ONE * rnd.randf_range(0.55, 1.25) * (0.6 + near * 0.5)), p - Vector3(cx * cell, 0, cz * cell)))
+				if at.is_empty():
+					continue
+				var mm := MultiMesh.new()
+				mm.transform_format = MultiMesh.TRANSFORM_3D
+				mm.mesh = mesh
+				mm.instance_count = at.size()
+				for i in at.size():
+					mm.set_instance_transform(i, at[i])
+				var n := MultiMeshInstance3D.new()
+				n.multimesh = mm
+				n.position = Vector3(cx * cell, 0, cz * cell)
+				n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				n.visibility_range_end = 13.0
+				n.visibility_range_end_margin = 4.0
+				n.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+				n.name = "%s_%d_%d" % [kind, cx, cz]
+				n.set_meta("scatter", true)
+				_add(g, n)
+		src.free()
+
+## How overgrown the ground is at a point: nothing on paths or indoors, thickest along walls.
+func _wild(x: float, z: float) -> float:
+	if z > 30.6 or z < -13.5 or x < -13.8 or x > 29.8 or (z < 5 and (x < -4.9 or x > 23.9)):
+		return 0.0
+	if x > -0.5 and x < 21.6 and z > -0.4 and z < 12.5 and not (x > 16.2 and z < 5.3):
+		return 0.0
+	if x > 18.7 and x < 23.3 and z > -12.4 and z < -8.2:
+		return 0.0
+	if z > 12 and (absf(x - 8 - 0.5 * sin((z - 13.9) * 0.81) * (31.0 - z) / 17.0) < 1.5 or (z < 17.4 and x > 7 and x < 20.4)):
+		return 0.05
+	if z < 0 and Vector2(x - 3, z + 8).length() < 1.5:
+		return 0.1
+	var edge := minf(minf(absf(z + 13.6), absf(z - 27.8)), minf(absf(x + 5.0) if z < 0.5 else 9.0, absf(x - 24.0) if z < 5.5 else 9.0))
+	if z > 12:
+		edge = minf(edge, absf(z - 12.4))
+	return clampf(0.95 - edge * 0.14, 0.38, 0.95)
 
 func _box(parent: Node, n: String, size: Vector3, t: Transform3D) -> void:
 	var c := CollisionShape3D.new()
@@ -132,6 +216,7 @@ func _lights() -> void:
 		o.light_color = Color(l.c[0], l.c[1], l.c[2]).lerp(Color(1, 0.95, 0.86), 0.0 if l.k == "fire" else 0.35)
 		o.light_energy = l.e * 2.4
 		o.light_size = 0.04
+		o.light_specular = 0.45
 		o.shadow_enabled = l.sh
 		o.shadow_bias = 0.06
 		o.shadow_normal_bias = 1.2

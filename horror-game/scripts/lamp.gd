@@ -5,6 +5,7 @@ extends Light3D
 var base := 1.0
 var on := true: set = _set_on
 var _fill: OmniLight3D
+var _wait := randf() * 0.2
 var _t := randf() * 100.0
 var _noise := FastNoiseLite.new()
 
@@ -27,9 +28,24 @@ func _ready() -> void:
 
 func _set_on(v: bool) -> void:
 	on = v
-	visible = v
+	_check()
+
+## Lamps on other floors or far down the house are not worked out at all: there are only so many shadows to go round.
+func _check() -> void:
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if cam == null:
+		visible = on
+		return
+	var d := cam.global_position - global_position
+	var reach := 26.0 if kind in ["yard", "car"] else 13.0
+	var level := absf(d.y) < 2.6 or World.room_at(cam.global_position) == "stairs" and absf(d.y) < 4.0 or kind in ["yard", "car"]
+	visible = on and level and Vector2(d.x, d.z).length() < reach
 
 func _process(dt: float) -> void:
+	_wait -= dt
+	if _wait <= 0.0:
+		_wait = 0.2
+		_check()
 	if not visible:
 		return
 	_t += dt
@@ -38,4 +54,4 @@ func _process(dt: float) -> void:
 		"bulb": light_energy = base * (0.25 if _noise.get_noise_1d(_t * 1.6) > 0.42 and fmod(_t, 0.13) > 0.06 else 1.0)
 		"lamp", "sconce": light_energy = base * (1.0 + _noise.get_noise_1d(_t * 3.0) * 0.14)
 	if _fill:
-		_fill.light_energy = light_energy * 0.085
+		_fill.light_energy = light_energy * 0.15

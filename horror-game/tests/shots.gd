@@ -37,8 +37,15 @@ func _ready() -> void:
 		await get_tree().process_frame
 		await get_tree().process_frame
 		RenderingServer.render_loop_enabled = true       # software drawing is slow, so only draw what is kept
-		for i in 3:
+		for i in 2:
 			await RenderingServer.frame_post_draw
+		var vp := get_viewport().get_viewport_rid()
+		print("%s draws %d thousand triangles" % [p[0], (RenderingServer.viewport_get_render_info(vp, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME) + RenderingServer.viewport_get_render_info(vp, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME)) / 1000])
+		if OS.has_environment("FIND"):           # what is near this point?
+			var q := World.v3(Array(OS.get_environment("FIND").split_floats(",")))
+			for m: MeshInstance3D in get_tree().root.find_children("*", "MeshInstance3D", true, false):
+				var a := m.global_transform * m.get_aabb()
+				if a.has_point(q): print("  ", m.get_path(), " ", a)
 		get_viewport().get_texture().get_image().save_png(OS.get_environment("OUT") + "/" + p[0] + ".png")
 		RenderingServer.render_loop_enabled = false
 	get_tree().quit()

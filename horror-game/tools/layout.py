@@ -121,7 +121,7 @@ P("G", "side_table_tall_01", 6.35, 11.6); P("G", "brass_vase_01", 6.35, 11.6, 0,
 BOX("MAIN", "G", "c_hall", "GothicCommode_01", 6.41, 4.75, 90, "Search the drawers")
 P("G", "ornate_mirror_01", 8.68, 3.0, -90, 1.2, 1.3, False); P("G", "runner", 7.4, 7.6, 0, .012, col=False)
 P("G", "runner", 7.4, 3.0, 0, .013, col=False)
-P("G", "lantern_chandelier_01", 7.4, 9.2, 0, 1.92, col=False); L("G", "hall", 7.4, 9.2, 1.95, "ceiling", .9, 6)
+P("G", "lantern_chandelier_01", 7.4, 9.2, 0, 1.92, col=False); L("G", "hall", 7.4, 9.2, 2.3, "ceiling", .9, 6)
 P("G", "sconce", 8.7, 4.6, -90, 1.6, col=False); L("G", "hall_back", 8.45, 4.6, 1.75, "sconce", .45, 4)
 HIDE("G", "h_hall", "GothicCabinet_01", 7.05, .68, 0)
 P("G", "potted_dead", 9.6, 11.6, 0); P("G", "fancy_picture_frame_01", 6.13, 1.7, 90, 1.4, col=False)
@@ -255,6 +255,62 @@ P("G", "sconce", 9.0, 12.2, 0, 1.75, col=False); L("G", "porch", 9.0, 12.6, 1.95
 P("G", "car_player", 12.8, 32.4, 78, -.03); L("G", "carlight", 14.9, 31.9, .75, "car", .0, 14, (1, .85, .6)); L("G", "sign", 5.4, 27.3, .5, "lamp", .5, 4)
 P("G", "large_iron_gate", 8, 28.0, 0, -.03, col=False, tag="gate"); P("G", "street_lamp_01", 10.6, 27.2, 0, -.03); L("G", "gate", 10.6, 27.2, 3.4, "yard", 1.2, 10, (1, .8, .55))
 
+# ---- Small things people leave about: seen, never bumped into
+def Q(lv, name, x, z, rot=0, y=0, s=1): P(lv, name, x, z, rot, y, s, False)
+CORNER = {"nw": (.02, .02, 0), "sw": (.02, -.02, 90), "se": (-.02, -.02, 180), "ne": (-.02, .02, 270)}
+def web(room, *corners, s=1.0):
+    lv, poly, h = ROOMS[room][:3]; xs, zs = [p[0] for p in poly], [p[1] for p in poly]
+    for c in corners:
+        dx, dz, r = CORNER[c]; Q(lv, "cobweb", (min(xs) if c[1] == "w" else max(xs)) + dx * 3, (min(zs) if c[0] == "n" else max(zs)) + dz * 3, r, h - .13, s)
+def wall(lv, name, x, z, rot, y, s=1): Q(lv, name, x, z, rot, y, s)      # hung flat; x, z is on the plaster
+for lv, x, z, r in [("G", 6.03, 8.55, 90), ("G", 5.97, 9.85, -90), ("G", 5.97, 3.65, -90), ("G", 10.03, 6.45, 90), ("G", 12.0, 5.67, 180), ("G", 10.03, 9.55, 90), ("U", 5.97, 2.65, -90), ("U", 5.97, 6.65, -90), ("U", 5.97, 10.65, -90), ("U", 10.03, 10.65, 90), ("U", 9.97, 7.65, -90), ("U", 10.03, 1.3, 90)]:
+    wall(lv, "light_switch", x, z, r, 1.28)
+for lv, x, z, r in [("G", 5.97, 10.5, -90), ("G", .03, 4.6, 90), ("G", 12.4, .03, 0), ("G", 12.0, 11.97, 180), ("U", 2.4, .03, 0), ("U", .03, 10.95, 90), ("U", 15.97, 9.6, -90)]: wall(lv, "socket", x, z, r, .30)
+for lv, x, z, r in [("G", 3, 11.94, 180), ("G", .06, 3.2, 90), ("G", 13, 11.94, 180), ("U", 3, 11.94, 180), ("U", 7.4, 11.94, 180), ("U", 13, 11.94, 180), ("U", 15.94, 2.8, -90), ("U", .06, 2, 90)]: Q(lv, "radiator", x, z, r)
+P("G", "sconce", 9.92, 3.9, -90, 2.7, col=False); L("G", "stairs", 9.68, 3.9, 2.85, "sconce", .45, 4.5)
+# parlour
+Q("G", "fire_irons", .62, 8.25, 90); Q("G", "log_basket", .55, 10.25, 80); Q("G", "cup_saucer", 1.95, 8.98, 30, .523); Q("G", "ashtray", 2.2, 8.32, 0, .523); Q("G", "book_stack", 4.3, 11.7, 20); Q("G", "newspapers", 3.95, 11.5, -12)
+Q("G", "photo_small", .3, 8.9, 80, 1.215); Q("G", "candle_stubs", 1.45, 6.86, 0, 1.262); Q("G", "photo_small", 2.25, 6.86, -12, 1.262); Q("G", "book_stack", 1.85, 6.86, 95, 1.262, .8)
+wall("G", "frame_a", 5.97, 8.35, -90, 1.42); wall("G", "frame_c", 3.55, 6.53, 0, 1.45); wall("G", "frame_sampler", 3.05, 6.53, 0, 1.52); web("parlour", "nw", "se")
+# dining
+Q("G", "candle_stubs", 3.55, .42, 0, .955); wall("G", "frame_b", 1.3, 6.47, 180, 1.42); wall("G", "frame_d", 2.0, 6.47, 180, 1.40); wall("G", "frame_a", 2.65, 6.47, 180, 1.43); wall("G", "frame_c", 5.97, 1.55, -90, 1.45)
+Q("G", "plate_stack", 2.0, .42, 0, .955); web("dining", "nw", "ne")
+# hall
+wall("G", "coat_hooks", 6.03, 10.65, 90, 1.66); Q("G", "umbrella_stand", 9.72, 10.78, 0); Q("G", "shoes", 6.25, 10.45, 80); Q("G", "shoes", 6.24, 10.95, 95, 0, .94); Q("G", "papers", 8.62, 8.38, -80, 1.08); Q("G", "calendar", 9.97, 9.25, -90, 1.45); Q("G", "ashtray", 8.75, 7.95, 0, 1.08)
+wall("G", "frame_map", 8.77, 1.95, -90, 1.42); wall("G", "frame_b", 6.03, 5.6, 90, 1.45); wall("G", "frame_d", 6.03, 6.15, 90, 1.42); Q("G", "photo_small", 6.38, 5.05, 80, 1.212); web("hall", "nw", "sw")
+# kitchen
+wall("G", "pans_hanging", 14.6, .05, 0, 1.95); Q("G", "jar_row", 15.72, 3.72, -90, .92); Q("G", "cup_saucer", 12.85, 3.35, 60, .865); Q("G", "cup_saucer", 13.45, 2.85, 200, .865); Q("G", "ashtray", 12.95, 2.85, 0, .865)
+Q("G", "milk_bottles", 13.95, .3, 0); Q("G", "radio", 12.05, .3, 0, .92, .85); wall("G", "calendar", 10.03, 2.65, 90, 1.5); wall("G", "towel_rail", 15.97, 2.2, -90, 1.25); Q("G", "newspapers", 14.85, .42, 80); web("kitchen", "ne", "nw")
+# utility
+Q("G", "paint_cans", 15.5, 7.55, -90); Q("G", "tin_row", 15.58, 6.95, -90, 1.36); Q("G", "clothes_pile", 14.0, 8.15, 20); wall("G", "coat_hooks", 13.6, 5.73, 0, 1.68); Q("G", "shoes", 13.0, 5.95, 0); Q("G", "rope_coil", 15.3, 8.25, 0); web("utility", "ne", "se")
+# office
+Q("G", "papers", 12.75, 11.1, 12, .712); Q("G", "ashtray", 13.75, 11.15, 0, .712); Q("G", "book_stack", 14.35, 11.7, 10); Q("G", "book_stack", 14.65, 11.62, -40, 0, .9); Q("G", "book_stack", 15.55, 10.2, -80, 1.48, .8); Q("G", "radio", 13.42, 11.28, -12, .712, .75)
+wall("G", "frame_map", 11.55, 8.53, 0, 1.5); wall("G", "frame_a", 13.4, 8.53, 0, 1.45); wall("G", "frame_c", 10.03, 8.95, 90, 1.45); web("office", "se", "ne")
+# landing
+wall("U", "frame_c", 6.03, 7.0, 90, 1.45); wall("U", "frame_a", 6.03, 9.0, 90, 1.42); wall("U", "frame_b", 6.03, 5.1, 90, 1.42); wall("U", "frame_d", 6.03, 3.1, 90, 1.40); Q("U", "dead_flowers", 9.6, 11.55, 30, 0, 1.15); Q("U", "photo_small", 6.38, 8.0, 75, 1.212); wall("U", "frame_sampler", 9.97, 9.25, -90, 1.5); web("landing", "nw", "sw")
+# bedrooms
+Q("U", "book_stack", 1.5, .35, 25, 0, .85); Q("U", "chamber_pot", 1.35, 1.75, 0); Q("U", "photo_small", 3.45, .36, 5, 1.212); wall("U", "frame_a", 5.97, .95, -90, 1.42); wall("U", "frame_sampler", 1.3, 3.97, 180, 1.45); Q("U", "shoes", 1.45, .95, 100); web("room1", "nw", "sw")
+Q("U", "clothes_pile", 4.0, 5.2, 40, 0, .9); Q("U", "candle_stubs", .32, 5.2, 0, .702, .8); Q("U", "photo_small", 3.3, 7.62, 190, 1.212); wall("U", "frame_c", 4.4, 4.03, 0, 1.42); wall("U", "frame_b", 5.97, 7.35, -90, 1.42); Q("U", "bird_cage", 3.75, 7.6, 0, 0); Q("U", "shoes", 2.55, 7.05, 170); web("room2", "sw", "ne", "nw")
+Q("U", "cup_saucer", .35, 10.4, 60, .702, .9); Q("U", "candle_stubs", 3.3, 8.35, 0, 1.212); Q("U", "book_stack", .5, 11.5, 15, .552, .8); wall("U", "frame_a", 1.75, 8.03, 0, 1.55); wall("U", "frame_d", 5.97, 9.2, -90, 1.42); Q("U", "shoes", 2.35, 11.7, 180); web("room3", "sw", "ne")
+Q("U", "photo_small", 11.45, 11.62, 190, 1.212); Q("U", "clothes_pile", 13.6, 9.1, 0, 0, .9); wall("U", "frame_b", 10.03, 8.95, 90, 1.42); wall("U", "frame_c", 11.0, 8.33, 0, 1.45); Q("U", "shoes", 14.4, 10.6, -80); Q("U", "papers", 12.1, 11.3, 30); web("room4", "se", "ne")
+# bathroom
+wall("U", "towel_rail", 11.75, 5.73, 0, 1.25); Q("U", "medicine_bottles", 13.45, 5.95, 10); Q("U", "clothes_pile", 14.0, 7.9, 60, 0, .85); web("bath", "ne", "sw")
+# nursery
+Q("U", "toy_blocks", 13.6, 3.6, 0); Q("U", "toy_blocks", 14.2, 2.6, 120); Q("U", "doll", 14.45, .55, 20, .60); Q("U", "doll", 12.3, 4.6, 160, 0, 1.1); Q("U", "book_stack", 13.6, 5.3, 200, 0, .8); wall("U", "frame_sampler", 11.3, .03, 0, 1.5); wall("U", "frame_a", 10.03, 2.6, 90, 1.4); Q("U", "shoes", 15.55, 4.3, -90, 0, .7); web("nursery", "nw", "ne", "se")
+# attic
+Q("A", "bird_cage", 9.4, 3.35, 0); Q("A", "book_stack", 8.95, 3.75, 40); Q("A", "newspapers", 7.4, 3.3, 15); Q("A", "doll", 5.25, 8.05, 120, .42); Q("A", "papers", 6.1, 6.9, 60); Q("A", "rope_coil", 10.6, 8.6, 0); Q("A", "candle_stubs", 10.2, 5.7, 0); Q("A", "photo_small", 10.35, 5.35, 70); Q("A", "toy_blocks", 11.0, 6.1, 40)
+# below stairs
+for x, z, r, y in [(7.0, 5.76, 0, 2.2), (9.3, 11.94, 180, 2.2)]: wall("C", "pipe_run", x, z, r, y)
+for x, z, r, y in [(12.4, 5.76, 0, 2.2), (14.4, 5.76, 0, 2.2), (15.94, 7.0, -90, 2.1), (15.94, 10.2, -90, 2.1)]: wall("C", "pipe_run", x, z, r, y)
+wall("C", "pipe_run", 2.0, 5.76, 0, 2.2); wall("C", "pipe_run", 4.0, 5.76, 0, 2.2)
+Q("C", "paint_cans", 7.0, 11.6, 60); Q("C", "rope_coil", 10.4, 6.3, 0); Q("C", "jar_row", 10.75, 10.75, -90, .5); Q("C", "tin_row", 10.76, 11.1, -90, 1.27, .9); Q("C", "newspapers", 6.6, 11.55, 5); Q("C", "log_basket", 5.55, 9.75, 90)
+Q("C", "coal_scuttle", 13.6, 7.5, 60); Q("C", "log_basket", 15.4, 10.3, 90); Q("C", "clothes_pile", 11.75, 10.3, 30); Q("C", "rope_coil", 12.4, 11.6, 0)
+Q("C", "shoes", 5.0, .45, 10); Q("C", "shoes", 5.4, .5, -15, 0, .7); Q("C", "shoes", 5.75, .42, 25, 0, .95); Q("C", "clothes_pile", 6.4, .7, 60); Q("C", "clothes_pile", .8, 3.9, 0, 0, .9); Q("C", "photo_small", 4.2, 2.95, 20, .806); Q("C", "doll", .5, 3.55, 80); Q("C", "bird_cage", 7.9, 4.9, 0)
+Q("C", "candle_stubs", 3.1, 9.0, 0); Q("C", "chamber_pot", .5, 9.1, 0); Q("C", "clothes_pile", 1.1, 10.4, 70, 0, .9)
+for r_, c_ in [("cellar", ("nw", "se")), ("boiler", ("ne", "sw")), ("luggage", ("nw", "sw", "ne")), ("passage", ("nw",)), ("cell", ("nw", "se")), ("garage", ("ne", "sw", "se")), ("shed", ("nw", "se"))]: web(r_, *c_, s=1.15)
+# outbuildings
+Q("G", "paint_cans", 16.42, 9.15, 90, .48); Q("G", "tin_row", 16.44, 9.75, 90, 1.36); Q("G", "rope_coil", 16.5, 11.3, 0); Q("G", "newspapers", 20.5, 9.9, 80); Q("G", "paint_cans", 22.55, -9.9, -90); Q("G", "jar_row", 22.58, -10.3, -90, .46); Q("G", "rope_coil", 22.4, -11.4, 0); Q("G", "clothes_pile", 19.6, -10.3, 0); Q("G", "milk_bottles", 8.75, 12.35, 0, .02); Q("G", "shoes", 7.2, 12.4, 10, .02)
+
 RAMPS = [  # stairs collision: x0, x1, z_top, y_top, z_bottom, y_bottom
     (8.8, 10, STAIR_Z0, U, STAIR_Z1, G), (8.8, 10, STAIR_Z0, G, STAIR_Z1, C)]
 # Pell's walk: name, level, x, z, weight. He may only use a point when its door is open to him.
@@ -266,6 +322,13 @@ PATROL = [("hall", "G", 7.4, 10.4, 2), ("hall_back", "G", 7.6, 2.4, 2), ("parlou
 # Creaking boards and the bell wires laid from night two
 CREAKS = [("G", 7.4, 5.4), ("G", 7.0, 8.2), ("G", 4.8, 8.0), ("G", 4.9, 1.2), ("G", 9.4, 4.6), ("U", 7.5, 6.9), ("U", 7.4, 1.6), ("U", 4.6, 10.0), ("U", 5.0, 5.6), ("U", 12.0, 3.4), ("U", 8.3, 10.2), ("U", 4.9, 2.4)]
 WIRES = [("G", 7.4, 6.2, 0, 2), ("U", 7.4, 4.6, 0, 2), ("G", 11.4, 7.1, 90, 2), ("G", 5.0, 3.0, 90, 3), ("U", 7.4, 8.9, 0, 3), ("C", 8.0, 7.4, 0, 3), ("G", 12.5, 4.6, 0, 4), ("G", 5.2, 9.2, 90, 4), ("U", 9.3, 7.0, 90, 4)]
+def _trees():
+    import random
+    r = random.Random(4); near = [(-3, 16), (2, 20.5), (13.5, 21), (18, 24.5), (24, 18), (-9, 24), (4.0, 25.6), (11.8, 25), (-3.8, -2.6), (7.6, -11.6), (16.5, -10.5), (22.6, -3), (-9, 9), (-10, 17), (27, 10)]
+    far = [(r.uniform(-38, 58), r.choice((r.uniform(39, 60), r.uniform(-28, -16)))) for _ in range(34)]; t = [[f"tree_{i % 4 + 1}", round(x, 2), round(z, 2), round(r.uniform(.8, 1.15), 2)] for i, (x, z) in enumerate(near + far)]
+    b = [(1.2, 13.1), (3.9, 12.9), (12.2, 13.0), (15.2, 13.2), (-1.5, 13.4), (5.2, 22.5), (11.2, 19.5), (-4.2, 21), (17.5, 19), (22, 23), (4.6, 27.0), (12.6, 27.1), (-4.4, -9), (-4.3, -6.2), (1.5, -12.9), (9.6, -12.8), (13.4, -12.7), (23.3, -6.2), (17.6, -8.6), (17.0, 2.2), (17.2, 4.4), (-4.2, -.9)]
+    return t + [[f"bush_{i % 2 + 1}", x, z, round(r.uniform(.8, 1.35), 2)] for i, (x, z) in enumerate(b)]
+TREES = _trees()
 BUILDINGS = {"house": (0, 0, 16, 12), "garage": (16, 5.5, 21, 12), "shed": (19, -12, 23, -8.5)}
 
 if __name__ == "__main__":
@@ -278,9 +341,9 @@ if __name__ == "__main__":
                 if r[0] == lv and abs(b - d) < .01 and abs(z - b) < .02 and min(a, c) <= x <= max(a, c): return 0
         return 1
     doors = [dict(ax=axis(d[1], d[2], d[3]), id=d[0], y=LV[d[1]], x=d[2], z=d[3], w=d[4], model=d[5], lock=d[6], label=d[7]) for d in DOORS]
-    json.dump(dict(levels=LV, rooms=rooms, doors=doors, door_h=DOOR_H, props=PROPS, lights=LIGHTS, act=ACT, spots=SPOTS, ramps=RAMPS,
+    json.dump(dict(trees=TREES, levels=LV, rooms=rooms, doors=doors, door_h=DOOR_H, props=PROPS, lights=LIGHTS, act=ACT, spots=SPOTS, ramps=RAMPS,
                    patrol=[dict(n=p[0], p=[p[2], LV[p[1]], p[3]], w=p[4]) for p in PATROL], creaks=[[c[1], LV[c[0]], c[2]] for c in CREAKS],
                    wires=[dict(p=[w[1], LV[w[0]], w[2]], r=w[3], night=w[4]) for w in WIRES]), open(out, "w"), indent=1)
     used = sorted({p["n"] for p in PROPS} | {a.get("model") or "" for a in ACT} | {d[5] for d in DOORS} - {""})
-    have = os.path.join(os.path.dirname(out), "../assets/props")
-    print("props", len(PROPS), "acts", len(ACT), "spots", len(SPOTS)); print("to model:", [u for u in used if u and not os.path.isdir(f"{have}/{u}")])
+    have = os.path.join(os.path.dirname(out), "../assets/models")
+    print("props", len(PROPS), "acts", len(ACT), "spots", len(SPOTS)); print("to model:", [u for u in used if u and not os.path.exists(f"{have}/{u}.glb")])

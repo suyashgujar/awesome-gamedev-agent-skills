@@ -80,7 +80,7 @@ GRAIN = ("wood", "oak", "walnut", "cherry", "plank", "beam", "bark", "handle")
 # surfaces that carry one whole picture rather than a repeating pattern
 def flat_pic(m): return m.startswith(("img_", "rug", "runner_m"))
 
-def finish(parts, nodes, ao="ground", fine=None, seed=0, world_uv=False, rays=40, limit=None):
+def finish(parts, nodes, ao="ground", fine=None, seed=0, world_uv=False, rays=40, limit=None, extra=None):
     """parts: from read_glb. nodes: {name: (parent, pivot in Sculta axes)}. Returns meshes per node."""
     allv = np.concatenate([p[2] for p in parts]); lo, hi = allv.min(0), allv.max(0); size = float((hi - lo).max()); L = limit or fine or min(max(size / 9, .035), .3)
     groups = {}
@@ -94,7 +94,7 @@ def finish(parts, nodes, ao="ground", fine=None, seed=0, world_uv=False, rays=40
         a = np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1); f = f[a > 1e-10]
         if not flat_pic(m) and L < 50: v, N, f = subdivide(v, N, f, L)
         done.append((own, m, v, N, f)); soup.append(v[f])
-    T = np.concatenate(soup); g = 4 * size + 1; cx, cz = (lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2
+    T = np.concatenate(soup + ([extra] if extra is not None else [])); g = 4 * size + 1; cx, cz = (lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2
     if ao == "ground": T = np.concatenate([T, [[[cx - g, lo[1] - .001, cz - g], [cx - g, lo[1] - .001, cz + g], [cx + g, lo[1] - .001, cz + g]], [[cx - g, lo[1] - .001, cz - g], [cx + g, lo[1] - .001, cz + g], [cx + g, lo[1] - .001, cz - g]]]])
     if ao == "wall": T = np.concatenate([T, [[[cx - g, -g, lo[2] - .001], [cx + g, -g, lo[2] - .001], [cx + g, g, lo[2] - .001]], [[cx - g, -g, lo[2] - .001], [cx + g, g, lo[2] - .001], [cx - g, g, lo[2] - .001]]]])
     out = {}

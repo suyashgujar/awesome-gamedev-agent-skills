@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bdvrnwv5i7qlj"
-path="res://.godot/imported/house.gltf-3d11d1c02209cd158cdc1ff47e0402a6.scn"
+uid="uid://x43asrxm0dti"
+path="res://.godot/imported/pans_hanging.glb-e9e84f04d15e382beffe4be64018df57.scn"
 
 [deps]
 
-source_file="res://assets/house/house.gltf"
-dest_files=["res://.godot/imported/house.gltf-3d11d1c02209cd158cdc1ff47e0402a6.scn"]
+source_file="res://assets/models/pans_hanging.glb"
+dest_files=["res://.godot/imported/pans_hanging.glb-e9e84f04d15e382beffe4be64018df57.scn"]
 
 [params]
 

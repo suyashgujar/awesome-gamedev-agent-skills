@@ -151,7 +151,20 @@ _C = [(0.805,0.186,0.141,0.022),(0.84,0.192,0.145,0.022),(0.89,0.189,0.141,0.021
 welt = sweep(ellipse2d(0.0065,0.024,segs=10),[(0.188*cos(2*pi*i/48),0.022+0.143*sin(2*pi*i/48),0.812) for i in range(48)],closed=true) | smooth(70) | mat("knit_moss")
 neckroll = sweep(ellipse2d(0.0105,0.0165,segs=12),[(0.0545*cos(2*pi*i/36),0.044+0.0525*sin(2*pi*i/36),1.405+0.002*sin(i*1.7)) for i in range(36)],closed=true) | smooth(70) | mat("knit_moss")
 ''' + sleeve(.054, "knit_moss", 15, top=.93, cuff=.62).replace("1.372", "1.322").replace("1.388", "1.338").replace("1.366", "1.318").replace("1.312", "1.272").replace("1.232", "1.205").replace("1.150", "1.135").replace("0.062,0.030", "0.050,0.030").replace("0.120,0.026", "0.105,0.025").replace("0.163,0.023", "0.148,0.022").replace("0.195,0.022", "0.182,0.022") + hands("skin_pale") + legs("cotton_blue", [(.085, .051, .060, .098, .020), (.11, .052, .061, .098, .020), (.20, .054, .063, .098, .016), (.32, .061, .069, .098, .012), (.44, .064, .070, .097, .003), (.50, .066, .073, .096, .0), (.58, .071, .080, .094, .002), (.70, .082, .093, .090, .007), (.80, .090, .106, .086, .013), (.87, .088, .106, .080, .018), (.93, .076, .100, .070, .020)], [(.78, .130, .098, .014), (.82, .166, .110, .020), (.88, .172, .114, .021), (.94, .165, .114, .019), (1.0, .150, .106, .016)], 24) + shoes(.098, -.004, "wool_grey", "wool_grey", "wool_grey"))
-DUMMY = dict(PELL, name="mannequin", jaw=.94, brow=.55, nose=.9, gaunt=.4, neck=.044, eyes=False, skin="plastic_cream", strokes=mouth(.023, .0020, .0022) + [([(.018, .001), (.026, -.0035), (.036, -.0035), (.044, .001)], .0017, -.0013), ([(.018, .011), (.028, .015), (.044, .010)], .0030, .0012)])
+DUMMY = dict(PELL, name="mannequin", jaw=.94, brow=.55, nose=.9, gaunt=.4, neck=.044, eyes=False, skin="plastic_cream", strokes=mouth(.023, .0020, .0022) + [([(.018, .001), (.026, -.0035), (.036, -.0035), (.044, .001)], .0017, -.0013), ([(.018, .011), (.028, .015), (.044, .010)], .0030, .0012)], body='''
+_D = [(1.02,0.128,0.094,0.016),(1.05,0.127,0.094,0.016),(1.10,0.134,0.102,0.011),(1.17,0.150,0.117,0.004),(1.22,0.157,0.122,0.003),(1.27,0.156,0.112,0.010),(1.315,0.148,0.096,0.022),(1.345,0.126,0.082,0.031),(1.37,0.094,0.067,0.038),(1.390,0.064,0.056,0.043),(1.402,0.055,0.053,0.045)]
+bodice = loft([(q[0],[(q[1]*cos(pi*i/26)*(1+0.006*sin(i*1.31+q[0]*21)),q[3]+q[2]*sin(pi*i/26)*(1+0.008*sin(i*1.05+q[0]*17))) for i in range(52)]) for q in _D]) | smooth(75) | mat("damask_green")
+_K = [(0.075,0.330,0.300,0.10),(0.10,0.330,0.300,0.10),(0.30,0.305,0.275,0.088),(0.55,0.265,0.235,0.070),(0.78,0.222,0.188,0.050),(0.92,0.185,0.148,0.032),(1.00,0.148,0.112,0.022),(1.045,0.130,0.097,0.012)]
+skirt = loft([(q[0],[((q[1]+q[3]*0.42*sin(t*11*2*pi/132)*(1+0.3*sin(t*0.21)))*cos(2*pi*t/132),0.016+(q[2]+q[3]*0.42*sin(t*11*2*pi/132)*(1+0.3*sin(t*0.21)))*sin(2*pi*t/132)) for t in range(132)]) for q in _K]) | smooth(75) | mat("damask_green")
+hem = sheet([[((0.331+0.042*sin(t*11*2*pi/132)*(1+0.3*sin(t*0.21))+0.002)*cos(2*pi*t/132),0.016+(0.301+0.042*sin(t*11*2*pi/132)*(1+0.3*sin(t*0.21))+0.002)*sin(2*pi*t/132),0.030+0.075*i/3+(0.010*abs(sin(t*pi/6)) if i==0 else 0)) for t in range(131)] for i in range(4)], t=0.002) | smooth(75) | mat("lace")
+sash = sweep(ellipse2d(0.007,0.026,segs=10),[(0.134*cos(2*pi*i/40),0.016+0.101*sin(2*pi*i/40),1.045) for i in range(40)],closed=true) | smooth(70) | mat("velvet_green")
+ruff = sheet([[((0.056+0.050*i/5)*cos(2*pi*t/120),0.044+(0.054+0.040*i/5)*sin(2*pi*t/120),1.412-0.030*(i/5)*(i/5)+0.0065*(i/5)*sin(t*pi/5)) for t in range(119)] for i in range(6)], t=0.0016) | smooth(75) | mat("lace")
+buttons = union([sphere(0.0062,segs=12,rings=8,at=(0,y,z)) for (y,z) in [(-0.078,1.345),(-0.102,1.300),(-0.116,1.255),(-0.119,1.21),(-0.114,1.165),(-0.101,1.12)]]) | mat("ivory")
+stand = union([turned([(0,0),(0.150,0),(0.152,0.012),(0.120,0.022),(0.030,0.034),(0.018,0.05),(0.018,0.9),(0,0.9)],32), cyl(0.0,0.0) if false else sphere(0.02,segs=8,rings=6,at=(0,0,0.5))]) | move(0,0.016,0) | mat("iron")
+seam = union([torus(0.0445,0.0016,segs=32,rings=6) | scale(1,1.05,1) | move(0,0.071,1.428)]) | mat("black")
+'''.replace("cyl(0.0,0.0) if false else ", "") + sleeve(.050, "damask_green", 15, top=.93, cuff=.62).replace("1.372", "1.322").replace("1.388", "1.338").replace("1.366", "1.318").replace("1.312", "1.272").replace("1.232", "1.205").replace("1.150", "1.135").replace("0.062,0.030", "0.050,0.030").replace("0.120,0.026", "0.105,0.025").replace("0.163,0.023", "0.148,0.022").replace("0.195,0.022", "0.182,0.022") + hands("plastic_cream"))
+DUMMY.update(eye=1.53, neckz=1.38)
+BUST = dict(PELL, name="marble_bust", skin="marble", open=.0052)
 
 def build_head(k):
     parts = sculta(k["name"] + "_head", head_script(k)); out = []
@@ -163,7 +176,7 @@ def at(parts, z, s=1.0): return [(n, m, v * s + [0, 0, z], N, f) for n, m, v, N,
 
 def hair(k, H):
     v, N, f = H[0][2:]; rng = np.random.default_rng(4); s = ""
-    if k["name"] == "pell":
+    if k["gaunt"]:
         sc = lambda c: (c[:, 1] > .045) & (c[:, 2] > -.055) & (c[:, 2] < .062 + .035 * (c[:, 1] > .12)) & ((c[:, 1] > .070) | (c[:, 2] > .004)) & ~((np.abs(c[:, 0]) > .066) & (c[:, 1] < .105) & (c[:, 2] < .034))
         def st(q, c, n, t, side): d = np.array([math.copysign(.10, q[0]), .75, -.75]) + side; d -= n * (d @ n); return d / np.linalg.norm(d) + n * (.22 if (q - c) @ n < .003 else -.05)
         s += hair_script("hair", strands(v, N, f, sc, 1500, st, lambda r, q: r.uniform(.018, .040), 4, .00075, rng), "hair_grey")
@@ -179,14 +192,14 @@ def hair(k, H):
             if q[2] > -.125 and q[2] > -.10 - (q[1] - .06) * .4: d /= np.linalg.norm(d); d -= n * (d @ n); return d / np.linalg.norm(d) + n * np.clip((.0065 + side[0] * .035 - h) * 45, -.5, .45)
             return np.array([q[0] * -.6, .10 * (q[1] - .07), -1]) + side * .30
         s += hair_script("hair", strands(v, N, f, sc, 1500, st, lambda r, q: r.uniform(.25, .34), 10, .0015, rng, .35), "hair_dark"); browr, brown, lift, bl = .00032, 120, .25, (.005, .009)
-    b = lambda c: (c[:, 1] < .02) & (np.abs(np.abs(c[:, 0]) - .030) < .019) & (np.abs(c[:, 2] - (.0205 + .0035 * np.sin((np.abs(c[:, 0]) - .012) * 85))) < (.0042 if k["name"] == "pell" else .0026))
-    s += hair_script("brow", strands(v, N, f, b, brown * 2, lambda q, c, n, t, side: np.array([math.copysign(1, q[0]), 0, lift - .5 * t]) + n * .35 + side, lambda r, q: r.uniform(*bl), 3, browr, rng), "hair_grey" if k["name"] == "pell" else "hair_dark")
-    if k["name"] != "pell": s += "_lash = union([tube(bezier([(sd*(0.031+0.0125*cos(a)),-0.0065-0.0125*sin(a)-0.0015,0.0052*sin(a)),(sd*(0.031+0.0145*cos(a)),-0.0065-0.0155*sin(a)-0.004,0.0056*sin(a)+0.001),(sd*(0.031+0.0165*cos(a)),-0.0065-0.0175*sin(a)-0.005,0.0056*sin(a)+0.0045)],4),r=0.00028,segs=4) for sd in [-1,1] for a in [0.25+i*0.13 for i in range(21)]])\nlash0 = _lash | mat(\"hair_dark\")\n"
+    b = lambda c: (c[:, 1] < .02) & (np.abs(np.abs(c[:, 0]) - .030) < .019) & (np.abs(c[:, 2] - (.0205 + .0035 * np.sin((np.abs(c[:, 0]) - .012) * 85))) < (.0042 if k["gaunt"] else .0026))
+    s += hair_script("brow", strands(v, N, f, b, brown * 2, lambda q, c, n, t, side: np.array([math.copysign(1, q[0]), 0, lift - .5 * t]) + n * .35 + side, lambda r, q: r.uniform(*bl), 3, browr, rng), "hair_grey" if k["gaunt"] else "hair_dark")
+    if not k["gaunt"]: s += "_lash = union([tube(bezier([(sd*(0.031+0.0125*cos(a)),-0.0065-0.0125*sin(a)-0.0015,0.0052*sin(a)),(sd*(0.031+0.0145*cos(a)),-0.0065-0.0155*sin(a)-0.004,0.0056*sin(a)+0.001),(sd*(0.031+0.0165*cos(a)),-0.0065-0.0175*sin(a)-0.005,0.0056*sin(a)+0.0045)],4),r=0.00028,segs=4) for sd in [-1,1] for a in [0.25+i*0.13 for i in range(21)]])\nlash0 = _lash | mat(\"hair_dark\")\n"
     if k["name"] == "pell": s += '''glass0 = union([torus(0.0205,0.0009,segs=40,rings=8) | scale(1,0.92,1) | rot(90,0,0) | rot(4,0,0) | move(sd*0.031,-0.0335,-0.0055) for sd in [-1,1]] + [tube(bezier([(-0.0115,-0.0345,-0.001),(-0.005,-0.0385,0.0035),(0.005,-0.0385,0.0035),(0.0115,-0.0345,-0.001)],10),r=0.0009,segs=8)] + [tube([(sd*0.0510,-0.0325,-0.002),(sd*0.0665,-0.018,0.000),(sd*0.0745,0.030,0.002),(sd*0.0765,0.066,0.004),(sd*0.0770,0.082,-0.006),(sd*0.0765,0.090,-0.018)],r=0.0010,segs=8) for sd in [-1,1]]) | smooth(60) | mat("brass_old")
 lens0 = union([cyl(0.0202,0.0010,segs=36) | scale(1,0.92,1) | rot(90,0,0) | rot(4,0,0) | move(sd*0.031,-0.0335,-0.0055) for sd in [-1,1]]) | mat("glass")
 '''
     under = []
-    if k["name"] != "pell": g = sc(v[f].mean(1)) | sc(v[f].mean(1) - [0, 0, .003]); q = f[g]; u, i = np.unique(q, return_inverse=True); under = [("hairunder", "hair_dark", v[u] + N[u] * .0022, N[u], i.reshape(-1, 3))]
+    if not k["gaunt"]: g = sc(v[f].mean(1)) | sc(v[f].mean(1) - [0, 0, .003]); q = f[g]; u, i = np.unique(q, return_inverse=True); under = [("hairunder", "hair_dark", v[u] + N[u] * .0022, N[u], i.reshape(-1, 3))]
     return gather(sculta(k["name"] + "_hair", s)) + under
 
 # ---------------------------------------------------------------- skeleton and skin
@@ -321,7 +334,36 @@ def person(k):
         for m, P, N, U, C, I in L: O, W = weights(k, part, G2S(P), B, J); C[:, 2] = 1 - blush(k, part, G2S(P)); prims.setdefault(m, []).append((P, N, U, C, I, O, W))
     for m, L in prims.items(): off = np.cumsum([0] + [len(a[0]) for a in L]); prims[m] = [np.concatenate([a[i] + (off[j] if i == 4 else 0) for j, a in enumerate(L)]) for i in range(7)]
     write(k, prims, B, moves(k["name"] == "pell")); print(k["name"], sum(len(p[4]) for p in prims.values()), "triangles", {m: len(p[4]) for m, p in prims.items()})
+def bake(k, parts, pose):
+    """Moves a finished figure into one pose for good."""
+    B, J = joints(k); ix = {b[0]: i for i, b in enumerate(B)}; M = []
+    for nm, par, at_ in B:
+        L = np.eye(4); L[:3, :3] = rot(*pose.get(nm, (0, 0, 0))); L[:3, 3] = np.array(at_) - (np.array(B[ix[par]][2]) if par else 0); M.append(M[ix[par]] @ L if par else L)
+    out = []
+    for n, m, v, N, f in parts:
+        O, W = weights(k, n, v, B, J); V = np.zeros_like(v); Q = np.zeros_like(N)
+        for j in range(4): A = np.stack(M)[O[:, j]]; r = v - np.array([b[2] for b in B])[O[:, j]]; V += W[:, j:j + 1] * (np.einsum("nij,nj->ni", A[:, :3, :3], r) + A[:, :3, 3]); Q += W[:, j:j + 1] * np.einsum("nij,nj->ni", A[:, :3, :3], N)
+        out.append((n, m, V, Q / np.maximum(np.linalg.norm(Q, axis=1, keepdims=True), 1e-9), f))
+    return out
+def statue(k, parts, scale):
+    out = post.finish([("", m, S2G(v * scale), S2G(N), f) for n, m, v, N, f in parts], {}, ao="ground", limit=1.0, rays=32); post.write_glb(f"{OUT}/{k['name']}.glb", k["name"], out, {}); print(k["name"], sum(len(p[5]) for L in out.values() for p in L), "triangles")
+def mannequin():
+    k = DUMMY; H = [(n, m, v, N, f) for n, m, v, N, f in build_head(k)]; body = dress_folds(sculta("mannequin_body", k["body"]))
+    statue(k, bake(k, at(H, k["eye"]) + body, both(arm=(-16, 17, 0), fore=(-52, 0, 14), hand=(-6, 0, 0), fing=(6, 0, 0), head=(4, 5, 7), neck=(2, 0, 4))), 1.09)
+def bust():
+    k = BUST; H = [(n, "marble", v, N, f) for n, m, v, N, f in build_head(k) if n not in ("iris", "pupil")]
+    base = sculta("bust_base", '''
+_s = loft([(-0.300,ellipse2d(0.050,0.045,segs=48)),(-0.285,ellipse2d(0.075,0.055,segs=48)),(-0.250,ellipse2d(0.118,0.072,segs=48)),(-0.215,ellipse2d(0.140,0.078,segs=48)),(-0.190,ellipse2d(0.136,0.074,segs=48)),(-0.168,ellipse2d(0.100,0.064,segs=48)),(-0.150,ellipse2d(0.064,0.054,segs=48)),(-0.12,ellipse2d(0.047,0.048,segs=48))]) | move(0,0.070,0) | subsurf(1) | smooth(70) | mat("marble")
+s = _s
+drape = union([sweep(ellipse2d(0.011,0.008,segs=10),bezier([(-0.115,0.060,-0.185-i*0.012),(-0.070,-0.005-i*0.004,-0.205-i*0.013),(0.020,-0.012-i*0.004,-0.215-i*0.013),(0.095,0.030,-0.165-i*0.018)],18),scales=[0.4,1,1,0.5]) for i in range(5)]) | smooth(70) | mat("marble")
+sock = turned([(0,-0.395),(0.080,-0.395),(0.080,-0.378),(0.072,-0.374),(0.066,-0.362),(0.050,-0.350),(0.040,-0.330),(0.042,-0.312),(0.052,-0.302),(0.054,-0.294),(0,-0.294)],40) | move(0,0.070,0) | mat("marble_dark")
+plinth = B(-0.088,0.088,-0.018,0.158,-0.412,-0.393,0.003) | mat("marble_dark")
+'''); hr = [(n, "marble", v, N, f) for n, m, v, N, f in hair(k, H) if n in ("hair", "comb")]
+    statue(k, at(H + base + hr, .412), 1.09)
+
 if __name__ == "__main__":
-    w = [a for a in sys.argv[1:] if a[0] != "-"] or ["pell", "ines"]
+    w = [a for a in sys.argv[1:] if a[0] != "-"] or ["pell", "ines", "mannequin", "marble_bust"]
+    if "mannequin" in w: mannequin()
+    if "marble_bust" in w: bust()
     if "pell" in w: person(PELL)
     if "ines" in w: person(INES)

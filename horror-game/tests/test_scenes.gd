@@ -47,6 +47,7 @@ func caught_for_real() -> void:
 	var night := int(Game.state.night)
 	pell.begin_night(Vector3(7.4, 3.2, 3.0))
 	pell.grace = 0.0
+	pell.rotation.y = 0.0                 # looking down the landing, straight at the player
 	player.place(Vector3(7.4, 3.25, 7.0), 180)
 	await until(func() -> bool: return pell.state == Pell.SCENE, "Pell catches a player who stands there")
 	await until(func() -> bool: return int(Game.state.night) == night + 1 and not player.frozen, "the next night begins")

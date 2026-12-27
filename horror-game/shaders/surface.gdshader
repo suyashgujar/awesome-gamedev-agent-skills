@@ -54,9 +54,9 @@ void fragment() {
 	float met = mix(metal, orm.b, step(1.5, metal)) ;
 	base *= 1.0 + (seed_v - 0.5) * 2.0 * variation + (g1.r - 0.5) * 0.28 + (g2.g - 0.5) * 0.10;
 	// grime gathers where little light reaches
-	float d = clamp((1.0 - ao) * 1.35 + (g1.r - 0.52) * 0.9 + (g2.r - 0.5) * 0.5, 0.0, 1.0) * dirt;
-	base = mix(base, dirt_color, d * 0.72);
-	rough = mix(rough, 0.92, d * 0.8);
+	float d = clamp((1.0 - ao) * 1.35 + (g1.r - 0.55) * 0.7 + (g2.r - 0.5) * 0.45, 0.0, 1.0) * dirt;
+	base = mix(base, min(dirt_color, base * 0.6), d * 0.72);          // never paler than what it lies on
+	rough = mix(rough, max(rough, 0.80), d * 0.55);
 	met *= 1.0 - d * 0.6;
 	if (stains > 0.0) {
 		float s = smoothstep(0.56, 0.78, g3.r + (g1.a - 0.5) * 0.35) * stains;

@@ -1,7 +1,10 @@
 class_name Weather extends Node3D
 ## Sky, fog, moonlight, rain around the camera, and lightning.
 
-var outside := false
+var outside := false:
+	set(v):
+		outside = v
+		get_tree().call_group("house", "seen_from_outside", v)
 var env: Environment
 var _moon: DirectionalLight3D
 var _rain: GPUParticles3D
@@ -15,7 +18,7 @@ func _ready() -> void:
 	env.background_color = Color(0.010, 0.013, 0.019)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.42, 0.50, 0.66)
-	env.ambient_light_energy = 0.17
+	env.ambient_light_energy = 0.21
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	env.tonemap_exposure = 1.25
 	env.glow_enabled = true
@@ -43,9 +46,11 @@ func _ready() -> void:
 	_moon.shadow_enabled = true
 	_moon.directional_shadow_max_distance = 45
 	_moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	_moon.shadow_caster_mask = 2 | 4          # walls, garden and what stands in it; not the furniture
 	add_child(_moon)
 	_rain = GPUParticles3D.new()
 	_rain.amount = 2600
+	_rain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF      # or every lamp redraws its shadows every frame
 	_rain.lifetime = 0.8
 	_rain.preprocess = 0.8
 	_rain.visibility_aabb = AABB(Vector3(-14, -12, -14), Vector3(28, 24, 28))
@@ -78,7 +83,8 @@ func _options() -> void:
 	var q: int = Settings.at("quality")
 	env.ssao_enabled = q >= 1
 	env.volumetric_fog_enabled = q >= 1
-	env.ssil_enabled = q == 2
+	env.ssil_enabled = q == 2          # light bouncing between nearby things
+	env.ssr_enabled = q == 2           # wet ground and polished floors
 	_moon.shadow_enabled = q >= 1
 
 func _process(dt: float) -> void:

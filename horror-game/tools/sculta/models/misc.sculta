@@ -143,7 +143,7 @@ ar = union([box(0.05,0.32,0.03,at=(sx*0.255,0.05,0.722)) | bevel(all,0.012,3) fo
 bl = sheet([[(-0.21+0.42*i/14, -0.232-0.012*sin(i*1.3) if j<9 else -0.24, 0.53-0.03*0-0.30*j/9) for j in range(10)] for i in range(15)], t=0.006) | smooth(80) | mat("wool_blanket")
 
 ### grave
-st = extrude2d(fillet2d([(-0.25,-0.03,0),(0.25,-0.03,0),(0.25,0.66,0.02),(0.21,0.72,0.02),(0.14,0.86,0.1),(0,0.93,0.12),(-0.14,0.86,0.1),(-0.21,0.72,0.02),(-0.25,0.66,0.02)],segs=6),-0.05,0.05,plane="xz") | bevel(all,0.014,3) | deform("noise",amount=0.006,scale=5,octaves=2,seed=4,subdivs=2) | smooth(45) | rot(-4,3,0) | mat("stone_grave")
+st = extrude2d(fillet2d([(-0.25,-0.03,0),(0.25,-0.03,0),(0.25,0.66,0.02),(0.21,0.72,0.02),(0.14,0.86,0.1),(0,0.93,0.12),(-0.14,0.86,0.1),(-0.21,0.72,0.02),(-0.25,0.66,0.02)],segs=6),-0.05,0.05,plane="xz") | bevel(all,0.014,3) | smooth(45) | rot(-4,3,0) | mat("stone_grave")
 cr = union([Bh(-0.013,0.013,-0.066,-0.045,0.62,0.80), Bh(-0.055,0.055,-0.066,-0.045,0.72,0.745)] + [Bh(-0.14+0.02*(i%2),0.14-0.03*(i%3),-0.062,-0.05,0.50-i*0.055,0.515-i*0.055) for i in range(5)]) | rot(-4,3,0) | move(0,0.004,0) | mat("soot")
 b = box(0.62,0.20,0.10,at=(0,0.0,0.02)) | bevel(all,0.02,2) | deform("noise",amount=0.015,scale=7,octaves=2,seed=14,subdivs=2) | smooth(45) | mat("stone_grave")
 g = sheet([[(-0.33+0.66*i/14, -0.10-1.30*j/20, -0.03+0.13*(sin(pi*i/14)*sin(pi*(j+0.5)/21))+0.035*noise(i*0.5,j*0.5,0,3)*sin(pi*i/14)) for j in range(21)] for i in range(15)], t=0.01) | smooth(70) | mat("earth")

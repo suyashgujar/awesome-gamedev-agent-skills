@@ -62,4 +62,8 @@ func apply() -> void:
 	var q: int = values.quality
 	get_viewport().scaling_3d_scale = [0.7, 1.0, 1.0][q]
 	get_viewport().msaa_3d = Viewport.MSAA_2X if q == 2 else Viewport.MSAA_DISABLED
+	# sixty-four equal places for lamp shadows: with Godot's uneven ones a dozen lamps push each other out and redraw every frame
+	get_viewport().positional_shadow_atlas_size = [4096, 8192, 8192][q]
+	for i in 4:
+		get_viewport().set_positional_shadow_atlas_quadrant_subdiv(i, Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_16)
 	changed.emit()
