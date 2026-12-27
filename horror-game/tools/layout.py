@@ -1,6 +1,6 @@
 """The house as data. Game axes: x east, z south, y up, metres. Rotation 0 faces +z (south), 90 faces +x (east).
 Run directly to write ../level/layout.json for the Godot scene builder."""
-import json, os
+import json, math, os
 C, G, U, A = -3.0, 0.0, 3.2, 6.1          # floor heights: cellar, ground, upper, attic
 STAIR_Z0, STAIR_Z1 = 1.2, 5.7
 LV = {"C": C, "G": G, "U": U, "A": A}
@@ -322,6 +322,24 @@ PATROL = [("hall", "G", 7.4, 10.4, 2), ("hall_back", "G", 7.6, 2.4, 2), ("parlou
 # Creaking boards and the bell wires laid from night two
 CREAKS = [("G", 7.4, 5.4), ("G", 7.0, 8.2), ("G", 4.8, 8.0), ("G", 4.9, 1.2), ("G", 9.4, 4.6), ("U", 7.5, 6.9), ("U", 7.4, 1.6), ("U", 4.6, 10.0), ("U", 5.0, 5.6), ("U", 12.0, 3.4), ("U", 8.3, 10.2), ("U", 4.9, 2.4)]
 WIRES = [("G", 7.4, 6.2, 0, 2), ("U", 7.4, 4.6, 0, 2), ("G", 11.4, 7.1, 90, 2), ("G", 5.0, 3.0, 90, 3), ("U", 7.4, 8.9, 0, 3), ("C", 8.0, 7.4, 0, 3), ("G", 12.5, 4.6, 0, 4), ("G", 5.2, 9.2, 90, 4), ("U", 9.3, 7.0, 90, 4)]
+def _decals():
+    """Cracks, damp and scuffs: [picture, x, y, z, turn, width, height, "wall" | "floor"]"""
+    import random
+    r = random.Random(12); out = []
+    for name, (lv, poly, h, wall, dado, *_rest) in ROOMS.items():
+        y = LV[lv]; low = 1.05 if dado else .15; below = lv == "C" or name in ("garage", "shed")
+        for (x0, z0), (x1, z1) in zip(poly, poly[1:] + poly[:1]):
+            L_ = math.hypot(x1 - x0, z1 - z0); ux, uz = (x1 - x0) / L_, (z1 - z0) / L_; nx, nz = -uz, ux
+            for _ in range(max(1, round(L_ / 2.2))):
+                pic = r.choice(["decal_damp", "decal_drips", "decal_mould", "decal_crack"] if not below else ["decal_damp", "decal_drips", "decal_mould"]); w = r.uniform(.7, 1.5); hh = w * r.uniform(.8, 1.2); t = r.uniform(w / 2 + .1, max(L_ - w / 2 - .1, w / 2 + .2)); x, z = x0 + ux * t, z0 + uz * t
+                hh = min(hh, h - low - .25); v = y + h - .22 - hh / 2 if pic in ("decal_damp", "decal_drips") else y + low + hh / 2 + r.uniform(0, .25)
+                if any(l == lv and math.hypot(a - x, b - z) < w / 2 + c / 2 + .15 for l, a, b, c, *_ in WINDOWS) or any(d[1] == lv and math.hypot(d[2] - x, d[3] - z) < w / 2 + .65 for d in DOORS): continue
+                out.append([pic, round(x, 3), round(v, 3), round(z, 3), round(math.degrees(math.atan2(nx, nz)), 1), round(w, 2), round(hh, 2), "wall"])
+        xs, zs = [p[0] for p in poly], [p[1] for p in poly]
+        for _ in range(3): w = r.uniform(.9, 1.8); out.append([r.choice(["decal_scuffs", "decal_dirt", "decal_puddle" if below else "decal_dirt"]), round(r.uniform(min(xs) + 1, max(xs) - 1), 2), y, round(r.uniform(min(zs) + 1, max(zs) - 1), 2), r.randrange(360), round(w, 2), round(w, 2), "floor"])
+    out.append(["decal_soot", .02, 1.85, 9.2, 90, 1.5, 1.1, "wall"])
+    for x, z in ((8.4, 14.6), (7.2, 17.6), (9.4, 20.2), (6.8, 23.4), (12.2, 14.2), (14.8, 15.6), (8.0, 26.0), (13.6, -2.2), (10.2, -3.4), (3.9, -6.2)): w = r.uniform(1.1, 2.4); out.append(["decal_puddle", x, -.05, z, r.randrange(360), round(w, 2), round(w * .8, 2), "floor"])
+    return out
 def _trees():
     import random
     r = random.Random(4); near = [(-3, 16), (2, 20.5), (13.5, 21), (18, 24.5), (24, 18), (-9, 24), (4.0, 25.6), (11.8, 25), (-3.8, -2.6), (7.6, -11.6), (16.5, -10.5), (22.6, -3), (-9, 9), (-10, 17), (27, 10)]
@@ -341,7 +359,7 @@ if __name__ == "__main__":
                 if r[0] == lv and abs(b - d) < .01 and abs(z - b) < .02 and min(a, c) <= x <= max(a, c): return 0
         return 1
     doors = [dict(ax=axis(d[1], d[2], d[3]), id=d[0], y=LV[d[1]], x=d[2], z=d[3], w=d[4], model=d[5], lock=d[6], label=d[7]) for d in DOORS]
-    json.dump(dict(trees=TREES, levels=LV, rooms=rooms, doors=doors, door_h=DOOR_H, props=PROPS, lights=LIGHTS, act=ACT, spots=SPOTS, ramps=RAMPS,
+    json.dump(dict(trees=TREES, decals=_decals(), levels=LV, rooms=rooms, doors=doors, door_h=DOOR_H, props=PROPS, lights=LIGHTS, act=ACT, spots=SPOTS, ramps=RAMPS,
                    patrol=[dict(n=p[0], p=[p[2], LV[p[1]], p[3]], w=p[4]) for p in PATROL], creaks=[[c[1], LV[c[0]], c[2]] for c in CREAKS],
                    wires=[dict(p=[w[1], LV[w[0]], w[2]], r=w[3], night=w[4]) for w in WIRES]), open(out, "w"), indent=1)
     used = sorted({p["n"] for p in PROPS} | {a.get("model") or "" for a in ACT} | {d[5] for d in DOORS} - {""})

@@ -130,7 +130,7 @@ def owner(h):
             for a, b, n in edges(r[1]):
                 w = Wall(None, a, b, n)
                 if abs((h["x"] - a[0]) * n[0] + (h["z"] - a[1]) * n[1]) < .2 and 0 < w.u(h["x"], h["z"]) < w.L: return nm
-def outer(h): return h["y"] >= 0 and h["y"] < A and any((abs(h["z"] - z) < .02 and x0 - .1 < h["x"] < x1 + .1 for x0, z0, x1, z1 in BUILDINGS.values() for z in (z0, z1)).__next__() if False else (abs(h["z"] - z0) < .02 or abs(h["z"] - z1) < .02) and x0 - .1 < h["x"] < x1 + .1 or (abs(h["x"] - x0) < .02 or abs(h["x"] - x1) < .02) and z0 - .1 < h["z"] < z1 + .1 for x0, z0, x1, z1 in BUILDINGS.values())
+def outer(h): return h["y"] >= 0 and h["y"] < A and any((abs(h["z"] - z0) < .02 or abs(h["z"] - z1) < .02) and x0 - .1 < h["x"] < x1 + .1 or (abs(h["x"] - x0) < .02 or abs(h["x"] - x1) < .02) and z0 - .1 < h["z"] < z1 + .1 for x0, z0, x1, z1 in BUILDINGS.values())
 
 def room(name):
     lv, poly, h, wm, dado, fl, ce, _ = ROOMS[name]; y = LV[lv]; p = Part(name); rnd = random.Random(name); fancy = name in FANCY or name == "nursery"; plain = lv == "C" or name in ("garage", "shed"); tm = "wood_trimpaint" if dado in ("wood_paint", "tiles_white") or name in ("utility", "room1", "room2", "room4") else "trim"; pm = MAT(dado) if dado and "tiles" not in dado else None; dh = 1.45 if dado == "tiles_white" else .95; cm = "wood_trimpaint"
@@ -207,7 +207,7 @@ def attic(_):
         w = Wall(p, a, b, n, A); hs = holes_on(w, A, A + 4)
         if abs(n[0]) > .5: zs = lambda z: w.u(a[0], z); w.slab("c", "planks", 0, 4, hs, pts=[(zs(2.08), 0), (zs(9.92), 0), (zs(9.92), roof(9.92) - A), (zs(6), R), (zs(2.08), roof(2.08) - A)])
         else: w.slab("c", "planks", 0, K + .1, [])
-        for q in hs: w.put("t", f"frame({q['b'] - q['a']:.3f},{q['v1'] - q['v0']:.3f},ARCHS,{q['v0']:.3f}) | move({(q['a'] + q['b']) / 2:.3f},0,0)", "beams"); lining(w, q, "beams", 3.24 if False else .24); sash(w, q, "wood_trimpaint", True)
+        for q in hs: w.put("t", f"frame({q['b'] - q['a']:.3f},{q['v1'] - q['v0']:.3f},ARCHS,{q['v0']:.3f}) | move({(q['a'] + q['b']) / 2:.3f},0,0)", "beams"); lining(w, q, "beams", .24); sash(w, q, "wood_trimpaint", True)
     p.box("c", "floor_dark", (3, A - .05, 2), (13, A, 10))
     for sd in (-1, 1): p.add("c", f"box(10,{sl:.4f},0.03) | rot({an * sd:.4f},0,0) | move(8,{-(6 + sd * 2)},{A + (K + R) / 2 + .015:.4f})", "planks")
     for i in range(13):
@@ -232,7 +232,7 @@ def outside(_):
                 if c: W0 += " | cut(union([" + ",".join(f"Bh({q['a'] - .11:.4f},{q['b'] + .11:.4f},-1,1,{q['v0'] - .10 if q['k'] == 'window' else -1:.4f},{q['v1'] + .11:.4f})" for q in c) + "]))"
                 w.put("t", W0, "wood_ext")
                 if gable: w.put("t", f"union([run({board},max(0,{zs(6):.4f}-({w.L / 2:.4f})*(1-i*0.155/3.4)),min({w.L:.4f},{zs(6):.4f}+({w.L / 2:.4f})*(1-i*0.155/3.4))) | move(0,0,{EH - .02}+i*0.155) for i in range(21)])", "wood_ext")
-                w.put("t", f"union([B({u:.4f},{u + .13:.4f},-0.040,0,0.46,{EH},0.004) for u in (0,)] ".replace("for u in (0,)", "") + f", B({w.L - .13:.4f},{w.L:.4f},-0.040,0,0.46,{EH},0.004)])".replace(", B", " + [B") if False else f"union([B(0,0.13,-0.040,0,0.46,{EH},0.004), B({w.L - .13:.4f},{w.L:.4f},-0.040,0,0.46,{EH},0.004), run(CAP,0,{w.L:.4f}) | scale(1,0.8,1) | move(0,0,0.455)])", "wood_trimpaint")
+                w.put("t", f"union([B(0,0.13,-0.040,0,0.46,{EH},0.004), B({w.L - .13:.4f},{w.L:.4f},-0.040,0,0.46,{EH},0.004), run(CAP,0,{w.L:.4f}) | scale(1,0.8,1) | move(0,0,0.455)])", "wood_trimpaint")
             for q in hs:
                 if q["k"] == "shutter" or (q["y"] >= A): continue
                 c, W, H = (q["a"] + q["b"]) / 2, q["b"] - q["a"], q["v1"] - q["v0"]; v0 = q["v0"] if q["k"] == "window" else q["v0"] - .3; w.put("t", f"frame({W:.4f},{q['v1'] - v0:.4f},ARCHI,{v0:.4f}) | move({c:.4f},-0.004,0)", "wood_trimpaint"); w.put("t", f"run(CAP,{q['a'] - .15:.4f},{q['b'] + .15:.4f}) | move(0,0,{q['v1'] + .10:.4f})", "wood_trimpaint")
@@ -268,7 +268,7 @@ def outside(_):
     p.add("t", "union([turned([(0,0),(0.10,0),(0.10,0.05),(0.085,0.07),(0.085,0.30),(0.095,0.32),(0.06,0.36),(0.075,0.44),(0.070,1.2),(0.055,1.95),(0.07,1.98),(0.07,2.02),(0.055,2.06),(0.085,2.18),(0.085,2.42),(0,2.42)],24) | move(q[0],-13.68,0) for q in [(6.87,0),(9.13,0)]] + [B(q-0.10,q+0.10,-13.78,-13.58,-0.02,0.06,0.004) for q in [6.87,9.13]] + [tube(bezier([(sx*(1.06),0,2.08),(sx*0.98,0,2.30),(sx*0.80,0,2.40),(sx*0.56,0,2.42)],10),r=0.018,segs=8) | move(8,-13.68,0) for sx in [-1,1]]) | smooth(45)", "wood_trimpaint")
     p.add("c", "union([box(2.6,1.72,0.20) | bevel(\"on:top\",0.02,2) | move(8,-13.02,-0.12), box(3.0,0.36,0.10) | bevel(\"on:top\",0.015,2) | move(8,-14.0,-0.10)]) | deform(\"noise\",amount=0.006,scale=5,octaves=2,seed=3,subdivs=2)", "stone"); p.box("c", "stone", (12.4, -.2, -1.1), (14.0, -.02, -.16), .012); p.add("t", "union([box(0.92,0.52,0.018) | bevel(all,0.004,1) | move(8,-12.52,-0.012)] + [Bh(7.56+i*0.011,7.565+i*0.011,-12.76,-12.28,-0.005,0.004) for i in range(80)])", "rope")
     # lean-to roofs
-    p.add("t", "extrude2d([(15.98+5.5*i/160,3.13+0.016*sin(i*0.98)) for i in range(161)]+[(15.98+5.5*(160-i)/160,3.124+0.016*sin((160-i)*0.98)) for i in range(161)],-12.45,-5.15,plane=\"xz\") | smooth(60)", "iron_rust"); p.add("t", "union([B(16.0,21.4,-12.44,-12.36,2.95,3.12,0.004), B(21.30,21.38,-12.4,-5.2,2.95,3.12,0.004), B(18.62,23.38,-8.08,-8.0,2.38,2.52,0.004), B(18.62,18.70,12.4 - 20.4,12.4,2.38,2.52,0.004), B(23.30,23.38,-8+16,12.4,2.38,2.52,0.004)])".replace("12.4 - 20.4", "8.0").replace("-8+16", "8.0"), "wood_ext")
+    p.add("t", "extrude2d([(15.98+5.5*i/160,3.13+0.016*sin(i*0.98)) for i in range(161)]+[(15.98+5.5*(160-i)/160,3.124+0.016*sin((160-i)*0.98)) for i in range(161)],-12.45,-5.15,plane=\"xz\") | smooth(60)", "iron_rust"); p.add("t", "union([B(16.0,21.4,-12.44,-12.36,2.95,3.12,0.004), B(21.30,21.38,-12.4,-5.2,2.95,3.12,0.004), B(18.62,23.38,8.0,8.08,2.38,2.52,0.004), B(18.62,18.70,12.4 - 20.4,12.4,2.38,2.52,0.004), B(23.30,23.38,-8+16,12.4,2.38,2.52,0.004)])".replace("12.4 - 20.4", "8.0").replace("-8+16", "8.0"), "wood_ext")
     p.add("t", "extrude2d([(18.6+4.8*i/140,2.53+0.016*sin(i*0.98)) for i in range(141)]+[(18.6+4.8*(140-i)/140,2.524+0.016*sin((140-i)*0.98)) for i in range(141)],7.95,12.45,plane=\"xz\") | smooth(60)", "iron_rust"); p.box("k", "roof", (15.9, 3.0, 5.2), (21.4, 3.1, 12.4)); p.box("k", "roof", (18.7, 2.45, -12.4), (23.3, 2.5, -8.0))
     # ivy up the front wall and the garage corner
     for k, (x, n, h, sp) in enumerate(((.8, 330, 4.6, 1.3), (15.3, 420, 5.2, 1.6), (10.6, 160, 1.9, .8))):

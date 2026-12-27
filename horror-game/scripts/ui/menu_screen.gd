@@ -161,7 +161,7 @@ func _controls() -> void:
 func _credits() -> void:
 	var v := _fresh("credits")
 	v.add_child(Look.label("Credits", 48, "title"))
-	var t := Look.label("Story, code, house, people, sound and puzzles made for this game with Godot and Blender.\n\nFurniture and scanned materials from Poly Haven, wallpaper surfaces from ambientCG, and base human meshes from the Blender Studio. All are released under CC0.\n\nFonts: IM Fell English, Special Elite, Caveat and Barlow.\n\nPell House and everyone in it are invented.", 23)
+	var t := Look.label("Story, code, house, people, sound and puzzles made for this game with Godot. Every model was made with Sculta.\n\nScanned surfaces from Poly Haven and ambientCG. Paintings and carpets from the Cleveland Museum of Art. All are released under CC0.\n\nFonts: IM Fell English, Special Elite, Caveat and Barlow.\n\nPell House and everyone in it are invented.", 23)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	t.custom_minimum_size.x = 700
 	v.add_child(t)

@@ -75,13 +75,13 @@ def engrave(v, f, strokes, amount=1.0, fine=.0021, smooth=14):
         d += h * amount * np.exp(-(t / r) ** 2)
     rng = np.random.default_rng(3); d += .00016 * np.sin(v @ rng.normal(size=3) * 900) * np.sin(v @ rng.normal(size=3) * 700); v = v + N * (d * front)[:, None]; return v, normals(v, f), f
 
-def strands(v, N, f, where, n, step, length, segs, r, rng, tip=.25):
+def strands(v, N, f, where, n, step, length, segs, r, rng, tip=.25, turn=.7, sides=4):
     """Hair as thin Sculta sweeps that follow the head. Returns script text for a list of them."""
     tri = v[f]; ar = np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1); ok = where(tri.mean(1)); p = ar * ok; pick = rng.choice(len(f), n, p=p / p.sum()); tree = cKDTree(v); out = []
     for t in pick:
         a, b = sorted(rng.random(2)); q = tri[t][0] * a + tri[t][1] * (b - a) + tri[t][2] * (1 - b); L = length(rng, q); pts = [q - N[f[t][0]] * .001]; side = rng.normal(size=3) * .12; was = None
-        for k in range(segs): i = tree.query(q)[1]; d = step(q, v[i], N[i], k / segs, side); d = d / np.linalg.norm(d); d = d if was is None else (was + d * .7 if was @ d > -.2 else was); was = d / np.linalg.norm(d); q = q + was * L / segs; pts.append(q)
-        out.append(f"sweep(regpoly2d(4,{r * rng.uniform(.75, 1.2):.5f}),[{','.join('(%.4f,%.4f,%.4f)' % tuple(x) for x in pts)}],scales=[1,1,{tip}])")
+        for k in range(segs): i = tree.query(q)[1]; d = step(q, v[i], N[i], k / segs, side); d = d / np.linalg.norm(d); d = d if was is None else (was + d * turn if was @ d > -.2 else was); was = d / np.linalg.norm(d); q = q + was * L / segs; pts.append(q)
+        out.append(f"sweep(regpoly2d({sides},{r * rng.uniform(.75, 1.2):.5f}),[{','.join('(%.4f,%.4f,%.4f)' % tuple(x) for x in pts)}],scales=[1,1,{tip}])")
     return out
 def hair_script(name, items, mat): return "".join(f"{name}_{i} = {t} | smooth(80) | mat(\"{mat}\")\n" for i, t in enumerate(items))
 def gather(parts):
@@ -188,10 +188,10 @@ def hair(k, H):
     else:
         sc = lambda c: (c[:, 2] > np.where(c[:, 1] < .03, .066, np.where(c[:, 1] < .062, .030, -.050)))
         def st(q, c, n, t, side):
-            h = (q - c) @ n; low = np.clip((.050 - q[2]) / .07, 0, 1); d = np.array([.75 * np.sign(q[0] or 1) * (1 - low), .16 * (1 - low) * (q[1] < .12), -.30 - 1.1 * low]) + side * .38
-            if q[2] > -.125 and q[2] > -.10 - (q[1] - .06) * .4: d /= np.linalg.norm(d); d -= n * (d @ n); return d / np.linalg.norm(d) + n * np.clip((.0065 + side[0] * .035 - h) * 45, -.5, .45)
-            return np.array([q[0] * -.6, .10 * (q[1] - .07), -1]) + side * .30
-        s += hair_script("hair", strands(v, N, f, sc, 1500, st, lambda r, q: r.uniform(.25, .34), 10, .0015, rng, .35), "hair_dark"); browr, brown, lift, bl = .00032, 120, .25, (.005, .009)
+            h = (q - c) @ n; low = np.clip((.050 - q[2]) / .07, 0, 1); d = np.array([.75 * np.sign(q[0] or 1) * (1 - low), .16 * (1 - low) * (q[1] < .12), -.42 - 1.1 * low]) + side * .26
+            if q[2] > -.125 and q[2] > -.10 - (q[1] - .06) * .4: d /= np.linalg.norm(d); d -= n * (d @ n); return d / np.linalg.norm(d) + n * np.clip((.0055 + side[0] * .030 - h) * 80, -1.1, .40)
+            return np.array([q[0] * -.6, .10 * (q[1] - .07), -1]) + side * .22
+        s += hair_script("hair", strands(v, N, f, sc, 2300, st, lambda r, q: r.uniform(.24, .34), 11, .00125, rng, .30, 1.7, 3), "hair_dark"); browr, brown, lift, bl = .00032, 120, .25, (.005, .009)
     b = lambda c: (c[:, 1] < .02) & (np.abs(np.abs(c[:, 0]) - .030) < .019) & (np.abs(c[:, 2] - (.0205 + .0035 * np.sin((np.abs(c[:, 0]) - .012) * 85))) < (.0042 if k["gaunt"] else .0026))
     s += hair_script("brow", strands(v, N, f, b, brown * 2, lambda q, c, n, t, side: np.array([math.copysign(1, q[0]), 0, lift - .5 * t]) + n * .35 + side, lambda r, q: r.uniform(*bl), 3, browr, rng), "hair_grey" if k["gaunt"] else "hair_dark")
     if not k["gaunt"]: s += "_lash = union([tube(bezier([(sd*(0.031+0.0125*cos(a)),-0.0065-0.0125*sin(a)-0.0015,0.0052*sin(a)),(sd*(0.031+0.0145*cos(a)),-0.0065-0.0155*sin(a)-0.004,0.0056*sin(a)+0.001),(sd*(0.031+0.0165*cos(a)),-0.0065-0.0175*sin(a)-0.005,0.0056*sin(a)+0.0045)],4),r=0.00028,segs=4) for sd in [-1,1] for a in [0.25+i*0.13 for i in range(21)]])\nlash0 = _lash | mat(\"hair_dark\")\n"

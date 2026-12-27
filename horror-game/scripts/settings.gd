@@ -61,7 +61,8 @@ func apply() -> void:
 	Engine.max_fps = 240 if not OS.has_environment("GAME_TEST") else 0   # Godot 4.8's sound mixer needs a frame to last a few milliseconds
 	var q: int = values.quality
 	get_viewport().scaling_3d_scale = [0.7, 1.0, 1.0][q]
-	get_viewport().msaa_3d = Viewport.MSAA_2X if q == 2 else Viewport.MSAA_DISABLED
+	get_viewport().msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][q]      # hair and railings sparkle without it
+	get_viewport().mesh_lod_threshold = [5.0, 1.5, 1.0][q]      # how soon distant things get simpler, in pixels
 	# sixty-four equal places for lamp shadows: with Godot's uneven ones a dozen lamps push each other out and redraw every frame
 	get_viewport().positional_shadow_atlas_size = [4096, 8192, 8192][q]
 	for i in 4:

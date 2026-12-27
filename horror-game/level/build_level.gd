@@ -23,6 +23,7 @@ func _run() -> void:
 	_occluders()
 	_props()
 	_garden()
+	_decals()
 	_lights()
 	_things()
 	await _navigation()
@@ -90,6 +91,30 @@ func _occluders() -> void:
 	n.name = "Occluder"
 	n.occluder = load("res://level/occluder.res")
 	_add(house, n)
+
+func _decals() -> void:
+	var g := _group("Decals")
+	for d: Array in layout.decals:
+		var n := Decal.new()
+		n.texture_albedo = load("res://assets/tex/%s.png" % d[0])
+		n.size = Vector3(d[5], 0.16, d[6])
+		n.position = Vector3(d[1], d[2], d[3])
+		n.basis = Basis(Vector3.UP, deg_to_rad(d[4]))
+		if d[7] == "wall":
+			n.basis *= Basis(Vector3.RIGHT, PI / 2)       # its flat side against the wall
+		n.albedo_mix = 0.75
+		n.normal_fade = 0.6
+		n.cull_mask = 1 | 2
+		n.distance_fade_enabled = true
+		n.distance_fade_begin = 12.0
+		n.distance_fade_length = 4.0
+		if d[0] == "decal_puddle":
+			var orm := GradientTexture2D.new()              # wet: smooth
+			orm.gradient = Gradient.new()
+			orm.gradient.colors = PackedColorArray([Color(1, 0.06, 0), Color(1, 0.06, 0)])
+			n.texture_orm = orm
+		g.add_child(n)
+		n.owner = house
 
 ## Trees and bushes at chosen spots; grass and fallen leaves scattered in patches that fade out with distance.
 func _garden() -> void:

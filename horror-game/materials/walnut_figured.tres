@@ -19,5 +19,5 @@ shader_parameter/wear = 0.3
 shader_parameter/wear_color = Vector3(0.21, 0.125, 0.07)
 shader_parameter/dust = 0.4
 shader_parameter/dirt = 0.4
-shader_parameter/micro = 0.3
+shader_parameter/micro = 0.1
 shader_parameter/sat = 0.62

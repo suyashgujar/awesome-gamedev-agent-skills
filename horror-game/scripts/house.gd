@@ -9,6 +9,8 @@ func _ready() -> void:
 	for m: MeshInstance3D in $Building.find_children("*_glass", "MeshInstance3D", true, false):
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_thin_out()
+	Settings.changed.connect(_quality)
+	_quality()
 	for m: Node in get_tree().get_nodes_in_group("fitting"):
 		for g: Node in m.find_children("*", "GeometryInstance3D", true, false):
 			g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -48,6 +50,11 @@ func _thin_out() -> void:
 	for l: Light3D in $Lights.get_children():
 		if l.get("kind") not in ["yard", "car"] and l.name != "sign":
 			l.shadow_caster_mask = 1
+
+func _quality() -> void:
+	for m: Node in $Garden.get_children():
+		if m is MultiMeshInstance3D:
+			m.visible = Settings.at("quality") > 0
 
 ## Called when the player goes in or out.
 func seen_from_outside(yes: bool) -> void:
